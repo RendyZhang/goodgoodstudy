@@ -378,7 +378,7 @@ function cardsActivity(root, task, feedback, checkButton) {
   };
   render();
   return {
-    check:()=>task.bins?task.targets.every((value,index)=>value===targets[index]):task.order.every((value,index)=>value===selected[index]),
+    check:()=>task.bins?task.targets.every((value,index)=>value===targets[index]):task.order.every((value,index)=>task.tiles[value]===task.tiles[selected[index]]),
     hint:task.bins?'仔细看卡片的关键词，再想它最适合哪一类。':'先找开头，再读一遍看看相邻的两张卡能不能接上。',
     explain:task.explain,
   };
@@ -438,3 +438,5 @@ export function mountTextbookLab(root, experiment) {
   }
   render();
 }
+
+export {cardsActivity,modelActivity};

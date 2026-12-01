@@ -17,5 +17,6 @@ python3 -m http.server 8766 --bind 127.0.0.1 --directory dist
 - `dist/data/` 按学科存放教材、单元、课时和知识点。每册用 `grade`、`term` 和 `edition` 标识；用 `source`、`verification` 记录依据。
 - 知识点可填写 `lab` 关联专项实验，`variant` 可指定实验内的预设或语言练习主题。运行 `node --test tests/curriculum.test.mjs` 核对教材和实验关联。
 - 每册的配套实验定义在 `dist/textbook-experiments.mjs`，并通过同一处知识点的 `lab` 字段关联两个学习入口。
+- 知识点实验的题目内容维护在 `dist/lab-content/`。运行 `node scripts/build-curriculum-labs.mjs` 更新目录关联和站内活动，再更新开发总表与单文件入口。
 - 几何实验室集成在 `dist/geometry/`，题型逻辑沿用原有 standalone 页面。语言训练题在 `dist/questions.mjs`。
 - `dist/curriculum.xlsx` 由教材 JSON 生成。安装环境提供 `@oai/artifact-tool` 和 `python3` 时，可运行 `node scripts/export-curriculum.mjs` 更新总表。

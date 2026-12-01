@@ -5,6 +5,8 @@ import { Script } from 'node:vm';
 import { questions } from '../dist/questions.mjs';
 import { textbookExperiments } from '../dist/textbook-experiments.mjs';
 import { mathModels } from '../dist/textbook-lab.mjs';
+import { lessonExperiments } from '../dist/data/lesson-experiments.mjs';
+import { lessonVisual, matchesLessonAnswer } from '../dist/lesson-lab.mjs';
 
 const read = path => readFile(new URL(`../dist/${path}`,import.meta.url),'utf8');
 const geoVariants = {
@@ -17,7 +19,9 @@ test('每门学科的册次齐全，教学条目和实验链接有效', async ()
   const app=await read('app.mjs');
   const routes=new Set([...app.matchAll(/^  '((?:geo|zh|en)-[^']+)':\{title:/gm)].map(x=>x[1]));
   Object.keys(textbookExperiments).forEach(route=>routes.add(route));
+  Object.keys(lessonExperiments).forEach(route=>routes.add(route));
   const textbookLinks=[];
+  const lessonLinks=new Set();
   for (const [subject,start] of [['math',1],['chinese',1],['english',3]]) {
     const books=JSON.parse(await read(`data/${subject}.json`));
     const expected=Array.from({length:7-start},(_,i)=>[`${i+start}上`,`${i+start}下`]).flat();
@@ -26,7 +30,7 @@ test('每门学科的册次齐全，教学条目和实验链接有效', async ()
       assert.ok(book.edition && book.verification && book.units.length,subject);
       assert.equal(new URL(book.source.url).protocol,'https:');
       if(book.source.indexUrl) assert.equal(new URL(book.source.indexUrl).protocol,'https:');
-      for (const unit of book.units) {
+      for (const [unitIndex,unit] of book.units.entries()) {
         assert.ok(unit.title && unit.lessons.length,book.edition);
         for (const lesson of unit.lessons) {
           assert.ok(lesson.title && lesson.points.length,unit.title);
@@ -34,14 +38,20 @@ test('每门学科的册次齐全，教学条目和实验链接有效', async ()
             const context=`${subject} ${book.grade}${book.term} ${point.title}`;
             assert.ok(['title','difficulty','tool','practice'].every(field=>typeof point[field]==='string'&&point[field].trim()),context);
             assert.match(point.priority,/^P[0-3]$/,context);
-            if(point.priority==='P0') assert.ok(point.lab,context);
-            if(!point.lab) continue;
+            assert.ok(point.lab,context);
             assert.ok(routes.has(point.lab),context);
             if(Object.hasOwn(textbookExperiments,point.lab)) {
               const experiment=textbookExperiments[point.lab];
               assert.deepEqual([experiment.subject,experiment.grade,experiment.term,experiment.unit,experiment.point],
                 [subject,book.grade,book.term,unit.title,point.title],context);
               textbookLinks.push(point.lab);
+            }
+            if(Object.hasOwn(lessonExperiments,point.lab)) {
+              const experiment=lessonExperiments[point.lab];
+              assert.ok(!lessonLinks.has(point.lab),context);
+              assert.deepEqual([experiment.subject,experiment.grade,experiment.term,experiment.edition,experiment.unit,experiment.unitIndex,experiment.lesson,experiment.point],
+                [subject,book.grade,book.term,book.edition,unit.title,unitIndex,lesson.title,point.title],context);
+              lessonLinks.add(point.lab);
             }
             if(point.variant) {
               const variants=geoVariants[point.lab]??new Set(questions[point.lab]?.map(q=>q.topic));
@@ -54,6 +64,65 @@ test('每门学科的册次齐全，教学条目和实验链接有效', async ()
     }
   }
   assert.equal(textbookLinks.length,Object.keys(textbookExperiments).length);
+  assert.equal(lessonLinks.size,Object.keys(lessonExperiments).length);
+});
+
+test('新实验的题型、答案和操作参数有效', () => {
+  for(const [id,experiment] of Object.entries(lessonExperiments)) {
+    assert.ok(experiment.title && experiment.description && experiment.tasks.length,id);
+    for(const task of experiment.tasks) {
+      const label=`${id}: ${task.prompt??task.model}`;
+      if(task.kind==='model') {
+        assert.ok(Object.hasOwn(mathModels,task.model),label);
+        const model=mathModels[task.model](task.args);
+        assert.ok(model.prompt && model.explain && model.controls.length,label);
+        assert.ok(model.draw(model.controls.map(control=>control.initial)),label);
+        continue;
+      }
+      assert.ok(task.prompt && task.explanation,label);
+      if(task.kind==='choice') {
+        assert.ok(task.options.length>1 && task.options.every(text=>String(text).trim()),label);
+        assert.ok(Number.isInteger(task.answer) && task.options[task.answer]!==undefined,label);
+        assert.equal(new Set(task.options.map(String)).size,task.options.length,label);
+      } else if(task.kind==='sort') {
+        assert.ok(task.tiles.length>1 && task.tiles.every(Boolean),label);
+        assert.deepEqual([...task.order].sort((a,b)=>a-b),task.tiles.map((_,index)=>index),label);
+      } else if(task.kind==='classify') {
+        assert.ok(task.bins.length>1 && task.tiles.length>1,label);
+        assert.equal(task.targets.length,task.tiles.length,label);
+        assert.ok(task.targets.every(index=>Number.isInteger(index)&&task.bins[index]),label);
+      } else if(task.kind==='input') {
+        assert.ok(task.answers.length && task.answers.every(answer=>matchesLessonAnswer(String(answer),task.answers,task.unit)),label);
+      } else if(task.kind==='write') {
+        assert.ok(task.example && task.checklist.length && task.checklist.every(Boolean),label);
+      } else if(task.kind==='trace') {
+        assert.ok(task.character && task.strokes.length>1,label);
+      } else if(task.kind==='adjust') {
+        assert.ok(task.controls.length,label);
+        for(const control of task.controls) {
+          const {min,max,initial,target}=control;
+          assert.ok([min,max,initial,target].every(Number.isFinite) && min<=initial && initial<=max && min<=target && target<=max,label);
+          const steps=(target-min)/(control.step??1);
+          assert.ok(Math.abs(steps-Math.round(steps))<=1e-7,label);
+        }
+      } else {
+        assert.fail(`未知题型 ${task.kind}: ${label}`);
+      }
+      if(task.visual) {
+        const html=lessonVisual(task.visual,task.controls?.map(c=>c.initial));
+        assert.ok(html && !/undefined|NaN/.test(html),label);
+      }
+    }
+  }
+});
+
+test('输入题接受常用等价格式，并区分用词和符号错误', () => {
+  assert.ok(matchesLessonAnswer('1/2',[0.5]));
+  assert.ok(matchesLessonAnswer('２，０００ 立方厘米',[2000],'立方厘米'));
+  assert.ok(matchesLessonAnswer('−4',[-4]));
+  assert.ok(matchesLessonAnswer('We’re ready.',["we're ready"]));
+  assert.ok(!matchesLessonAnswer('1,200 平方米',[1200],'立方米'));
+  assert.ok(!matchesLessonAnswer('red',["read"]));
 });
 
 test('每册实验有多道任务，模型答案可以通过实际控件输入', () => {

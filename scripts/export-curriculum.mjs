@@ -21,7 +21,8 @@ for (const [id,subject] of editions) {
       for (const lesson of unit.lessons) {
         for (const point of lesson.points) {
           count++;
-          points.push([subject,book.grade,`${book.term}册`,unit.title,lesson.title,point.title,point.difficulty,point.tool,point.practice,point.priority,point.lab?'有对应实验':'待开发',code]);
+          points.push([subject,book.grade,`${book.term}册`,unit.title,lesson.title,point.title,point.difficulty,
+            point.tool,point.practice,point.priority,point.lab?'有对应实验':'待开发',code]);
         }
       }
     }
@@ -34,13 +35,13 @@ const phases = [
   ['P0','统一教材知识点管理','否','已上线目录与总表'],
   ['P0','英语句型与语法实验室','否','已上线首批训练'],
   ['P0','语文句子结构实验室','否','已上线首批训练'],
-  ['P1','英语同步单词与听写','否','待开发'],
-  ['P1','汉字笔顺与生字听写','否','待开发'],
-  ['P1','英语情景互动实验室','否','待开发'],
-  ['P1','语文古诗词实验室','否','待开发'],
-  ['P1','同步练习与错题本','否','已有几何和句型练习记录'],
-  ['P2','语文阅读理解实验室','部分','待开发'],
-  ['P2','数学应用题可视化','部分','待开发'],
+  ['P1','英语同步单词与听写','否','已有分册词汇与听写任务'],
+  ['P1','汉字笔顺与生字听写','否','已有识字和书写任务'],
+  ['P1','英语情景互动实验室','否','已有分单元情景任务'],
+  ['P1','语文古诗词实验室','否','已有阅读与背诵任务'],
+  ['P1','同步练习与错题本','否','同步练习覆盖目录，已有几何和句型练习记录'],
+  ['P2','语文阅读理解实验室','部分','已有按知识点阅读任务'],
+  ['P2','数学应用题可视化','部分','已有按知识点应用题任务'],
   ['P2','智能组卷与打印','可选','待开发'],
   ['P3','AI 作文批改','是','待开发'],
   ['P3','AI 口语陪练','是','待开发'],

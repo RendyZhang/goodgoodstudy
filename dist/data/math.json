@@ -20,7 +20,8 @@
                 "difficulty": "左右随人的朝向变化",
                 "tool": "方位操作板",
                 "practice": "按指令移动角色",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-1a-d36e1da1fa3341"
               }
             ]
           },
@@ -32,7 +33,8 @@
                 "difficulty": "一种分法中保持同一分类标准",
                 "tool": "物品分类板",
                 "practice": "拖拽归类",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-1a-c583f0a2c1b282"
               }
             ]
           }
@@ -49,7 +51,8 @@
                 "difficulty": "数数时不漏数或重复计数",
                 "tool": "点数配对",
                 "practice": "点数并匹配数字",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-1a-d58393832b8597"
               }
             ]
           },
@@ -61,7 +64,8 @@
                 "difficulty": "建立大于号、小于号与数量关系的联系",
                 "tool": "数量比较板",
                 "practice": "拖拽填入比较符号",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-1a-a3a6c78022cbaa"
               }
             ]
           },
@@ -73,7 +77,8 @@
                 "difficulty": "同一个数有多种分法",
                 "tool": "数的分合板",
                 "practice": "拆分数并找全组合",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-1a-02030ae77e1f94"
               }
             ]
           },
@@ -85,7 +90,8 @@
                 "difficulty": "理解两个加数分别对应哪一部分",
                 "tool": "加减小棒",
                 "practice": "看图列加法算式",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-1a-08187bc02f51eb"
               }
             ]
           },
@@ -97,7 +103,8 @@
                 "difficulty": "识别被减数表示原来的整体",
                 "tool": "加减小棒",
                 "practice": "看图列减法算式",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-1a-dfed3d491560fe"
               }
             ]
           },
@@ -109,7 +116,8 @@
                 "difficulty": "认识一个也没有也可以用数表示",
                 "tool": "数轴跳格",
                 "practice": "匹配空集合与算式",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-1a-b6feeab80115a8"
               }
             ]
           }
@@ -126,7 +134,8 @@
                 "difficulty": "区分第几个和一共有几个",
                 "tool": "十格阵列",
                 "practice": "数数、排序与比较",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-1a-c48b9cffc6ad96"
               }
             ]
           },
@@ -138,7 +147,8 @@
                 "difficulty": "用有序记录找全不重复的拆法",
                 "tool": "数的分合板",
                 "practice": "填全分合树",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-1a-dee2f9c4b94de3"
               }
             ]
           },
@@ -150,7 +160,8 @@
                 "difficulty": "依据总数和部分找对应算式",
                 "tool": "加减小棒",
                 "practice": "同图配对算式",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-1a-0bdd36848d661c"
               }
             ]
           },
@@ -162,7 +173,8 @@
                 "difficulty": "按从左到右的顺序更新数量",
                 "tool": "算式步骤板",
                 "practice": "排序并计算",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-1a-0de3cb7bad4319"
               }
             ]
           },
@@ -174,7 +186,8 @@
                 "difficulty": "根据所求区分加法和减法",
                 "tool": "情境算式板",
                 "practice": "看图列式",
-                "priority": "P2"
+                "priority": "P2",
+                "lab": "lesson-math-1a-766b30268a989b"
               }
             ]
           }
@@ -191,7 +204,8 @@
                 "difficulty": "从能否滚动、面形等属性区分形体",
                 "tool": "立体形状分类台",
                 "practice": "旋转实物模型后归类",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-1a-1f0abaa090a1d0"
               }
             ]
           },
@@ -221,7 +235,8 @@
                 "difficulty": "区分个位的数字与十位表示的数量",
                 "tool": "小棒捆绑器",
                 "practice": "捆十并填数位",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-1a-08256cea16c6f7"
               }
             ]
           },
@@ -233,7 +248,8 @@
                 "difficulty": "联系前后位置和数值大小",
                 "tool": "数轴跳格",
                 "practice": "填空并比较",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-1a-cff4e3232d93f6"
               }
             ]
           },
@@ -245,7 +261,8 @@
                 "difficulty": "把个位的加减与十位分开",
                 "tool": "十格阵列",
                 "practice": "看图口算",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-1a-6a053b93017038"
               }
             ]
           }
@@ -275,7 +292,8 @@
                 "difficulty": "比较将哪一个加数凑成十更方便",
                 "tool": "十格阵列",
                 "practice": "按两种拆法计算",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-1a-bf39bbbf35e7d8"
               }
             ]
           },
@@ -287,7 +305,8 @@
                 "difficulty": "利用已有算式反推新算式",
                 "tool": "算式配对",
                 "practice": "匹配同和算式",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-1a-f9f13cc3760e49"
               }
             ]
           },
@@ -299,7 +318,8 @@
                 "difficulty": "从图里找出相关数量",
                 "tool": "情境算式板",
                 "practice": "选条件再列式",
-                "priority": "P2"
+                "priority": "P2",
+                "lab": "lesson-math-1a-9dab91420a6783"
               }
             ]
           }
@@ -316,7 +336,8 @@
                 "difficulty": "用同一组数量在图、数和算式间转换",
                 "tool": "单元知识卡",
                 "practice": "综合配对与口算",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-1a-e7390d39d5a98c"
               }
             ]
           }
@@ -345,7 +366,8 @@
                 "difficulty": "从立体物体一个面的边界抽象出平面图形",
                 "tool": "图形描边板",
                 "practice": "按边与角分类",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-1b-4290deec8c09bf"
               }
             ]
           },
@@ -388,7 +410,8 @@
                 "difficulty": "用已知加法核对减法答案",
                 "tool": "十格阵列",
                 "practice": "选择策略并口算",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-1b-040613a1926ccd"
               }
             ]
           },
@@ -400,7 +423,8 @@
                 "difficulty": "理解求两数相差多少的含义",
                 "tool": "线段图板",
                 "practice": "比较题意并列式",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-1b-e80a07871b73e5"
               }
             ]
           }
@@ -417,7 +441,8 @@
                 "difficulty": "把成十计数、数位表和读写联系起来",
                 "tool": "数位积木",
                 "practice": "组十、读数和写数",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-1b-9e7cfb5f158e54"
               }
             ]
           },
@@ -429,7 +454,8 @@
                 "difficulty": "比较两位数时先看十位",
                 "tool": "百数表",
                 "practice": "补格并解释大小关系",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-1b-df7e87cfb07eeb"
               }
             ]
           },
@@ -441,7 +467,8 @@
                 "difficulty": "区分多一些、多得多等相对描述",
                 "tool": "百数估计板",
                 "practice": "分组估计再点数检验",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-1b-01b143effe0894"
               }
             ]
           }
@@ -458,7 +485,8 @@
                 "difficulty": "理解3个十与3个一的区别",
                 "tool": "数位积木",
                 "practice": "口算并摆数",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-1b-3d315c9914149e"
               }
             ]
           },
@@ -470,7 +498,8 @@
                 "difficulty": "从口算过程区分进位和不进位",
                 "tool": "数位积木",
                 "practice": "拆数后口算",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-1b-cd88e71f74e1de"
               }
             ]
           },
@@ -482,7 +511,8 @@
                 "difficulty": "个位不够减时从十位借一个十",
                 "tool": "数位积木",
                 "practice": "拆数后口算",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-1b-ff43d14f40b46c"
               }
             ]
           }
@@ -499,7 +529,8 @@
                 "difficulty": "对齐数位、记录进位并计入下一位",
                 "tool": "竖式操作板",
                 "practice": "排竖式和标进位",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-1b-ed87a0eed2ef3d"
               }
             ]
           },
@@ -511,7 +542,8 @@
                 "difficulty": "正确更新退位后的十位数",
                 "tool": "竖式操作板",
                 "practice": "排竖式并回算",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-1b-aa71a0daff0fd9"
               }
             ]
           },
@@ -523,7 +555,8 @@
                 "difficulty": "用估算发现明显不合理的结果",
                 "tool": "算式步骤板",
                 "practice": "演算、预测和核验",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-1b-7ef99cc59c9405"
               }
             ]
           }
@@ -540,7 +573,8 @@
                 "difficulty": "能以不同关系说明同一组数量",
                 "tool": "线段图板",
                 "practice": "画图并填算式",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-1b-9e598114bc8274"
               }
             ]
           },
@@ -552,7 +586,8 @@
                 "difficulty": "比较中的“大”“小”随参照对象变化",
                 "tool": "线段图板",
                 "practice": "补全比较线段",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-1b-0aa91b763545a1"
               }
             ]
           }
@@ -569,7 +604,8 @@
                 "difficulty": "把不同面额换成同一单位",
                 "tool": "零钱盒",
                 "practice": "支付同一金额",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-1b-b3b945ed0ffc12"
               }
             ]
           },
@@ -581,7 +617,8 @@
                 "difficulty": "区分价格、付款和找回的钱",
                 "tool": "购物模拟器",
                 "practice": "模拟付款和复核找零",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-1b-292523e2bae011"
               }
             ]
           }
@@ -598,7 +635,8 @@
                 "difficulty": "从情境识别需要的数量关系",
                 "tool": "单元知识卡",
                 "practice": "综合分类与计算",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-1b-5ddce8960103ca"
               }
             ]
           }
@@ -627,7 +665,8 @@
                 "difficulty": "分类依据不同会改变结果",
                 "tool": "物品分类板",
                 "practice": "按颜色或形状分类",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-2a-0a3f82b93f5f2d"
               }
             ]
           },
@@ -639,7 +678,8 @@
                 "difficulty": "每一个符号要有确定含义",
                 "tool": "数据记录表",
                 "practice": "根据分类结果填表",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-2a-07f91304bcffd2"
               }
             ]
           }
@@ -669,7 +709,8 @@
                 "difficulty": "看懂口诀中的两个因数",
                 "tool": "点阵乘法板",
                 "practice": "看图补口诀",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-2a-1753e82023cfa4"
               }
             ]
           },
@@ -681,7 +722,8 @@
                 "difficulty": "相邻口诀的积差是固定的一份",
                 "tool": "口诀练习器",
                 "practice": "补全口诀并配算式",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-2a-5d8c4b02b566f4"
               }
             ]
           },
@@ -693,7 +735,8 @@
                 "difficulty": "数清补上的或去掉的一组",
                 "tool": "点阵乘法板",
                 "practice": "图形拆分与列式",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-2a-7a71d56e4820b8"
               }
             ]
           }
@@ -710,7 +753,8 @@
                 "difficulty": "同一个除式可以来自两种分法",
                 "tool": "平均分操作板",
                 "practice": "拖拽物品验证两种分法",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-2a-801313b6e2ae83"
               }
             ]
           },
@@ -722,7 +766,8 @@
                 "difficulty": "由已知除数和积找缺失因数",
                 "tool": "口诀练习器",
                 "practice": "从乘法反推两个除法",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-2a-0d93e58eaece70"
               }
             ]
           },
@@ -734,7 +779,8 @@
                 "difficulty": "分清总数、组数和每组数量",
                 "tool": "分组情境板",
                 "practice": "选择模型并列式",
-                "priority": "P2"
+                "priority": "P2",
+                "lab": "lesson-math-2a-8ae50ce59aefe0"
               }
             ]
           }
@@ -751,7 +797,8 @@
                 "difficulty": "分清观察者的朝向和地图方向",
                 "tool": "校园路线板",
                 "practice": "按方位指令走路线",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-2a-2b7ebb1ddb82c0"
               }
             ]
           }
@@ -768,7 +815,8 @@
                 "difficulty": "起点不在0时用终点刻度减起点刻度",
                 "tool": "电子刻度尺",
                 "practice": "拖动尺子并读数",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-2a-d99da452e9332d"
               }
             ]
           },
@@ -780,7 +828,8 @@
                 "difficulty": "按物体长度选择合适单位",
                 "tool": "长度估测板",
                 "practice": "选单位并换算",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-2a-9d0db92d35bd37"
               }
             ]
           }
@@ -797,7 +846,8 @@
                 "difficulty": "同一基准的每一份长短应稳定",
                 "tool": "长度估测板",
                 "practice": "先估测再比较实测值",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-2a-b0d0f0c8df090d"
               }
             ]
           }
@@ -814,7 +864,8 @@
                 "difficulty": "相近的口诀可能产生相同的积",
                 "tool": "点阵乘法板",
                 "practice": "看点阵找口诀",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-2a-51abd952451b7f"
               }
             ]
           },
@@ -826,7 +877,8 @@
                 "difficulty": "根据除数的大小选择对应口诀",
                 "tool": "口诀练习器",
                 "practice": "乘除配对",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-2a-67445503107a5a"
               }
             ]
           },
@@ -838,7 +890,8 @@
                 "difficulty": "根据未知量选择乘法或除法",
                 "tool": "分组情境板",
                 "practice": "一图列多个算式",
-                "priority": "P2"
+                "priority": "P2",
+                "lab": "lesson-math-2a-cd60b2a10c5f4b"
               }
             ]
           }
@@ -855,7 +908,8 @@
                 "difficulty": "在分组与整理数据时说明依据",
                 "tool": "单元知识卡",
                 "practice": "综合题和口算",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-2a-9799e8cba9a1a3"
               }
             ]
           }
@@ -884,7 +938,8 @@
                 "difficulty": "分针每走一小格表示1分",
                 "tool": "联动时钟",
                 "practice": "拨钟并读取时刻",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-2b-d71eaff80878ff"
               }
             ]
           },
@@ -896,7 +951,8 @@
                 "difficulty": "清楚时刻和一段时间的差别",
                 "tool": "联动时钟",
                 "practice": "估计用时并计时验证",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-2b-74c1261757d49e"
               }
             ]
           },
@@ -908,7 +964,8 @@
                 "difficulty": "跨整时时用分段相加避免错算",
                 "tool": "时间轴",
                 "practice": "拖动起止点并求间隔",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-2b-f5d7636a64ecb9"
               }
             ]
           }
@@ -938,7 +995,8 @@
                 "difficulty": "用除数乘商再加余数验算",
                 "tool": "竖式操作板",
                 "practice": "补竖式与检查",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-2b-a3cc6fa587928e"
               }
             ]
           },
@@ -950,7 +1008,8 @@
                 "difficulty": "剩余物品是否需要新增一组取决于情境",
                 "tool": "分组情境板",
                 "practice": "选取整方式并解释",
-                "priority": "P2"
+                "priority": "P2",
+                "lab": "lesson-math-2b-df1c3edc18b4bd"
               }
             ]
           }
@@ -967,7 +1026,8 @@
                 "difficulty": "以哪一份作标准决定倍数",
                 "tool": "线段图板",
                 "practice": "拖拽拼成若干完整份",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-2b-2276d6bcb291aa"
               }
             ]
           },
@@ -979,7 +1039,8 @@
                 "difficulty": "识别隐含的平均每份条件",
                 "tool": "分组情境板",
                 "practice": "从同一组信息提出不同问题",
-                "priority": "P2"
+                "priority": "P2",
+                "lab": "lesson-math-2b-30bf66891004fc"
               }
             ]
           }
@@ -996,7 +1057,8 @@
                 "difficulty": "相邻计数单位之间满十进一",
                 "tool": "数位积木",
                 "practice": "拖拽积木完成进位",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-2b-9a45444cad566e"
               }
             ]
           },
@@ -1008,7 +1070,8 @@
                 "difficulty": "中间的0与末尾的0读法不同",
                 "tool": "数位表",
                 "practice": "听读、写数与纠错",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-2b-1d6639f2c14177"
               }
             ]
           },
@@ -1020,7 +1083,8 @@
                 "difficulty": "位数相同时从大到小逐位比较",
                 "tool": "数轴定位板",
                 "practice": "读写、估计并排序",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-2b-45c9139a287ae0"
               }
             ]
           }
@@ -1037,7 +1101,8 @@
                 "difficulty": "估算的精度取决于实际问题",
                 "tool": "数轴定位板",
                 "practice": "选择近似数后估算",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-2b-7bb0d9fa559293"
               }
             ]
           },
@@ -1049,7 +1114,8 @@
                 "difficulty": "被进位的位置可能再次进位",
                 "tool": "竖式操作板",
                 "practice": "补竖式并记录进位",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-2b-1a6be69e891f32"
               }
             ]
           },
@@ -1061,7 +1127,8 @@
                 "difficulty": "跨过0退位需要更新中间的数位",
                 "tool": "竖式操作板",
                 "practice": "操作退位并验算",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-2b-270715f95d12ed"
               }
             ]
           },
@@ -1073,7 +1140,8 @@
                 "difficulty": "从被减数、减数、差的角色决定算式",
                 "tool": "线段图板",
                 "practice": "找缺失量并核验",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-2b-abb7ac5e2baf3a"
               }
             ]
           }
@@ -1090,7 +1158,8 @@
                 "difficulty": "使画格中的数量变化和算式对应",
                 "tool": "情境算式板",
                 "practice": "排序画格并说明题意",
-                "priority": "P2"
+                "priority": "P2",
+                "lab": "lesson-math-2b-28b064e0c9f741"
               }
             ]
           }
@@ -1107,7 +1176,8 @@
                 "difficulty": "识别同类题目的共同关系",
                 "tool": "单元知识卡",
                 "practice": "综合匹配和练算",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-2b-0e865db2bffcd3"
               }
             ]
           }
@@ -1136,7 +1206,8 @@
                 "difficulty": "用相对物体的位置确定观察方向",
                 "tool": "方位视图匹配板",
                 "practice": "同一个物体配不同侧视图",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-3a-a2bd9fcca2f9c5"
               }
             ]
           },
@@ -1180,7 +1251,8 @@
                 "difficulty": "连续减法和除法不能随意调换次序",
                 "tool": "算式步骤板",
                 "practice": "排序并填写得数",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-3a-b191f9c38d5b68"
               }
             ]
           },
@@ -1192,7 +1264,8 @@
                 "difficulty": "识别先算的一组数并保留其余算式",
                 "tool": "算式步骤板",
                 "practice": "选第一步并逐步计算",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-3a-8c2d33191acc45"
               }
             ]
           },
@@ -1204,7 +1277,8 @@
                 "difficulty": "把情境中需要先求的部分写进括号",
                 "tool": "算式步骤板",
                 "practice": "加括号实现给定目标",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-3a-07116b51256a2e"
               }
             ]
           },
@@ -1216,7 +1290,8 @@
                 "difficulty": "用中间结果衔接前后数量关系",
                 "tool": "线段图板",
                 "practice": "由流程图列综合算式",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-3a-495ffe1976aea4"
               }
             ]
           }
@@ -1233,7 +1308,8 @@
                 "difficulty": "看清刻度单位再读数",
                 "tool": "电子刻度尺",
                 "practice": "测量后换算",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-3a-06cff8952f7106"
               }
             ]
           },
@@ -1245,7 +1321,8 @@
                 "difficulty": "区分适合用米或千米的距离",
                 "tool": "距离刻度板",
                 "practice": "估距离与单位换算",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-3a-e33950dd1ce47d"
               }
             ]
           }
@@ -1262,7 +1339,8 @@
                 "difficulty": "按物品质量选择合理的单位",
                 "tool": "质量估测板",
                 "practice": "估量后称重",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-3a-5f29a8d58ff475"
               }
             ]
           },
@@ -1274,7 +1352,8 @@
                 "difficulty": "理解相同水位提供了等量条件",
                 "tool": "称重模拟器",
                 "practice": "模拟称象并解释",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-3a-dc6db8985024f2"
               }
             ]
           }
@@ -1291,7 +1370,8 @@
                 "difficulty": "保持计数单位正确",
                 "tool": "数位积木",
                 "practice": "拆数、口算",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-3a-ba3ea648c67214"
               }
             ]
           },
@@ -1303,7 +1383,8 @@
                 "difficulty": "要累加来自低一位的进位",
                 "tool": "竖式操作板",
                 "practice": "填进位和积",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-3a-ff6dec9c8630f1"
               }
             ]
           },
@@ -1315,7 +1396,8 @@
                 "difficulty": "避免在因数中间有0处漏掉进位",
                 "tool": "竖式操作板",
                 "practice": "判断结果范围与精确值",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-3a-bb6b6b8ceac152"
               }
             ]
           },
@@ -1327,7 +1409,8 @@
                 "difficulty": "为多步题找每份量和份数",
                 "tool": "分组情境板",
                 "practice": "画图列式",
-                "priority": "P2"
+                "priority": "P2",
+                "lab": "lesson-math-3a-3255949dc699fa"
               }
             ]
           }
@@ -1344,7 +1427,8 @@
                 "difficulty": "编码中的数字可以表示类别而非数量",
                 "tool": "编码制作板",
                 "practice": "解码并编写班级编号",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-3a-eeb12cb07f7634"
               }
             ]
           }
@@ -1374,7 +1458,8 @@
                 "difficulty": "角大小取决于张开程度",
                 "tool": "角度画板",
                 "practice": "改变开口比较大小",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-3a-cdf43d670dbda6"
               }
             ]
           },
@@ -1386,7 +1471,8 @@
                 "difficulty": "用直角作基准比较角的大小",
                 "tool": "角度画板",
                 "practice": "叠放直角模板进行分类",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-3a-cc63e63845f396"
               }
             ]
           }
@@ -1403,7 +1489,8 @@
                 "difficulty": "分的份数相同还需要每份同样大",
                 "tool": "分数拼片",
                 "practice": "等分并涂色",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-3a-4a189bfd539dc4"
               }
             ]
           },
@@ -1428,7 +1515,8 @@
                 "difficulty": "单位份不变时只计算份数",
                 "tool": "分数拼片",
                 "practice": "配对比较并计算",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-3a-c730c0d793ba6c"
               }
             ]
           }
@@ -1445,7 +1533,8 @@
                 "difficulty": "对同一概念选择合适的实物或数学表示",
                 "tool": "单元知识卡",
                 "practice": "分组复习与综合题",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-3a-3c514af30f67d7"
               }
             ]
           }
@@ -1506,7 +1595,8 @@
                 "difficulty": "区分近似商与准确商",
                 "tool": "数位积木",
                 "practice": "拆数并估商",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-3b-8ab7bcec454091"
               }
             ]
           },
@@ -1518,7 +1608,8 @@
                 "difficulty": "本位剩余量要和下一位合并",
                 "tool": "竖式操作板",
                 "practice": "按步计算商",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-3b-56185a7ec09b97"
               }
             ]
           },
@@ -1530,7 +1621,8 @@
                 "difficulty": "某一位不够商1仍需写0占位",
                 "tool": "竖式操作板",
                 "practice": "补写0并验算",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-3b-1cacd16ac6ef94"
               }
             ]
           },
@@ -1542,7 +1634,8 @@
                 "difficulty": "先明确每份数还是份数未知",
                 "tool": "分组情境板",
                 "practice": "列式并校验",
-                "priority": "P2"
+                "priority": "P2",
+                "lab": "lesson-math-3b-bd9bb4273e5c81"
               }
             ]
           }
@@ -1559,7 +1652,8 @@
                 "difficulty": "理解正方形也满足长方形的特征",
                 "tool": "图形分类板",
                 "practice": "拖入属性集合",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-3b-deb28db8280299"
               }
             ]
           },
@@ -1571,7 +1665,8 @@
                 "difficulty": "沿完整边界测量，避免漏边或重边",
                 "tool": "周长测量板",
                 "practice": "沿边跟踪并计算",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-3b-f8861cac2723dd"
               }
             ]
           },
@@ -1583,7 +1678,8 @@
                 "difficulty": "理解公式中的2表示哪两组对边",
                 "tool": "周长测量板",
                 "practice": "围栏布置和未知边反求",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-3b-ac6a4a12260a1e"
               }
             ]
           }
@@ -1644,7 +1740,8 @@
                 "difficulty": "让同一对象只被计数一次",
                 "tool": "调查统计板",
                 "practice": "设计选项并用画记计数",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-3b-e02299cd23b175"
               }
             ]
           },
@@ -1656,7 +1753,8 @@
                 "difficulty": "回答问题时核对单位和总量",
                 "tool": "数据记录表",
                 "practice": "完成填表并选择依据",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-3b-c2ea314bdbf6c6"
               }
             ]
           }
@@ -1673,7 +1771,8 @@
                 "difficulty": "二月天数随年份变化",
                 "tool": "万年历实验",
                 "practice": "推算跨月日期并判断闰年",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-3b-4aeca6a9604a84"
               }
             ]
           },
@@ -1685,7 +1784,8 @@
                 "difficulty": "正确判断中午和午夜",
                 "tool": "时间轴",
                 "practice": "转换并计算经过时间",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-3b-ec571f2ce1293a"
               }
             ]
           }
@@ -1702,7 +1802,8 @@
                 "difficulty": "十分位表示几个十分之一",
                 "tool": "小数方格",
                 "practice": "图、小数和分数配对",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-3b-9857d4fef9a008"
               }
             ]
           },
@@ -1714,7 +1815,8 @@
                 "difficulty": "小数点对齐体现相同单位相加减",
                 "tool": "小数数轴",
                 "practice": "排序并列式",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-3b-a6d9c1a52bb639"
               }
             ]
           }
@@ -1731,7 +1833,8 @@
                 "difficulty": "同一情境中区分不同单位和问题",
                 "tool": "单元知识卡",
                 "practice": "综合匹配和应用",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-3b-02373a21523066"
               }
             ]
           }
@@ -1760,7 +1863,8 @@
                 "difficulty": "分别理解每个数级和0的读法",
                 "tool": "大数位值板",
                 "practice": "读写含0的大数",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-4a-30662ccbc05b3c"
               }
             ]
           },
@@ -1772,7 +1876,8 @@
                 "difficulty": "改写成万或亿作单位时数值保持相同",
                 "tool": "大数位值板",
                 "practice": "比较、改写和纠错",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-4a-a42f2dc94cf1a5"
               }
             ]
           },
@@ -1784,7 +1889,8 @@
                 "difficulty": "区别保留数位与用来判断的下一位",
                 "tool": "数轴定位板",
                 "practice": "选近似数并说明",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-4a-003e981e5aa4e9"
               }
             ]
           }
@@ -1801,7 +1907,8 @@
                 "difficulty": "要用规模稳定的小样本逐级放大",
                 "tool": "大数模拟台",
                 "practice": "比较不同估测方案",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-4a-3f28d892dbbed0"
               }
             ]
           }
@@ -1849,7 +1956,8 @@
                 "difficulty": "第二层乘积向十位对齐",
                 "tool": "竖式操作板",
                 "practice": "预估后补竖式",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-4a-237db870e82f42"
               }
             ]
           },
@@ -1861,7 +1969,8 @@
                 "difficulty": "先解释数位再决定0的书写位置",
                 "tool": "竖式操作板",
                 "practice": "找错并计算",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-4a-b2be8a9be3410e"
               }
             ]
           },
@@ -1873,7 +1982,8 @@
                 "difficulty": "区别扩大几倍与增加几个",
                 "tool": "规律观察板",
                 "practice": "用表记录并预测",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-4a-2d5f8358261a47"
               }
             ]
           }
@@ -1890,7 +2000,8 @@
                 "difficulty": "加法模型可用减法求未知部分",
                 "tool": "线段图板",
                 "practice": "拖拽关系图及列式",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-4a-a9809e8e6deb57"
               }
             ]
           },
@@ -1902,7 +2013,8 @@
                 "difficulty": "同一个模型根据所求改变算式",
                 "tool": "情境建模板",
                 "practice": "选择关系并列式",
-                "priority": "P2"
+                "priority": "P2",
+                "lab": "lesson-math-4a-6cedfb56fef552"
               }
             ]
           },
@@ -1914,7 +2026,8 @@
                 "difficulty": "明确速度的长度单位和时间单位",
                 "tool": "行程模拟器",
                 "practice": "调速并预测到达时间",
-                "priority": "P2"
+                "priority": "P2",
+                "lab": "lesson-math-4a-56057750725f70"
               }
             ]
           }
@@ -1944,7 +2057,8 @@
                 "difficulty": "用对边关系而非整体朝向判定",
                 "tool": "图形分类板",
                 "practice": "旋转后按属性分类",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-4a-390f30fe5e301c"
               }
             ]
           }
@@ -1961,7 +2075,8 @@
                 "difficulty": "理解每格可代表不同单位量",
                 "tool": "统计画板",
                 "practice": "选刻度再绘制",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-4a-b1e8bfd3db7805"
               }
             ]
           },
@@ -1973,7 +2088,8 @@
                 "difficulty": "看懂图例后再作同类比较",
                 "tool": "统计画板",
                 "practice": "生成复式图并回答",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-4a-796e4c219f48a5"
               }
             ]
           }
@@ -1990,7 +2106,8 @@
                 "difficulty": "持续区分地图方位和行进方向",
                 "tool": "路线推理板",
                 "practice": "先写路线再验证终点",
-                "priority": "P2"
+                "priority": "P2",
+                "lab": "lesson-math-4a-d99647cc7f2214"
               }
             ]
           }
@@ -2007,7 +2124,8 @@
                 "difficulty": "判断题目同时需要的知识和数据",
                 "tool": "单元知识卡",
                 "practice": "图表解读与综合应用",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-4a-28d6e3e3799679"
               }
             ]
           }
@@ -2036,7 +2154,8 @@
                 "difficulty": "用逆运算解决未知数量",
                 "tool": "算式结构板",
                 "practice": "对照关系并求未知数",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-4b-8548e488c7679b"
               }
             ]
           },
@@ -2048,7 +2167,8 @@
                 "difficulty": "改写时保留层级及未计算部分",
                 "tool": "算式步骤板",
                 "practice": "给算式分层并计算",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-4b-34ed48f6d06c90"
               }
             ]
           },
@@ -2060,7 +2180,8 @@
                 "difficulty": "通过中间问题把多条信息联系起来",
                 "tool": "情境算式板",
                 "practice": "挑条件并列综合算式",
-                "priority": "P2"
+                "priority": "P2",
+                "lab": "lesson-math-4b-d814465ff5bc9d"
               }
             ]
           }
@@ -2108,7 +2229,8 @@
                 "difficulty": "结合变化与交换变化是两类操作",
                 "tool": "算式步骤板",
                 "practice": "选择定律简算",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-4b-eb7b7595c2558a"
               }
             ]
           },
@@ -2120,7 +2242,8 @@
                 "difficulty": "把合适因数凑成整十整百",
                 "tool": "点阵乘法板",
                 "practice": "重组因数并简算",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-4b-d95d54710f061f"
               }
             ]
           },
@@ -2150,7 +2273,8 @@
                 "difficulty": "区分中间或末尾的0在读写中的作用",
                 "tool": "小数方格",
                 "practice": "根据图和数位写小数",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-4b-45b5225a585e04"
               }
             ]
           },
@@ -2162,7 +2286,8 @@
                 "difficulty": "末尾添0只改变表示形式",
                 "tool": "小数数轴",
                 "practice": "拖动排序和等值配对",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-4b-2bae438c51cf34"
               }
             ]
           },
@@ -2174,7 +2299,8 @@
                 "difficulty": "移动方向要和数值扩大缩小匹配",
                 "tool": "小数位值板",
                 "practice": "拖动小数点并检查变化",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-4b-aa2763abae6d04"
               }
             ]
           }
@@ -2191,7 +2317,8 @@
                 "difficulty": "高垂直于对应底边，可能落在延长线上",
                 "tool": "三角形画板",
                 "practice": "拖动顶点并分类",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-4b-ea40866b505e63"
               }
             ]
           },
@@ -2203,7 +2330,8 @@
                 "difficulty": "用最短两边的和与最长边比较",
                 "tool": "三角形画板",
                 "practice": "选三根棒并尝试围合",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-4b-4c746a58991bce"
               }
             ]
           },
@@ -2215,7 +2343,8 @@
                 "difficulty": "从拼合三角看出平角",
                 "tool": "三角形画板",
                 "practice": "剪拼和求未知角",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-4b-cdbdbc93f59dda"
               }
             ]
           }
@@ -2232,7 +2361,8 @@
                 "difficulty": "被减数小数位不足时可以在末尾补0",
                 "tool": "小数竖式板",
                 "practice": "补位、计算和验算",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-4b-8c1c422935de70"
               }
             ]
           },
@@ -2244,7 +2374,8 @@
                 "difficulty": "简便方法仍须保持运算结果不变",
                 "tool": "算式步骤板",
                 "practice": "选择简算路线",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-4b-37546a50e7d227"
               }
             ]
           }
@@ -2294,7 +2425,8 @@
                 "difficulty": "平均数表示总体水平并可不同于组内每个数",
                 "tool": "平均数积木",
                 "practice": "拖动补齐并比较",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-4b-5872fd46697d1a"
               }
             ]
           },
@@ -2306,7 +2438,8 @@
                 "difficulty": "共同起点和统一刻度支撑有效比较",
                 "tool": "统计画板",
                 "practice": "填图并解释差异",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-4b-0d64314f5408b1"
               }
             ]
           }
@@ -2323,7 +2456,8 @@
                 "difficulty": "同时比较多个约束并记录数据",
                 "tool": "午餐规划板",
                 "practice": "搭配餐食并筛选",
-                "priority": "P2"
+                "priority": "P2",
+                "lab": "lesson-math-4b-8431125f74bd87"
               }
             ]
           }
@@ -2358,7 +2492,8 @@
                 "difficulty": "联结不同知识解决同一问题",
                 "tool": "单元知识卡",
                 "practice": "综合练习和错因订正",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-4b-ebb29568a2fbce"
               }
             ]
           }
@@ -2418,7 +2553,8 @@
                 "difficulty": "扩大因数后要把计算结果按比例缩小",
                 "tool": "小数方格",
                 "practice": "摆阵列并写积",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-5a-28572a88cc603c"
               }
             ]
           },
@@ -2430,7 +2566,8 @@
                 "difficulty": "不能直接照搬加减法的小数点对齐法",
                 "tool": "小数方格",
                 "practice": "用面积模型核对积",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-5a-0ab2ae045433a6"
               }
             ]
           },
@@ -2442,7 +2579,8 @@
                 "difficulty": "倍数小于1时结果变小",
                 "tool": "数轴伸缩板",
                 "practice": "调节倍率并估计结果",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-5a-b9784ca40939c6"
               }
             ]
           }
@@ -2459,7 +2597,8 @@
                 "difficulty": "整数部分除完有余数时可向后补0继续除",
                 "tool": "小数竖式板",
                 "practice": "补位计算与验算",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-5a-492e945470ba9c"
               }
             ]
           },
@@ -2471,7 +2610,8 @@
                 "difficulty": "被除数和除数必须同时扩大相同倍数",
                 "tool": "小数位值板",
                 "practice": "同步移动小数点",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-5a-00418bf3fc8bcd"
               }
             ]
           },
@@ -2483,7 +2623,8 @@
                 "difficulty": "区别开始处不循环的数字和循环节",
                 "tool": "除法余数记录板",
                 "practice": "按余数追踪并标循环节",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-5a-f3cdc35ec67a16"
               }
             ]
           },
@@ -2495,7 +2636,8 @@
                 "difficulty": "区分四舍五入、进一与舍去的情境",
                 "tool": "商估算板",
                 "practice": "选策略并验证",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-5a-38f9744f49d9e5"
               }
             ]
           }
@@ -2559,7 +2701,8 @@
                 "difficulty": "字母可以表示一类可能的数",
                 "tool": "代数关系板",
                 "practice": "替换数值并检查表达式",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-5a-d34e3256d68f39"
               }
             ]
           },
@@ -2571,7 +2714,8 @@
                 "difficulty": "分辨固定量、变化量和结果量",
                 "tool": "代数关系板",
                 "practice": "拖拽构式并代入核验",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-5a-efd82c8f5e3982"
               }
             ]
           }
@@ -2661,7 +2805,8 @@
                 "difficulty": "检查公共顶点周围的拼合角度",
                 "tool": "密铺操作板",
                 "practice": "旋转、平移并检查空隙",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-5a-5a3f7cccf6f2b4"
               }
             ]
           }
@@ -2678,7 +2823,8 @@
                 "difficulty": "判断结果取决于试验条件",
                 "tool": "随机抽取器",
                 "practice": "分类并重复抽取",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-5a-526fef2be0625e"
               }
             ]
           },
@@ -2708,7 +2854,8 @@
                 "difficulty": "用不同表示方式解释同一个问题",
                 "tool": "单元知识卡",
                 "practice": "综合操作与笔算",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-5a-a9e0988fc62300"
               }
             ]
           }
@@ -2768,7 +2915,8 @@
                 "difficulty": "两者是相对关系并需成对描述",
                 "tool": "因数阵列",
                 "practice": "列因数与找倍数",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-5b-38616fce546636"
               }
             ]
           },
@@ -2780,7 +2928,8 @@
                 "difficulty": "3的倍数不能只看个位",
                 "tool": "数字筛选板",
                 "practice": "拖数归类并构造反例",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-5b-5ebc30aab4a993"
               }
             ]
           },
@@ -2792,7 +2941,8 @@
                 "difficulty": "1既不是质数也不是合数",
                 "tool": "因数筛",
                 "practice": "用筛法分类并验证",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-5b-19a30f081921e3"
               }
             ]
           }
@@ -2809,7 +2959,8 @@
                 "difficulty": "从朝向变化的模型中识别相同的结构",
                 "tool": "立体结构识别板",
                 "practice": "旋转并标记等长棱",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-5b-4c480897beb45b"
               }
             ]
           },
@@ -2890,7 +3041,8 @@
                 "difficulty": "用两次水位或量杯读数相减求体积",
                 "tool": "排水模拟器",
                 "practice": "观察水位并计算",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-5b-eea0c1317fad10"
               }
             ]
           }
@@ -2907,7 +3059,8 @@
                 "difficulty": "按角块、棱块、面内块与内部块分类计数",
                 "tool": "方块涂色计数板",
                 "practice": "着色、分层和计数",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-5b-27ee79503ff4c0"
               }
             ]
           }
@@ -2924,7 +3077,8 @@
                 "difficulty": "同一个分数对应不同整体时实际量可能不同",
                 "tool": "分数拼片",
                 "practice": "改变整体并比较",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-5b-c636d0a546c327"
               }
             ]
           },
@@ -2936,7 +3090,8 @@
                 "difficulty": "由是否达到一个整体判断分数形式",
                 "tool": "分数数轴",
                 "practice": "拖动分数并转换",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-5b-0f1694788b8bbd"
               }
             ]
           },
@@ -2948,7 +3103,8 @@
                 "difficulty": "份数变化后所占整体的比例保持不变",
                 "tool": "分数拼片",
                 "practice": "等值配对并证明",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-5b-f22da608021977"
               }
             ]
           },
@@ -2960,7 +3116,8 @@
                 "difficulty": "约分和通分分别解决化简与统一单位",
                 "tool": "分数拼片",
                 "practice": "逐步调节分母并验证等值",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-5b-cbc0f7707a249b"
               }
             ]
           },
@@ -2972,7 +3129,8 @@
                 "difficulty": "区分有限小数和需保留近似值的情形",
                 "tool": "分数小数数轴",
                 "practice": "等值定位与转换",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-5b-4472f42cb6cf19"
               }
             ]
           }
@@ -3021,7 +3179,8 @@
                 "difficulty": "分母不随相加的份数改变",
                 "tool": "分数拼片",
                 "practice": "合并拼片并化简",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-5b-ed32be9e8cc453"
               }
             ]
           },
@@ -3046,7 +3205,8 @@
                 "difficulty": "运算顺序和运算律在分数中仍适用",
                 "tool": "算式步骤板",
                 "practice": "规划运算次序并验证",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-5b-8f2d56d9524b42"
               }
             ]
           }
@@ -3063,7 +3223,8 @@
                 "difficulty": "同一轮中新收到消息的人从下一轮开始传递",
                 "tool": "传播树模拟器",
                 "practice": "安排拨打顺序并比较总用时",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-5b-a4c60453071044"
               }
             ]
           }
@@ -3080,7 +3241,8 @@
                 "difficulty": "斜率视觉效果受刻度和坐标单位影响",
                 "tool": "统计画板",
                 "practice": "按数据描点连线",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-5b-c800e6f496e33d"
               }
             ]
           },
@@ -3092,7 +3254,8 @@
                 "difficulty": "区分同一点纵值和同一区间变化",
                 "tool": "统计画板",
                 "practice": "绘图并推断变化",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-5b-ecd4644c7dd730"
               }
             ]
           }
@@ -3109,7 +3272,8 @@
                 "difficulty": "合理分成三组能缩小最坏情况下的范围",
                 "tool": "天平模拟器",
                 "practice": "选择称量并推理",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-5b-cadc412788e23e"
               }
             ]
           }
@@ -3126,7 +3290,8 @@
                 "difficulty": "对复杂题选择正确的模型和单位",
                 "tool": "单元知识卡",
                 "practice": "综合练习与错因订正",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-5b-c82d8130b31a50"
               }
             ]
           }
@@ -3155,7 +3320,8 @@
                 "difficulty": "交换两个数通常改变对应位置",
                 "tool": "坐标定位板",
                 "practice": "按数对找点并反写",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-6a-7c333e98ae3797"
               }
             ]
           },
@@ -3167,7 +3333,8 @@
                 "difficulty": "“北偏东”与“东偏北”的基准不同",
                 "tool": "方向距离地图",
                 "practice": "移动点、读角度并描述",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-6a-e4534a5885c0bf"
               }
             ]
           },
@@ -3179,7 +3346,8 @@
                 "difficulty": "返程的方向要反向并调整顺序",
                 "tool": "路线推理板",
                 "practice": "绘路线并反向复述",
-                "priority": "P2"
+                "priority": "P2",
+                "lab": "lesson-math-6a-b853b97e314215"
               }
             ]
           }
@@ -3196,7 +3364,8 @@
                 "difficulty": "使用分数单位解释分子随份数增加",
                 "tool": "分数拼片",
                 "practice": "重复摆片并约分",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-6a-6777b5fdd14b98"
               }
             ]
           },
@@ -3221,7 +3390,8 @@
                 "difficulty": "查清题中具体是哪一个量作整体",
                 "tool": "线段图板",
                 "practice": "找整体、画图和计算",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-6a-699c7314bf66a8"
               }
             ]
           }
@@ -3238,7 +3408,8 @@
                 "difficulty": "0没有倒数，带分数需先转换",
                 "tool": "倒数配对板",
                 "practice": "配对并计算验证",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-6a-031b195f885f45"
               }
             ]
           },
@@ -3250,7 +3421,8 @@
                 "difficulty": "只有除数转换为倒数",
                 "tool": "分数拼片",
                 "practice": "操作分组并核验除式",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-6a-9c83c28c8f1985"
               }
             ]
           },
@@ -3262,7 +3434,8 @@
                 "difficulty": "区分工作量、效率和时间",
                 "tool": "工程进度条",
                 "practice": "调节效率并预测用时",
-                "priority": "P2"
+                "priority": "P2",
+                "lab": "lesson-math-6a-b5a3740c84defd"
               }
             ]
           }
@@ -3279,7 +3452,8 @@
                 "difficulty": "0既不是正数也不是负数",
                 "tool": "正负数轴",
                 "practice": "匹配温度、海拔和收支",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-6a-5cc05b36aee1a3"
               }
             ]
           },
@@ -3309,7 +3483,8 @@
                 "difficulty": "直径经过圆心且是半径的两倍",
                 "tool": "圆规画板",
                 "practice": "调整半径、辨认线段",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-6a-4fa89b94906a0c"
               }
             ]
           },
@@ -3321,7 +3496,8 @@
                 "difficulty": "按周长、半径或直径选用同一关系",
                 "tool": "圆周滚动板",
                 "practice": "滚动圆并估计圆周率",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-6a-6129977968a5a8"
               }
             ]
           },
@@ -3365,7 +3541,8 @@
                 "difficulty": "外圈弯道长，需要校正起跑起点",
                 "tool": "跑道画板",
                 "practice": "移动起跑线并核对里程",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-6a-185240c27adfe8"
               }
             ]
           }
@@ -3382,7 +3559,8 @@
                 "difficulty": "百分数表达比例，与单位1有关",
                 "tool": "百分数网格",
                 "practice": "看图写百分数",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-6a-b25d327eddac33"
               }
             ]
           },
@@ -3394,7 +3572,8 @@
                 "difficulty": "小数点移动后要补上百分号",
                 "tool": "百分数网格",
                 "practice": "配对份数与数值",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-6a-e2e917b2e5bd90"
               }
             ]
           },
@@ -3406,7 +3585,8 @@
                 "difficulty": "增长率与下降率的分母是原量",
                 "tool": "线段图板",
                 "practice": "选基准后计算",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-6a-1b2d1f0d51a782"
               }
             ]
           },
@@ -3418,7 +3598,8 @@
                 "difficulty": "区分折后金额与优惠金额",
                 "tool": "购物模拟器",
                 "practice": "比较付款方案",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-6a-28beaa951fe3c3"
               }
             ]
           }
@@ -3435,7 +3616,8 @@
                 "difficulty": "先统一毫升、升等单位再汇总",
                 "tool": "用水统计板",
                 "practice": "录入数据并估算节水量",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-6a-a42a8ee0a7137b"
               }
             ]
           }
@@ -3452,7 +3634,8 @@
                 "difficulty": "用图示追踪整体量和比例变化",
                 "tool": "单元知识卡",
                 "practice": "跨学科任务与复核",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-6a-78f7f01fcf4ecb"
               }
             ]
           }
@@ -3481,7 +3664,8 @@
                 "difficulty": "比较时把0视作共同基准",
                 "tool": "正负数轴",
                 "practice": "温度和海拔定位",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-6b-7a16fd66e7bba6"
               }
             ]
           },
@@ -3493,7 +3677,8 @@
                 "difficulty": "更靠左的数更小",
                 "tool": "正负数轴",
                 "practice": "拖动并排序",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-6b-97630d3ff4b70f"
               }
             ]
           }
@@ -3510,7 +3695,8 @@
                 "difficulty": "“打八折”和“降价八成”的含义不同",
                 "tool": "购物模拟器",
                 "practice": "比价并核对",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-6b-2030d9e1853db1"
               }
             ]
           },
@@ -3522,7 +3708,8 @@
                 "difficulty": "时间、利率和本金单位应匹配",
                 "tool": "百分率账本",
                 "practice": "填入基数并算变化量",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-6b-2aeef2d2e0876b"
               }
             ]
           }
@@ -3539,7 +3726,8 @@
                 "difficulty": "比较时统一商品数量和适用门槛",
                 "tool": "购物模拟器",
                 "practice": "比较折扣和满减",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-6b-75dd006b5b0177"
               }
             ]
           }
@@ -3603,7 +3791,8 @@
                 "difficulty": "区分比本身和两个比构成的比例",
                 "tool": "比例天平",
                 "practice": "尝试配平并解比例",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-6b-20aa35a16a2c8a"
               }
             ]
           },
@@ -3615,7 +3804,8 @@
                 "difficulty": "根据单位量和图像判断比例关系",
                 "tool": "比例图像板",
                 "practice": "改变数值并拟合",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-6b-082777f2f7cfc6"
               }
             ]
           },
@@ -3627,7 +3817,8 @@
                 "difficulty": "两变量一增一减不足以证明反比例",
                 "tool": "比例图像板",
                 "practice": "固定乘积并比较",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-6b-a10976ee1665dd"
               }
             ]
           },
@@ -3657,7 +3848,8 @@
                 "difficulty": "区分踏板轮和后轮各自转数",
                 "tool": "自行车传动模拟器",
                 "practice": "调整齿数并计算路程",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-6b-7777cf6387b0dc"
               }
             ]
           }
@@ -3674,7 +3866,8 @@
                 "difficulty": "“至少”常需要先假设尽量均分",
                 "tool": "鸽巢分配板",
                 "practice": "拖拽物品并找边界",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-6b-fbf15e9c8dff43"
               }
             ]
           }
@@ -3691,7 +3884,8 @@
                 "difficulty": "选择适当的表示与运算策略",
                 "tool": "跨册数轴",
                 "practice": "等值转换和综合运算",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-6b-d5cc26bca92998"
               }
             ]
           },
@@ -3716,7 +3910,8 @@
                 "difficulty": "选图时匹配数据类型与问题",
                 "tool": "统计画板",
                 "practice": "比较多个图表",
-                "priority": "P1"
+                "priority": "P1",
+                "lab": "lesson-math-6b-6d8e02cc33ae83"
               }
             ]
           },
@@ -3728,7 +3923,8 @@
                 "difficulty": "从实际情境筛选信息并检验假设",
                 "tool": "实践规划板",
                 "practice": "记录方案与核对结果",
-                "priority": "P2"
+                "priority": "P2",
+                "lab": "lesson-math-6b-fba8d497357108"
               }
             ]
           }

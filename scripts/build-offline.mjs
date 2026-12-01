@@ -3,10 +3,10 @@ import { dirname, resolve } from 'node:path';
 import { Script } from 'node:vm';
 
 const read = (path, encoding) => readFile(new URL(`../dist/${path}`, import.meta.url), encoding);
-const [index, style, appSource, exercise, questions, experimentData, textbookLab, geometrySource, workbook, ...curricula] = await Promise.all([
+const [index, style, appSource, exercise, questions, experimentData, textbookLab, lessonData, lessonLab, geometrySource, workbook, ...curricula] = await Promise.all([
   read('index.html', 'utf8'), read('style.css', 'utf8'), read('app.mjs', 'utf8'),
   read('exercise.mjs', 'utf8'), read('questions.mjs', 'utf8'), read('textbook-experiments.mjs', 'utf8'),
-  read('textbook-lab.mjs', 'utf8'), read('geometry/index.html', 'utf8'),
+  read('textbook-lab.mjs', 'utf8'), read('data/lesson-experiments.mjs', 'utf8'), read('lesson-lab.mjs', 'utf8'), read('geometry/index.html', 'utf8'),
   read('curriculum.xlsx'), ...['math', 'chinese', 'english'].map(id => read(`data/${id}.json`, 'utf8')),
 ]);
 
@@ -35,6 +35,8 @@ const app = [
   ["import { mountExercise, renderRecords } from './exercise.mjs';", ''],
   ["import { textbookExperiments } from './textbook-experiments.mjs';", ''],
   ["import { mountTextbookLab } from './textbook-lab.mjs';", ''],
+  ["import { lessonExperiments } from './data/lesson-experiments.mjs';", ''],
+  ["import { mountLessonLab } from './lesson-lab.mjs';", ''],
   [/const geometry = .*?;\n/, "const geometry = (page, back='#labs/math', variant, grade) => hash(`geometry/${page || 'build'}`, {back, ...(variant ? {variant} : {}), ...(grade ? {grade} : {})});\n"],
   [/async function readCatalog\(id\) \{[\s\S]*?\n\}/, 'async function readCatalog(id) { return offlineCatalog[id]; }'],
   ["['catalog','labs','lab','records'].includes(view)", "['catalog','labs','lab','records','geometry'].includes(view)"],
@@ -83,7 +85,9 @@ const {open:openOfflineGeometry, close:closeOfflineGeometry} = (${offlineGeometr
 ${replace(questions, 'export const questions', 'const questions')}
 ${replace(exercise, "import { questions } from './questions.mjs';", '').replaceAll('export function ', 'function ')}
 ${replace(experimentData, 'export const textbookExperiments', 'const textbookExperiments')}
-${replace(textbookLab, 'export function mountTextbookLab', 'function mountTextbookLab').replace('export const mathModels', 'const mathModels')}
+${replace(textbookLab, 'export {cardsActivity,modelActivity};', '').replaceAll('export function ', 'function ').replace('export const mathModels', 'const mathModels')}
+${replace(lessonData, 'export const lessonExperiments', 'const lessonExperiments').replace(/<\/script/gi,'<\\/script')}
+${replace(lessonLab, "import {cardsActivity,mathModels,modelActivity} from './textbook-lab.mjs';", '').replaceAll('export function ', 'function ').replace('export const lessonVisual', 'const lessonVisual')}
 ${app}
 })();`;
 new Script(bundled);
