@@ -1,0 +1,2042 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8fafc">
+<meta name="description" content="面向小学三至六年级的互动几何学习平台">
+<title>数学几何实验室</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE1IiBmaWxsPSIjMGM3NzZiIi8+CjxwYXRoIGQ9Ik0zMiAxMSA1MiAyMiAzMiAzNCAxMiAyMloiIGZpbGw9IiNhMWYzZDgiLz4KPHBhdGggZD0iTTEyIDI0IDMxIDM1IDMxIDU0IDEyIDQzWiIgZmlsbD0iIzYwZDhiZSIvPgo8cGF0aCBkPSJNMzMgMzUgNTIgMjQgNTIgNDMgMzMgNTRaIiBmaWxsPSIjZTVmZmZhIi8+Cjwvc3ZnPgo=" type="image/svg+xml">
+<style>
+:root{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#1b2a41;background:#f7f9fc;font-synthesis:none;--ink:#1b2a41;--muted:#53667d;--line:#dce5ef;--soft:#f0f5fa;--teal:#0b7569;--mint:#e6f6f2;--paper:#fff;--blue:#275ab2;font-size:16px}
+*{box-sizing:border-box}
+body{margin:0;min-width:300px}
+button,input,select{font:inherit}
+button{cursor:pointer;color:inherit}
+button:disabled{cursor:default;opacity:.42}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #567ce6;outline-offset:3px}
+a{color:inherit;text-decoration:none}
+svg{width:20px;height:20px;flex:none;vertical-align:middle}
+.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 30px;position:relative;z-index:2;gap:15px}
+.brand{display:inline-flex;justify-self:start;align-items:center;gap:11px;font-weight:800;font-size:20px;white-space:nowrap;letter-spacing:.01em}
+.brand img{width:40px;height:40px}
+.modes,.segmented{display:flex;align-items:center;gap:4px;background:var(--soft);border:1px solid #e7edf4;padding:4px;border-radius:11px}
+.mode,.segmented button{border:0;background:transparent;font-weight:650;font-size:14px;border-radius:8px;padding:8px 14px;min-height:36px;white-space:nowrap;color:var(--muted)}
+.mode svg{width:17px;height:17px;margin-right:6px}
+.mode.on,.segmented button.on{background:white;color:var(--teal);box-shadow:0 1px 4px #1b2a4117}
+.top-actions{justify-self:end;display:flex;gap:8px}
+.icon-button{display:inline-grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:9px;background:white;color:#52667e}
+.icon-button:hover,.btn:hover,.tool:hover{border-color:#88afa8;color:var(--teal);background:#f5faf9}
+.shell{display:grid;grid-template-columns:216px minmax(0,1fr);min-height:calc(100vh - 76px);max-width:1800px;margin:auto}
+.sidebar{padding:24px 14px;background:white;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:23px}
+.group{display:grid;gap:4px}
+.group h2{font-size:13px;color:#64768b;margin:0 0 7px;padding:0 12px;font-weight:700}
+.side-button{display:flex;align-items:center;gap:10px;text-align:left;background:transparent;border:1px solid transparent;padding:10px 11px;min-height:43px;border-radius:9px;font-size:14px;font-weight:650;color:#42566e}
+.side-button svg{width:18px;height:18px}
+.side-button:hover{background:var(--soft)}
+.side-button.on{background:var(--mint);color:#066759;border-color:#d6eee7}
+.main{padding:28px 28px 32px;min-width:0}
+.page-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:0 0 20px}
+.page-head h1{font-size:clamp(26px,3vw,36px);line-height:1.22;letter-spacing:-.035em;margin:0 0 8px;font-weight:800}
+.page-head p{margin:0;color:var(--muted);line-height:1.55}
+.head-actions,.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.head-actions{justify-content:end}
+.workbench{display:grid;grid-template-columns:minmax(0,1fr) 282px;gap:16px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:15px;box-shadow:0 2px 5px #203d5a06;min-width:0}
+.workspace{overflow:hidden}
+.workspace-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.tools{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.tool{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid transparent;background:transparent;border-radius:8px;min-height:39px;padding:6px 9px;font-size:14px;font-weight:650;white-space:nowrap;color:#485d74}
+.tool svg,.btn svg{width:17px;height:17px}
+.tool.on{background:var(--mint);border-color:#cdebe4;color:var(--teal)}
+.history{border-left:1px solid var(--line);padding-left:8px;margin-left:4px}
+.stage{position:relative;height:clamp(380px,53vh,610px);background:#f2f7fb;background-image:radial-gradient(#c8d8e7 1px,transparent 1px);background-size:19px 19px;isolation:isolate}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none;outline-offset:-4px}
+.stage-top{position:absolute;left:13px;top:13px;display:flex;gap:5px;max-width:calc(100% - 75px);flex-wrap:wrap}
+.stage-top button{padding:5px 8px;font-size:13px;min-height:35px}
+.stage-actions{position:absolute;right:12px;top:12px;display:grid;gap:5px}
+.stage-actions .icon-button{width:36px;height:36px}
+.stage-note{position:absolute;bottom:13px;left:13px;max-width:calc(100% - 26px);background:#ffffffef;border:1px solid #dae5ef;color:#53667d;border-radius:8px;padding:6px 9px;font-size:13px;pointer-events:none}
+.statbar{border-top:1px solid var(--line);display:flex;align-items:stretch;flex-wrap:wrap;padding:0 7px;min-height:67px}
+.stat{display:flex;align-items:baseline;gap:5px;padding:16px 13px;color:var(--muted);font-size:14px}
+.stat strong{font-size:21px;color:var(--ink);font-variant-numeric:tabular-nums}
+.stat:first-child strong{color:var(--teal)}
+.stat+.stat{border-left:1px solid #eaf0f5}
+.inspector{display:grid;gap:12px;min-width:0}
+.card{padding:14px}
+.card h2,.card h3{margin:0;color:var(--ink);font-size:16px}
+.card p{color:var(--muted);font-size:14px;line-height:1.55;margin:7px 0}
+.card>.row{margin-top:10px}
+.card .fine{font-size:13px;color:#53667d}
+.card .success,.quiz .success{color:#086b59}
+.card .error,.quiz .error{color:#a52f3f}
+.view-title{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:10px}
+.view-title .btn{min-height:30px;padding:4px 7px;font-size:12px}
+.views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.viewblock{min-width:0}
+.view-caption{margin:0 0 6px;text-align:center;font-size:13px;font-weight:750;color:#3e5470}
+.viewgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:#cbd9e7;border:1px solid #cbd9e7;border-radius:4px;overflow:hidden}
+.viewgrid button{border:0;background:#f2f6fa;aspect-ratio:1;padding:0;min-width:0}
+.viewgrid button.filled{background:#47b59e}
+.viewgrid button.mark{background:#f8c95d}
+.viewgrid button:hover{box-shadow:inset 0 0 0 2px #285ea1}
+.views.edit{grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:11px}
+.views.edit .viewgrid button{min-height:19px}
+.views.edit .viewgrid button.filled{background:#4384cb}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;border:1px solid var(--line);border-radius:8px;background:white;padding:7px 10px;white-space:nowrap;font-size:14px;font-weight:680;color:#394e66}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:white}
+.btn.primary:hover{background:#075c54}
+.btn.danger{color:#a52f3f}
+.btn.on{background:var(--mint);border-color:#c7e9e1;color:var(--teal)}
+.choice{width:29px;height:29px;border:2px solid white;border-radius:50%;outline:1px solid #d1dce7}
+.choice.on{outline:2px solid #142a40;outline-offset:1px}
+.field{display:grid;gap:5px;font-size:14px;color:#465b71;margin-top:10px}
+.field input[type=number],.field input[type=text],.field select,select{min-width:0;min-height:38px;border:1px solid var(--line);border-radius:7px;background:#fff;padding:6px 8px;color:var(--ink)}
+.field input[type=checkbox]{accent-color:var(--teal);width:17px;height:17px}
+.field input[type=range]{width:100%;accent-color:var(--teal);margin:0}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.check{display:flex;align-items:center;gap:7px}
+.result{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0 0}
+.result>div{background:var(--mint);padding:9px;border-radius:8px;color:#28665f;font-size:13px}
+.result strong{display:block;color:#075e53;font-size:25px}
+.quiz{padding:15px;margin-bottom:14px}
+.quiz-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.quiz h2{font-size:18px;margin:0}
+.quiz p{margin:9px 0;color:var(--muted);line-height:1.55}
+.quiz label{font-size:14px}
+.quiz input[type=number]{width:100px;min-height:38px;border:1px solid var(--line);border-radius:8px;padding:7px}
+.quiz .row{margin:8px 0}
+.quiz .views.edit{max-width:500px}
+.quiz .field{max-width:270px}
+.net-stage{background-color:#f0f7fc}
+.net-stage .stage-note{max-width:90%}
+.line-list{display:grid;gap:6px;margin-top:10px}
+.line-list>div{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted)}
+.line-list b{color:var(--ink)}
+dialog{border:1px solid var(--line);border-radius:16px;padding:17px;max-width:520px;width:calc(100% - 28px);color:var(--ink);box-shadow:0 20px 75px #243f6980}
+dialog::backdrop{background:#14283e59}
+.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dialog-head h2{margin:0;font-size:20px}
+dialog p,dialog li{line-height:1.6;color:var(--muted)}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:4;background:#1d344d;color:white;padding:9px 14px;border-radius:8px;max-width:calc(100% - 20px);pointer-events:none;opacity:0;transition:opacity .16s}
+#toast.visible{opacity:1}
+@media(max-width:1220px){.shell{grid-template-columns:187px minmax(0,1fr)}.main{padding:22px 18px}.workbench{grid-template-columns:minmax(0,1fr) 246px}.sidebar{padding-inline:10px}.card{padding:12px}}
+@media(max-width:1010px){.shell{grid-template-columns:161px minmax(0,1fr)}.workbench{grid-template-columns:minmax(0,1fr) 218px;gap:10px}.main{padding:18px 12px}.side-button{padding-inline:8px;gap:7px}.stage{height:450px}}
+@media(max-width:810px){.shell{display:block}.topbar{height:auto;min-height:65px;padding:10px 14px}.sidebar{flex-direction:row;overflow:auto;padding:8px 12px;gap:14px;border-right:0;border-bottom:1px solid var(--line)}.group{display:flex;align-items:center;gap:4px}.group h2{display:none}.side-button{white-space:nowrap;min-height:38px}.workbench{grid-template-columns:minmax(0,1fr) 224px}.stage{height:400px}}
+@media(max-width:620px){.topbar{grid-template-columns:1fr auto;gap:7px}.modes{grid-row:2;grid-column:1/-1;justify-content:center}.modes .mode{flex:1;padding-inline:6px}.brand{font-size:17px}.brand img{width:34px;height:34px}.top-actions .icon-button{width:34px;height:34px}.main{padding:14px 10px}.page-head{flex-wrap:wrap;margin-bottom:12px}.page-head p{font-size:14px}.head-actions{justify-content:start}.workbench{grid-template-columns:minmax(0,1fr)}.stage{height:370px}.stat{padding:11px 8px}.tool{min-height:40px}.views{gap:10px}.viewgrid button{min-height:17px}.card .views{max-width:400px}.inspector{grid-template-columns:minmax(0,1fr)}.stage-top button{min-height:38px}.field input[type=range]{min-height:24px}}
+.teaching .sidebar{display:none}
+.teaching .shell{grid-template-columns:minmax(0,1fr)}
+.teaching .stage{height:66vh}
+.quiz .fields{max-width:340px}
+.quiz>ol{font-size:14px;color:#455c77;line-height:1.65}
+.viewgrid button:focus-visible{outline-offset:-2px;position:relative;z-index:1}
+@media(max-width:620px){.views.edit .viewgrid button{min-height:22px}.viewgrid button:active{box-shadow:inset 0 0 0 2px #285ea1}}
+.answer-entry,.answer-dock{margin-top:12px;padding:10px 14px}
+.answer-field{display:flex;align-items:center;gap:8px;font-weight:650;font-size:14px;color:#394e66}
+.answer-field input{max-width:105px;min-height:42px;border:1px solid var(--line);border-radius:8px;padding:7px;color:var(--ink)}
+.answer-field input:disabled{background:var(--soft)}
+.answer-dock{display:flex;position:sticky;z-index:1;bottom:0;align-items:center;justify-content:space-between;gap:8px;box-shadow:0 -4px 16px #1b2a4114;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+.answer-dock .row{margin-left:auto;justify-content:flex-end;flex-shrink:0}
+.answer-dock .btn{min-height:44px}
+.answer-dock p{margin:2px 0;font-size:14px;line-height:1.45}
+.answer-dock .success{color:#086b59}
+.answer-dock .error{color:#a52f3f}
+body:has(.answer-dock) #toast{bottom:84px}
+@media(max-width:620px){
+  .answer-dock{flex-wrap:wrap;padding-inline:10px}
+  .answer-dock .row{width:100%}
+  .answer-dock .btn{flex:1}
+  .answer-entry{padding-inline:10px}
+  .answer-field input{max-width:82px}
+}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="数学几何实验室主页"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE1IiBmaWxsPSIjMGM3NzZiIi8+CjxwYXRoIGQ9Ik0zMiAxMSA1MiAyMiAzMiAzNCAxMiAyMloiIGZpbGw9IiNhMWYzZDgiLz4KPHBhdGggZD0iTTEyIDI0IDMxIDM1IDMxIDU0IDEyIDQzWiIgZmlsbD0iIzYwZDhiZSIvPgo8cGF0aCBkPSJNMzMgMzUgNTIgMjQgNTIgNDMgMzMgNTRaIiBmaWxsPSIjZTVmZmZhIi8+Cjwvc3ZnPgo=" alt=""><span>数学几何实验室</span></a>
+  <nav class="modes" aria-label="学习模式" id="modes"></nav>
+  <div class="top-actions"><button id="help" class="icon-button" aria-label="使用说明" title="使用说明"></button><button id="fullscreen" class="icon-button" aria-label="全屏教学" title="全屏教学"></button></div>
+</header>
+<div class="shell">
+ <aside class="sidebar" id="sidebar"></aside>
+ <main class="main" id="main"></main>
+</div>
+<dialog id="dialog"><div class="dialog-head"><h2 id="dialog-title"></h2><button id="close-dialog" class="icon-button" aria-label="关闭"></button></div><div id="dialog-body"></div></dialog>
+<div id="toast" role="status"></div>
+<script>
+(()=>{
+const __workerUrl=URL.createObjectURL(new Blob(["const __modules=Object.create(null);\n__modules[\"math.mjs\"]=(()=>{\nconst N = 6;\nconst colors = ['#31b99a','#69a2ee','#f5b452','#ed8194','#a78aeb'];\nconst key = (x,y,z) => `${x},${y},${z}`;\nconst directions = {\n  front: { name:'前面', axis:[0,0,1], map:({x,y})=>[x,N-1-y], depth:c=>c.z },\n  left: { name:'左面', axis:[-1,0,0], map:({y,z})=>[z,N-1-y], depth:c=>-c.x },\n  top: { name:'上面', axis:[0,1,0], map:({x,z})=>[x,z], depth:c=>c.y },\n  back: { name:'后面', axis:[0,0,-1], map:({x,y})=>[N-1-x,N-1-y], depth:c=>-c.z },\n  right: { name:'右面', axis:[1,0,0], map:({y,z})=>[N-1-z,N-1-y], depth:c=>c.x },\n  bottom: { name:'下面', axis:[0,-1,0], map:({x,z})=>[x,N-1-z], depth:c=>-c.y },\n};\nconst primary = ['front','left','top'];\nconst cube = (x,y,z,color=colors[y%colors.length]) => ({x,y,z,color});\nfunction fromHeights(columns) {\n  return columns.flatMap(([x,z,h])=>Array.from({length:h},(_,y)=>cube(x,y,z)));\n}\nfunction example(i=0) {\n  const layouts = [\n    [[1,1,1],[2,1,2],[3,1,1],[1,2,2],[2,2,3],[3,2,2],[2,3,1]],\n    [[1,1,3],[2,1,1],[1,2,1],[2,2,3]],\n    [[1,1,1],[2,1,2],[3,1,3],[2,2,1],[3,2,2],[3,3,1]],\n  ];\n  return fromHeights(layouts[i % layouts.length]);\n}\nfunction projection(model, side) {\n  const view=directions[side], cells=new Map();\n  for(const c of model) {\n    const id=view.map(c).join(',');\n    if(!cells.has(id)) cells.set(id,[]);\n    cells.get(id).push(c);\n  }\n  for(const stack of cells.values()) stack.sort((a,b)=>view.depth(b)-view.depth(a));\n  return cells;\n}\nconst targetFrom = model => Object.fromEntries(primary.map(side=>[side,[...projection(model,side).keys()].sort()]));\nfunction matches(model,target) {\n  return primary.every(side=>{\n    const actual=projection(model,side);\n    return actual.size===target[side].length && target[side].every(id=>actual.has(id));\n  });\n}\nconst inBounds = ({x,y,z}) => [x,y,z].every(v=>Number.isInteger(v)&&v>=0&&v<N);\nfunction validModel(model, floating) {\n  const occupied=new Set(model.map(c=>key(c.x,c.y,c.z)));\n  return occupied.size===model.length && model.every(c=>inBounds(c) && (floating || c.y===0 || occupied.has(key(c.x,c.y-1,c.z))));\n}\nconst offsets = [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];\nfunction surface(model) {\n  const filled = new Set(model.map(c=>key(c.x,c.y,c.z))), air=new Set(), queue=[[-1,-1,-1]];\n  air.add('-1,-1,-1');\n  for(let i=0;i<queue.length;i++) {\n    const [x,y,z]=queue[i];\n    for(const [dx,dy,dz] of offsets) {\n      const p=[x+dx,y+dy,z+dz], id=key(...p);\n      if(p.some(v=>v< -1||v>N) || air.has(id) || filled.has(id)) continue;\n      air.add(id);queue.push(p);\n    }\n  }\n  const paint=new Map(), classes=Array(7).fill(0);\n  let area=0;\n  for(const c of model) {\n    const faces=offsets.map(([dx,dy,dz])=>air.has(key(c.x+dx,c.y+dy,c.z+dz)));\n    const count=faces.filter(Boolean).length;\n    area+=count;classes[count]++;paint.set(key(c.x,c.y,c.z),faces);\n  }\n  return {area,classes,paint};\n}\nfunction rotate([x,y],[a,b],degrees){\n  const rad=degrees*Math.PI/180, u=x-a, v=y-b;\n  return [a+u*Math.cos(rad)-v*Math.sin(rad),b+u*Math.sin(rad)+v*Math.cos(rad)];\n}\nfunction mirror([x,y],[a,b],degrees) {\n  const rad=degrees*Math.PI/180, u=Math.cos(rad), v=Math.sin(rad), d=(x-a)*u+(y-b)*v;\n  return [2*d*u-(x-a)+a,2*d*v-(y-b)+b];\n}\nfunction polygonMeasure(points){\n  return points.reduce(({area,length},p,i)=>{\n    const q=points[(i+1)%points.length];\n    return {area:area+(p[0]*q[1]-p[1]*q[0])/2,length:length+Math.hypot(p[0]-q[0],p[1]-q[1])};\n  },{area:0,length:0});\n}\nfunction splitPolygon(points,a,b){\n  const side=p=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]);\n  if(!points.some(p=>side(p)>1e-7)||!points.some(p=>side(p)<-1e-7)) return null;\n  const halves=[[],[]];\n  let crossings=0;\n  points.forEach((p,i)=>{\n    const q=points[(i+1)%points.length], d=side(p), e=side(q);\n    if(d>=-1e-7)halves[0].push(p);\n    if(d<=1e-7)halves[1].push(p);\n    if(d*e < -1e-12) {\n      const t=d/(d-e), hit=p.map((v,k)=>v+t*(q[k]-v));\n      halves.forEach(h=>h.push(hit));crossings++;\n    } else if(Math.abs(d)<=1e-7){\n      const previous=side(points[(i+points.length-1)%points.length]);\n      if(previous*e < -1e-12)crossings++;\n    }\n  });\n  return crossings===2 && halves.every(h=>h.length>=3) ? halves : null;\n}\n\nreturn {N,colors,key,directions,primary,cube,fromHeights,example,projection,targetFrom,matches,inBounds,validModel,offsets,surface,rotate,mirror,polygonMeasure,splitPolygon};\n})();\n__modules[\"solver.mjs\"]=(()=>{\nconst { N,cube,fromHeights,projection,primary,matches }=__modules[\"math.mjs\"];\n\nfunction heights(ids){\n  const cells=new Set(ids), values=Array(N).fill(0);\n  for(let x=0;x<N;x++) {\n    while(values[x]<N && cells.has(`${x},${N-1-values[x]}`))values[x]++;\n  }\n  return values.reduce((a,b)=>a+b,0)===cells.size ? values : null;\n}\n\nfunction solveSupported(target) {\n  if(!target.front.length&&!target.left.length&&!target.top.length)return {error:'请先在方格中绘制视图。'};\n  const front=heights(target.front), left=heights(target.left);\n  if(!front || !left)return {error:'侧视图中有悬空的格子。默认规则要求每一列从地面连续堆起。'};\n  const columns=target.top.map(id=>id.split(',').map(Number));\n  const max=columns.map(([x,z])=>[x,z,Math.min(front[x],left[z])]);\n  const largest=fromHeights(max);\n  if(max.some(c=>!c[2]) || !matches(largest,target))return {error:'三个视图互相冲突。请检查上面的占地格，能否支撑前面和左面的每一列。'};\n  const getMin = reverse=>{\n    const chosen=max.map(()=>1);\n    for(let h=2;h<=N;h++) {\n      const xs=front.flatMap((v,x)=>v===h?[x]:[]);\n      const zs=left.flatMap((v,z)=>v===h?[z]:[]);\n      const order=max.map((_,i)=>i);\n      if(reverse)order.reverse();\n      const incidentX=x=>order.filter(i=>max[i][0]===x && max[i][2]===h);\n      const incidentZ=z=>order.filter(i=>max[i][1]===z && max[i][2]===h);\n      // Pair two height requirements whenever one column can satisfy both.\n      const paired=new Map();\n      function augment(x,seen) {\n        for(const i of incidentX(x)) {\n          const z=max[i][1];\n          if(!zs.includes(z)||seen.has(z))continue;\n          seen.add(z);\n          if(!paired.has(z)||augment(max[paired.get(z)][0],seen)){\n            paired.set(z,i);return true;\n          }\n        }\n        return false;\n      }\n      for(const x of (reverse?[...xs].reverse():xs))augment(x,new Set());\n      const covered=new Set();\n      for(const [z,i] of paired){chosen[i]=h;covered.add(max[i][0]);}\n      for(const x of xs)if(!covered.has(x))chosen[incidentX(x)[0]]=h;\n      for(const z of zs)if(!paired.has(z))chosen[incidentZ(z)[0]]=h;\n    }\n    return chosen;\n  };\n  const small=getMin(false), other=getMin(true);\n  const models=[small,other].map(h=>fromHeights(columns.map(([x,z],i)=>[x,z,h[i]])));\n  const increase=small.findIndex((h,i)=>h<max[i][2]);\n  if(increase>=0)models.push(fromHeights(columns.map(([x,z],i)=>[x,z,small[i]+Number(i===increase)])));\n  models.push(largest);\n  return unique({min:models[0].length,max:largest.length,models});\n}\n\nfunction solveFloating(target, limit=3500) {\n  if(!target.front.length&&!target.left.length&&!target.top.length)return {error:'请先在方格中绘制视图。'};\n  const cells=primary.map(side=>new Set(target[side]));\n  const bits=new Map(primary.flatMap((side,i)=>[...cells[i]].map(id=>[side+'/'+id,0n])));\n  let index=0n;\n  for(const ray of bits.keys())bits.set(ray,1n<<index++);\n  const candidates=[], masks=[], covering=Array.from({length:bits.size},()=>[]);\n  const allowed=Object.fromEntries(primary.map((side,i)=>[side,cells[i]]));\n  for(let x=0;x<N;x++)for(let y=0;y<N;y++)for(let z=0;z<N;z++){\n    const ids=[`${x},${N-1-y}`,`${z},${N-1-y}`,`${x},${z}`];\n    if(!primary.every((side,i)=>allowed[side].has(ids[i])))continue;\n    const mask=primary.reduce((m,side,i)=>m|bits.get(side+'/'+ids[i]),0n);\n    const i=candidates.length;candidates.push(cube(x,y,z));masks.push(mask);\n    for(let k=0;k<covering.length;k++)if(mask&(1n<<BigInt(k)))covering[k].push(i);\n  }\n  if(covering.some(ray=>!ray.length))return {error:'有标记的格子无法与另外两个视图同时对齐。'};\n  const full=(1n<<index)-1n;\n  const groupMasks=primary.map(side=>[...bits].reduce((m,[id,bit])=>id.startsWith(side+'/')?m|bit:m,0n));\n  const countBits=n=>{let count=0;for(;n;n&=n-1n)count++;return count;};\n  let greedy=[], remain=full;\n  while(remain){\n    let best=0, count=-1;\n    masks.forEach((m,i)=>{const gain=countBits(m&remain);if(gain>count){best=i;count=gain;}});\n    greedy.push(best);remain&=~masks[best];\n  }\n  let best=greedy, seen=new Map(), steps=0;\n  const deadline=performance.now()+limit;\n  function search(missing,choice){\n    if((++steps&255)===0 && performance.now()>deadline)throw new Error('timeout');\n    if(!missing){best=[...choice];return;}\n    const bound=Math.max(...groupMasks.map(m=>countBits(m&missing)));\n    if(choice.length+bound>=best.length || (seen.get(missing)??Infinity)<=choice.length)return;\n    seen.set(missing,choice.length);\n    let options;\n    covering.forEach((list,k)=>{\n      if((missing&(1n<<BigInt(k)))&&(!options||list.length<options.length))options=list;\n    });\n    const ordered=[...options].sort((i,j)=>countBits(masks[j]&missing)-countBits(masks[i]&missing));\n    for(const i of ordered){choice.push(i);search(missing&~masks[i],choice);choice.pop();}\n  }\n  try{search(full,[]);}\n  catch(error){if(error.message==='timeout')return {error:'允许悬空时，这组视图的最少数量未能在计算时限内证明。可减少标记的格子再试。',max:candidates.length,models:[candidates]};throw error;}\n  const smallest=best.map(i=>candidates[i]), extra=candidates.find((_,i)=>!best.includes(i));\n  return unique({min:best.length,max:candidates.length,models:[smallest,...(extra?[[...smallest,extra]]:[]),candidates]});\n}\n\nfunction unique(result){\n  const seen=new Set();\n  result.models=result.models.filter(model=>{\n    const signature=model.map(c=>`${c.x},${c.y},${c.z}`).sort().join(';');\n    if(seen.has(signature))return false;\n    seen.add(signature);return true;\n  });\n  return result;\n}\n\nfunction generateCubes(grade,difficulty){\n  const width=difficulty==='进阶'?4:difficulty==='挑战'?5:3;\n  const height=Math.min(grade-1,difficulty==='挑战'?5:difficulty==='进阶'?4:2);\n  const columns=[];\n  for(let x=0;x<width;x++)for(let z=0;z<width;z++){\n    if(Math.random()<0.44 && columns.length)continue;\n    columns.push([x,z,1+Math.floor(Math.random()*height)]);\n  }\n  return fromHeights(columns);\n}\n\nreturn {solveSupported,solveFloating,generateCubes};\n})();\n__modules[\"worker.mjs\"]=(()=>{\nconst {solveSupported,solveFloating}=__modules[\"solver.mjs\"];\n\nself.onmessage=({data})=>{\n  try {\n    const result=data.floating?solveFloating(data.target):solveSupported(data.target);\n    self.postMessage({id:data.id,result});\n  } catch {\n    self.postMessage({id:data.id,result:{error:'计算未完成，请重试。'}});\n  }\n};\n\nreturn {};\n})();"],{type:"application/javascript"}));
+const __modules=Object.create(null);
+__modules["math.mjs"]=(()=>{
+const N = 6;
+const colors = ['#31b99a','#69a2ee','#f5b452','#ed8194','#a78aeb'];
+const key = (x,y,z) => `${x},${y},${z}`;
+const directions = {
+  front: { name:'前面', axis:[0,0,1], map:({x,y})=>[x,N-1-y], depth:c=>c.z },
+  left: { name:'左面', axis:[-1,0,0], map:({y,z})=>[z,N-1-y], depth:c=>-c.x },
+  top: { name:'上面', axis:[0,1,0], map:({x,z})=>[x,z], depth:c=>c.y },
+  back: { name:'后面', axis:[0,0,-1], map:({x,y})=>[N-1-x,N-1-y], depth:c=>-c.z },
+  right: { name:'右面', axis:[1,0,0], map:({y,z})=>[N-1-z,N-1-y], depth:c=>c.x },
+  bottom: { name:'下面', axis:[0,-1,0], map:({x,z})=>[x,N-1-z], depth:c=>-c.y },
+};
+const primary = ['front','left','top'];
+const cube = (x,y,z,color=colors[y%colors.length]) => ({x,y,z,color});
+function fromHeights(columns) {
+  return columns.flatMap(([x,z,h])=>Array.from({length:h},(_,y)=>cube(x,y,z)));
+}
+function example(i=0) {
+  const layouts = [
+    [[1,1,1],[2,1,2],[3,1,1],[1,2,2],[2,2,3],[3,2,2],[2,3,1]],
+    [[1,1,3],[2,1,1],[1,2,1],[2,2,3]],
+    [[1,1,1],[2,1,2],[3,1,3],[2,2,1],[3,2,2],[3,3,1]],
+  ];
+  return fromHeights(layouts[i % layouts.length]);
+}
+function projection(model, side) {
+  const view=directions[side], cells=new Map();
+  for(const c of model) {
+    const id=view.map(c).join(',');
+    if(!cells.has(id)) cells.set(id,[]);
+    cells.get(id).push(c);
+  }
+  for(const stack of cells.values()) stack.sort((a,b)=>view.depth(b)-view.depth(a));
+  return cells;
+}
+const targetFrom = model => Object.fromEntries(primary.map(side=>[side,[...projection(model,side).keys()].sort()]));
+function matches(model,target) {
+  return primary.every(side=>{
+    const actual=projection(model,side);
+    return actual.size===target[side].length && target[side].every(id=>actual.has(id));
+  });
+}
+const inBounds = ({x,y,z}) => [x,y,z].every(v=>Number.isInteger(v)&&v>=0&&v<N);
+function validModel(model, floating) {
+  const occupied=new Set(model.map(c=>key(c.x,c.y,c.z)));
+  return occupied.size===model.length && model.every(c=>inBounds(c) && (floating || c.y===0 || occupied.has(key(c.x,c.y-1,c.z))));
+}
+const offsets = [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+function surface(model) {
+  const filled = new Set(model.map(c=>key(c.x,c.y,c.z))), air=new Set(), queue=[[-1,-1,-1]];
+  air.add('-1,-1,-1');
+  for(let i=0;i<queue.length;i++) {
+    const [x,y,z]=queue[i];
+    for(const [dx,dy,dz] of offsets) {
+      const p=[x+dx,y+dy,z+dz], id=key(...p);
+      if(p.some(v=>v< -1||v>N) || air.has(id) || filled.has(id)) continue;
+      air.add(id);queue.push(p);
+    }
+  }
+  const paint=new Map(), classes=Array(7).fill(0);
+  let area=0;
+  for(const c of model) {
+    const faces=offsets.map(([dx,dy,dz])=>air.has(key(c.x+dx,c.y+dy,c.z+dz)));
+    const count=faces.filter(Boolean).length;
+    area+=count;classes[count]++;paint.set(key(c.x,c.y,c.z),faces);
+  }
+  return {area,classes,paint};
+}
+function rotate([x,y],[a,b],degrees){
+  const rad=degrees*Math.PI/180, u=x-a, v=y-b;
+  return [a+u*Math.cos(rad)-v*Math.sin(rad),b+u*Math.sin(rad)+v*Math.cos(rad)];
+}
+function mirror([x,y],[a,b],degrees) {
+  const rad=degrees*Math.PI/180, u=Math.cos(rad), v=Math.sin(rad), d=(x-a)*u+(y-b)*v;
+  return [2*d*u-(x-a)+a,2*d*v-(y-b)+b];
+}
+function polygonMeasure(points){
+  return points.reduce(({area,length},p,i)=>{
+    const q=points[(i+1)%points.length];
+    return {area:area+(p[0]*q[1]-p[1]*q[0])/2,length:length+Math.hypot(p[0]-q[0],p[1]-q[1])};
+  },{area:0,length:0});
+}
+function splitPolygon(points,a,b){
+  const side=p=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]);
+  if(!points.some(p=>side(p)>1e-7)||!points.some(p=>side(p)<-1e-7)) return null;
+  const halves=[[],[]];
+  let crossings=0;
+  points.forEach((p,i)=>{
+    const q=points[(i+1)%points.length], d=side(p), e=side(q);
+    if(d>=-1e-7)halves[0].push(p);
+    if(d<=1e-7)halves[1].push(p);
+    if(d*e < -1e-12) {
+      const t=d/(d-e), hit=p.map((v,k)=>v+t*(q[k]-v));
+      halves.forEach(h=>h.push(hit));crossings++;
+    } else if(Math.abs(d)<=1e-7){
+      const previous=side(points[(i+points.length-1)%points.length]);
+      if(previous*e < -1e-12)crossings++;
+    }
+  });
+  return crossings===2 && halves.every(h=>h.length>=3) ? halves : null;
+}
+
+return {N,colors,key,directions,primary,cube,fromHeights,example,projection,targetFrom,matches,inBounds,validModel,offsets,surface,rotate,mirror,polygonMeasure,splitPolygon};
+})();
+__modules["solver.mjs"]=(()=>{
+const { N,cube,fromHeights,projection,primary,matches }=__modules["math.mjs"];
+
+function heights(ids){
+  const cells=new Set(ids), values=Array(N).fill(0);
+  for(let x=0;x<N;x++) {
+    while(values[x]<N && cells.has(`${x},${N-1-values[x]}`))values[x]++;
+  }
+  return values.reduce((a,b)=>a+b,0)===cells.size ? values : null;
+}
+
+function solveSupported(target) {
+  if(!target.front.length&&!target.left.length&&!target.top.length)return {error:'请先在方格中绘制视图。'};
+  const front=heights(target.front), left=heights(target.left);
+  if(!front || !left)return {error:'侧视图中有悬空的格子。默认规则要求每一列从地面连续堆起。'};
+  const columns=target.top.map(id=>id.split(',').map(Number));
+  const max=columns.map(([x,z])=>[x,z,Math.min(front[x],left[z])]);
+  const largest=fromHeights(max);
+  if(max.some(c=>!c[2]) || !matches(largest,target))return {error:'三个视图互相冲突。请检查上面的占地格，能否支撑前面和左面的每一列。'};
+  const getMin = reverse=>{
+    const chosen=max.map(()=>1);
+    for(let h=2;h<=N;h++) {
+      const xs=front.flatMap((v,x)=>v===h?[x]:[]);
+      const zs=left.flatMap((v,z)=>v===h?[z]:[]);
+      const order=max.map((_,i)=>i);
+      if(reverse)order.reverse();
+      const incidentX=x=>order.filter(i=>max[i][0]===x && max[i][2]===h);
+      const incidentZ=z=>order.filter(i=>max[i][1]===z && max[i][2]===h);
+      // Pair two height requirements whenever one column can satisfy both.
+      const paired=new Map();
+      function augment(x,seen) {
+        for(const i of incidentX(x)) {
+          const z=max[i][1];
+          if(!zs.includes(z)||seen.has(z))continue;
+          seen.add(z);
+          if(!paired.has(z)||augment(max[paired.get(z)][0],seen)){
+            paired.set(z,i);return true;
+          }
+        }
+        return false;
+      }
+      for(const x of (reverse?[...xs].reverse():xs))augment(x,new Set());
+      const covered=new Set();
+      for(const [z,i] of paired){chosen[i]=h;covered.add(max[i][0]);}
+      for(const x of xs)if(!covered.has(x))chosen[incidentX(x)[0]]=h;
+      for(const z of zs)if(!paired.has(z))chosen[incidentZ(z)[0]]=h;
+    }
+    return chosen;
+  };
+  const small=getMin(false), other=getMin(true);
+  const models=[small,other].map(h=>fromHeights(columns.map(([x,z],i)=>[x,z,h[i]])));
+  const increase=small.findIndex((h,i)=>h<max[i][2]);
+  if(increase>=0)models.push(fromHeights(columns.map(([x,z],i)=>[x,z,small[i]+Number(i===increase)])));
+  models.push(largest);
+  return unique({min:models[0].length,max:largest.length,models});
+}
+
+function solveFloating(target, limit=3500) {
+  if(!target.front.length&&!target.left.length&&!target.top.length)return {error:'请先在方格中绘制视图。'};
+  const cells=primary.map(side=>new Set(target[side]));
+  const bits=new Map(primary.flatMap((side,i)=>[...cells[i]].map(id=>[side+'/'+id,0n])));
+  let index=0n;
+  for(const ray of bits.keys())bits.set(ray,1n<<index++);
+  const candidates=[], masks=[], covering=Array.from({length:bits.size},()=>[]);
+  const allowed=Object.fromEntries(primary.map((side,i)=>[side,cells[i]]));
+  for(let x=0;x<N;x++)for(let y=0;y<N;y++)for(let z=0;z<N;z++){
+    const ids=[`${x},${N-1-y}`,`${z},${N-1-y}`,`${x},${z}`];
+    if(!primary.every((side,i)=>allowed[side].has(ids[i])))continue;
+    const mask=primary.reduce((m,side,i)=>m|bits.get(side+'/'+ids[i]),0n);
+    const i=candidates.length;candidates.push(cube(x,y,z));masks.push(mask);
+    for(let k=0;k<covering.length;k++)if(mask&(1n<<BigInt(k)))covering[k].push(i);
+  }
+  if(covering.some(ray=>!ray.length))return {error:'有标记的格子无法与另外两个视图同时对齐。'};
+  const full=(1n<<index)-1n;
+  const groupMasks=primary.map(side=>[...bits].reduce((m,[id,bit])=>id.startsWith(side+'/')?m|bit:m,0n));
+  const countBits=n=>{let count=0;for(;n;n&=n-1n)count++;return count;};
+  let greedy=[], remain=full;
+  while(remain){
+    let best=0, count=-1;
+    masks.forEach((m,i)=>{const gain=countBits(m&remain);if(gain>count){best=i;count=gain;}});
+    greedy.push(best);remain&=~masks[best];
+  }
+  let best=greedy, seen=new Map(), steps=0;
+  const deadline=performance.now()+limit;
+  function search(missing,choice){
+    if((++steps&255)===0 && performance.now()>deadline)throw new Error('timeout');
+    if(!missing){best=[...choice];return;}
+    const bound=Math.max(...groupMasks.map(m=>countBits(m&missing)));
+    if(choice.length+bound>=best.length || (seen.get(missing)??Infinity)<=choice.length)return;
+    seen.set(missing,choice.length);
+    let options;
+    covering.forEach((list,k)=>{
+      if((missing&(1n<<BigInt(k)))&&(!options||list.length<options.length))options=list;
+    });
+    const ordered=[...options].sort((i,j)=>countBits(masks[j]&missing)-countBits(masks[i]&missing));
+    for(const i of ordered){choice.push(i);search(missing&~masks[i],choice);choice.pop();}
+  }
+  try{search(full,[]);}
+  catch(error){if(error.message==='timeout')return {error:'允许悬空时，这组视图的最少数量未能在计算时限内证明。可减少标记的格子再试。',max:candidates.length,models:[candidates]};throw error;}
+  const smallest=best.map(i=>candidates[i]), extra=candidates.find((_,i)=>!best.includes(i));
+  return unique({min:best.length,max:candidates.length,models:[smallest,...(extra?[[...smallest,extra]]:[]),candidates]});
+}
+
+function unique(result){
+  const seen=new Set();
+  result.models=result.models.filter(model=>{
+    const signature=model.map(c=>`${c.x},${c.y},${c.z}`).sort().join(';');
+    if(seen.has(signature))return false;
+    seen.add(signature);return true;
+  });
+  return result;
+}
+
+function generateCubes(grade,difficulty){
+  const width=difficulty==='进阶'?4:difficulty==='挑战'?5:3;
+  const height=Math.min(grade-1,difficulty==='挑战'?5:difficulty==='进阶'?4:2);
+  const columns=[];
+  for(let x=0;x<width;x++)for(let z=0;z<width;z++){
+    if(Math.random()<0.44 && columns.length)continue;
+    columns.push([x,z,1+Math.floor(Math.random()*height)]);
+  }
+  return fromHeights(columns);
+}
+
+return {solveSupported,solveFloating,generateCubes};
+})();
+__modules["scene.mjs"]=(()=>{
+const {N,key,offsets}=__modules["math.mjs"];
+
+const faces=[
+  [[1,0,0],[1,1,0],[1,1,1],[1,0,1]], [[0,0,1],[0,1,1],[0,1,0],[0,0,0]],
+  [[0,1,0],[0,1,1],[1,1,1],[1,1,0]], [[0,0,1],[0,0,0],[1,0,0],[1,0,1]],
+  [[1,0,1],[1,1,1],[0,1,1],[0,0,1]], [[0,0,0],[0,1,0],[1,1,0],[1,0,0]]
+];
+const dot = (a,b) => a.reduce((sum,v,i)=>sum+v*b[i],0);
+const inside=(x,y,points)=>points.reduce((hit,[a,b],i)=>{
+  const [c,d]=points[(i+1)%points.length];
+  return ((b>y)!==(d>y) && x<(c-a)*(y-b)/(d-b)+a) ? !hit:hit;
+},false);
+function tint(hex, amount){
+  const rgb=hex.match(/\w\w/g).map(v=>parseInt(v,16));
+  return 'rgb('+rgb.map(v=>Math.round(amount<0?v*(1+amount):v+(255-v)*amount)).join(',')+')';
+}
+const defaultCamera=()=>({yaw:0.72,pitch:0.49,zoom:1,dx:0,dy:0,perspective:false});
+function drawScene(ctx,width,height,model,cam,options={}) {
+  const {layer=N,solo=false,ghost=false,explode=0,selection=new Set(),paint,preview}=options;
+  ctx.clearRect(0,0,width,height);
+  const yaw=cam.yaw, pitch=cam.pitch, sy=Math.sin(yaw),cy=Math.cos(yaw), sp=Math.sin(pitch),cp=Math.cos(pitch);
+  const right=[cy,0,-sy], up=[-sy*sp,cp,-cy*sp], eye=[sy*cp,sp,cy*cp];
+  const scale=Math.min(width/11.7,height/(9.4+explode*2.4))*cam.zoom;
+  const origin=[width*0.5+cam.dx,height*.58+cam.dy];
+  const center=[N/2,1.3+explode*1.5,N/2];
+  function point(v){
+    const p=v.map((n,i)=>n-center[i]), depth=dot(eye,p);
+    const s=scale*(cam.perspective?14/(14-depth):1);
+    return [origin[0]+dot(right,p)*s,origin[1]-dot(up,p)*s,depth];
+  }
+  function shape(points,fill,stroke,lineWidth=1){
+    ctx.beginPath();
+    points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+    ctx.closePath();
+    if(fill){ctx.fillStyle=fill;ctx.fill();}
+    if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lineWidth;ctx.stroke();}
+  }
+  const ground=[], items=[];
+  for(let x=0;x<N;x++)for(let z=0;z<N;z++){
+    const poly=[[x,0,z],[x+1,0,z],[x+1,0,z+1],[x,0,z+1]].map(point);
+    ground.push({x,y:0,z,poly});
+    shape(poly,((x+z)%2?'#edf4f9':'#f5f9fc'),'#cad9e8');
+  }
+  const axisPoints=[['前',[N/2,0,N+.52]],['左',[-.57,0,N/2]],['右',[N+.57,0,N/2]],['后',[N/2,0,-.52]]];
+  ctx.font='600 13px system-ui';ctx.fillStyle='#627890';ctx.textAlign='center';ctx.textBaseline='middle';
+  axisPoints.forEach(([label,pos])=>ctx.fillText(label,...point(pos).slice(0,2)));
+  const shown=model.filter(c=>solo?c.y+1===layer:c.y<layer);
+  const occupied=new Set(shown.map(c=>key(c.x,c.y,c.z)));
+  for(const c of shown){
+    const id=key(c.x,c.y,c.z), selected=selection.has(id);
+    faces.forEach((face,i)=>{
+      const d=offsets[i], offset=[c.x,c.y*(1+explode),c.z];
+      const midpoint=offset.map((v,k)=>v+.5+d[k]*.5-center[k]);
+      if(dot(d,eye)-(cam.perspective?dot(d,midpoint)/14:0)<=.0001)return;
+      if(!ghost && !(explode>0 && d[1]) && occupied.has(key(c.x+d[0],c.y+d[1],c.z+d[2])))return;
+      const poly=face.map(v=>point(v.map((n,k)=>n+offset[k])));
+      const color=paint?(paint.get(id)?.[i]?'#ef9459':'#bbcedf'):c.color;
+      const fill=tint(color, [.02,-.16,.47,-.26,.17,-.12][i]);
+      items.push({poly,c,d,id,selected,fill,stroke:tint(color,-.25),depth:dot(eye,midpoint)});
+    });
+  }
+  items.sort((a,b)=>a.depth-b.depth);
+  for(const item of items){
+    ctx.globalAlpha=ghost&&!item.selected?.3:1;
+    shape(item.poly,item.selected?'#ffdc79':item.fill,item.selected?'#8d671e':item.stroke,item.selected?2:1);
+  }
+  ctx.globalAlpha=1;
+  if(preview){
+    const {x,z,y}=preview, level=y*(1+explode)+.02;
+    shape([[x,level,z],[x+1,level,z],[x+1,level,z+1],[x,level,z+1]].map(point),'#ffe9a5aa','#b68a2f',2);
+  }
+  return (x,y)=>{
+    for(let i=items.length-1;i>=0;i--)if(inside(x,y,items[i].poly))return items[i];
+    const base=ground.find(g=>inside(x,y,g.poly));
+    return base&&{c:base,d:[0,1,0],ground:true};
+  };
+}
+
+return {defaultCamera,drawScene};
+})();
+__modules["ui.mjs"]=(()=>{
+const paths={
+  cube:'M12 2 3 7v10l9 5 9-5V7l-9-5zM3 7l9 5 9-5M12 12v10',
+  grid:'M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18',
+  layers:'m12 3 9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 16l9 5 9-5',
+  paint:'M4 3h13v6H4zM17 6h3v7h-8v3M10 16h4v6h-4z',
+  fold:'M9 3h6v6h6v6h-6v6H9v-6H3V9h6zM9 9h6v6H9z',
+  plane:'M4 19 10 4l10 15zM14 4h6M17 1v6',
+  ruler:'m2 15 13-13 7 7L9 22zM12 5l3 3M8 9l2 2M4 13l3 3',
+  chart:'M3 3v18h18M7 16l4-5 4 2 5-7',
+  book:'M12 5c-3-2-6-3-9-2v15c3-1 6 0 9 2 3-2 6-3 9-2V3c-3-1-6 0-9 2v15',
+  practice:'M12 20h9M4 16l-1 5 5-1L21 7l-4-4L4 16zM14 6l4 4',
+  exam:'M8 4H5v17h14V4h-3M8 2h8v5H8zM8 12h8M8 16h8',
+  help:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9 8a3 3 0 0 1 6 1c0 2-3 2-3 4M12 17h.01',
+  full:'M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5',
+  plus:'M12 4v16M4 12h16',
+  minus:'M4 12h16',
+  move:'M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3m14-6 3 3-3 3',
+  orbit:'M20 7A9 9 0 1 0 21 13M20 3v5h-5',
+  undo:'M8 4 3 9l5 5M3 9h11a6 6 0 1 1 0 12h-2',
+  redo:'m16 4 5 5-5 5m5-5H10a6 6 0 1 0 0 12h2',
+  trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7',
+  download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
+  close:'M6 6l12 12M18 6 6 18',
+  play:'m7 4 13 8-13 8z',
+  pause:'M9 4v16m6-16v16',
+  eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
+  light:'M9 18h6m-5 3h4M8 15v-1a6 6 0 1 1 8 0v1z',
+  check:'m4 12 5 5L20 6',
+  reset:'M3 8a9 9 0 1 1 0 8M3 3v5h5',
+};
+const icon=name=>paths[name]?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[name]+'"/></svg>':'';
+const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const btn=(label,act,{style='',glyph='',value='',title=label,disabled=false}={})=>`<button type="button" class="btn ${style}" data-act="${act}" data-value="${escape(value)}" title="${escape(title)}" ${disabled?'disabled':''}>${icon(glyph)}${escape(label)}</button>`;
+const ibtn=(glyph,act,title,value='')=>`<button type="button" class="icon-button" data-act="${act}" data-value="${value}" title="${escape(title)}" aria-label="${escape(title)}">${icon(glyph)}</button>`;
+const tool=(label,glyph,act,value,on=false,disabled=false)=>`<button type="button" class="tool ${on?'on':''}" data-act="${act}" data-value="${escape(value)}" title="${escape(label)}" ${on?'aria-pressed="true"':''} ${disabled?'disabled':''}>${icon(glyph)}${escape(label)}</button>`;
+const fields=(list)=>`<div class="fields">${list.join('')}</div>`;
+const num=(label,id,value,min,max,step=1)=>`<label class="field">${escape(label)}<input name="${id}" data-input="${id}" type="number" min="${min}" max="${max}" step="${step}" value="${value}"></label>`;
+const range=(label,id,value,min,max,step=1)=>`<label class="field"><span>${label}</span><input name="${id}" data-input="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${value}"></label>`;
+const check=(label,id,checked)=>`<label class="field check"><input name="${id}" data-input="${id}" type="checkbox" ${checked?'checked':''}>${escape(label)}</label>`;
+const select=(label,id,options,value)=>`<label class="field">${escape(label)}<select name="${id}" data-input="${id}">${options.map(v=>`<option value="${escape(v)}" ${String(v)===String(value)?'selected':''}>${escape(v)}</option>`).join('')}</select></label>`;
+const head=(title,description,actions='')=>`<div class="page-head"><div><h1>${title}</h1><p>${description}</p></div><div class="head-actions">${actions}</div></div>`;
+const card=(title,body)=>`<section class="panel card"><h2>${title}</h2>${body}</section>`;
+const stat=(label,value,unit='')=>`<div class="stat"><strong>${value}</strong><span>${escape(unit||label)}</span>${unit?`<span>· ${escape(label)}</span>`:''}</div>`;
+const rounded=v=>Number(v.toFixed(2));
+function get(key,fallback){
+  try {const item=localStorage.getItem('geometry-lab:'+key);return item===null?fallback:JSON.parse(item);}
+  catch{return fallback;}
+}
+function put(key,data){try{localStorage.setItem('geometry-lab:'+key,JSON.stringify(data));return true;}catch{return false;}}
+function history(initial,onChange=()=>{}){
+  let value=initial, past=[], future=[];
+  const apply=v=>{value=v;onChange(v);};
+  return {
+    get value(){return value;},get canUndo(){return !!past.length;},get canRedo(){return !!future.length;},
+    get frames(){return [...past,value];},
+    filter(keep){past=past.filter(keep);future=future.filter(keep);},
+    add(v){if(JSON.stringify(v)===JSON.stringify(value))return;past.push(value);if(past.length>80)past.shift();future=[];apply(v);},
+    undo(){if(past.length){future.push(value);apply(past.pop());}},
+    redo(){if(future.length){past.push(value);apply(future.pop());}}
+  };
+}
+let toastTimer;
+function toast(message){
+  const node=document.querySelector('#toast');
+  node.textContent=message;node.classList.add('visible');clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>node.classList.remove('visible'),2500);
+}
+function modal(title,body){
+  const dialog=document.querySelector('#dialog');
+  document.querySelector('#dialog-title').textContent=title;
+  document.querySelector('#dialog-body').innerHTML=body;
+  if(!dialog.open)dialog.showModal();
+}
+function surfaceCanvas(canvas,draw){
+  const ctx=canvas.getContext('2d');
+  function render(){
+    const {width,height}=canvas.getBoundingClientRect();
+    if(!width||!height)return;
+    const dpr=Math.min(3,window.devicePixelRatio||1);
+    if(canvas.width!==Math.round(width*dpr))canvas.width=Math.round(width*dpr);
+    if(canvas.height!==Math.round(height*dpr))canvas.height=Math.round(height*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    draw(ctx,width,height);
+  }
+  render();
+  const observer=new ResizeObserver(render);
+  observer.observe(canvas);
+  return {render,dispose:()=>observer.disconnect()};
+}
+const bounds=(value,lo,hi)=>Math.max(lo,Math.min(hi,value));
+function readNumber(el,fallback=0){
+  if(el.value==='')return fallback;
+  const min=el.min===''?-Infinity:Number(el.min),max=el.max===''?Infinity:Number(el.max);
+  return bounds(el.valueAsNumber,min,max);
+}
+function pointerPos(canvas,e){
+  const rect=canvas.getBoundingClientRect();return [e.clientX-rect.left,e.clientY-rect.top];
+}
+function downloadCanvas(canvas,name){
+  if(!canvas)return;
+  const out=document.createElement('canvas');out.width=canvas.width;out.height=canvas.height;
+  const ctx=out.getContext('2d');ctx.fillStyle='#f2f7fb';ctx.fillRect(0,0,out.width,out.height);ctx.drawImage(canvas,0,0);
+  const anchor=document.createElement('a');anchor.download=name+'.png';anchor.href=out.toDataURL();anchor.click();
+}
+function playFrame(from,seconds,callback){
+  const start=performance.now();let id;
+  const next=now=>{
+    const v=Math.min(1,from+(now-start)/(seconds*1000));
+    callback(v);
+    if(v<1)id=requestAnimationFrame(next);
+  };
+  id=requestAnimationFrame(next);
+  return ()=>cancelAnimationFrame(id);
+}
+
+return {icon,escape,btn,ibtn,tool,fields,num,range,check,select,head,card,stat,rounded,get,put,history,toast,modal,surfaceCanvas,bounds,readNumber,pointerPos,downloadCanvas,playFrame};
+})();
+__modules["cube-lab.mjs"]=(()=>{
+const {N,key,colors,cube,example,directions,projection,primary,targetFrom,matches,surface,validModel,inBounds,fromHeights}=__modules["math.mjs"];
+
+const {solveSupported,solveFloating}=__modules["solver.mjs"];
+
+const {drawScene,defaultCamera}=__modules["scene.mjs"];
+
+const {btn,tool,ibtn,card,stat,head,get,put,history,escape,check,fields,num,range,toast,modal,surfaceCanvas,pointerPos,bounds,readNumber,playFrame}=__modules["ui.mjs"];
+
+const labels={build:'立方体搭建',views:'三视图观察',solve:'三视图反推',layers:'分层与隐藏',paint:'表面涂色'};
+const intro={
+  build:'在网格上搭一搭，转一转，观察同一个模型的不同样子。',
+  views:'从固定方向观察。点击视图里的格子，找出同一条视线上的方块。',
+  solve:'用前面、左面和上面的方格描述立体图形，找出可能的搭法。',
+  layers:'逐层拆开模型，观察被遮住的小正方体。',
+  paint:'想象把整个模型浸入颜料，数一数每颗方块有几面被涂色。',
+};
+function viewGrids(source,sides=primary,edit=false,act='view-cell',selected=''){
+  return `<div class="views ${edit?'edit':''}">${sides.map(side=>{
+    const ids=source[side];
+    return `<div class="viewblock"><div class="view-caption">${directions[side].name}</div><div class="viewgrid" aria-label="${directions[side].name}">${Array.from({length:N*N},(_,i)=>{
+      const x=i%N,y=Math.floor(i/N),id=x+','+y,v=side+'/'+id,filled=ids.includes(id);
+      return `<button data-act="${act}" data-value="${v}" class="${filled?'filled':''} ${selected===v?'mark':''}" aria-label="${directions[side].name}第${y+1}行第${x+1}列${filled?'，有方块':'，空白'}" aria-pressed="${edit?filled:selected===v}" title="第${y+1}行，第${x+1}列"></button>`;
+    }).join('')}</div></div>`;
+  }).join('')}</div>`;
+}
+function toggleCell(target,value){
+  const [side,id]=value.split('/');
+  const cells=target[side];
+  return {...target,[side]:cells.includes(id)?cells.filter(v=>v!==id):[...cells,id].sort()};
+}
+function createCubeLab(app){
+  let floating=get('floating',false);
+  let stored=get('cubes',example());
+  if(!Array.isArray(stored)||!validModel(stored,floating)||stored.some(c=>!colors.includes(c.color)))stored=example();
+  const model=history(stored,v=>{if(!app.inQuiz())put('cubes',v);});
+  let exercise=history([],()=>{});
+  const current=()=>app.inQuiz()?exercise:model;
+  let cam=defaultCamera(), edit='add', color=0, chosen=null, hover=null, mark='', preview=null;
+  let allViews=false, layer=N, solo=false, ghost=false, explode=0, sample=0;
+  let coords={x:0,y:0,z:0}, cancelReplay, replayModel=null, replaySpeed=1;
+  let target=get('target',targetFrom(example(1))), result=null, pending=false, serial=0, worker;
+  let submittedModel=null;
+  const paintOptions=[['长',3],['宽',3],['高',3]];
+  let dimensions=paintOptions.map(p=>p[1]);
+  let paintCache=null, cachedModel=null;
+  const activeModel=()=>current().value;
+  const activeFloat=()=>!app.inQuiz()&&floating;
+  const paintData=()=>{
+    const m=activeModel();
+    if(m!==cachedModel){cachedModel=m;paintCache=surface(m);}
+    return paintCache;
+  };
+  function update(next){current().add(next);app.render();}
+  function replace(next){if(!validModel(next,activeFloat())){toast('当前规则要求每颗方块有支撑。');return;}chosen=null;mark='';preview=null;update(next);}
+  function fixed(side){
+    const axis=directions[side].axis;
+    const yaw=side==='left'?-Math.PI/2:side==='right'?Math.PI/2:side==='back'?Math.PI:0;
+    cam={...cam,dx:0,dy:0,yaw,pitch:axis[1]*Math.PI/2,perspective:false};app.render();
+  }
+  function setMode(value){
+    edit=value;chosen=null;mark='';preview=null;app.render();
+  }
+  function startSolve(){
+    if(pending)return;
+    const id=++serial, data={id,target,floating:activeFloat()};
+    pending=true;result=null;app.render();
+    const done=r=>{if(id===serial){result=r;pending=false;if(app.page()==='solve'&&!app.inQuiz())app.render();}};
+    const fallback=()=>setTimeout(()=>done(data.floating?solveFloating(data.target):solveSupported(data.target)),0);
+    try {
+      worker??=new Worker(__workerUrl,{type:'module'});
+      worker.onmessage=({data})=>{if(data.id===id)done(data.result);};
+      worker.onerror=()=>{worker?.terminate();worker=null;fallback();};
+      worker.postMessage(data);
+    }catch{fallback();}
+  }
+  function resetResult(){serial++;pending=false;result=null;submittedModel=null;put('target',target);}
+  const note=()=>chosen?'点击目标位置以移动，或使用右侧坐标':edit==='orbit'?'拖动旋转 · 双指缩放和平移':edit==='add'?'点空格添加，点方块的面继续搭建':edit==='move'?'拖动方块，或点击方块再选目标位置':'点击画面中的方块';
+  function projections(){
+    const sides=allViews?Object.keys(directions):primary;
+    const ids=Object.fromEntries(sides.map(s=>[s,[...projection(activeModel(),s).keys()]]));
+    return `<section class="panel card"><div class="view-title"><h2>实时视图</h2>${btn(allViews?'仅三面':'显示六面','all-views')}</div>${viewGrids(ids,sides,false,'view-cell',mark)}<p class="fine">${mark?directions[mark.split('/')[0]].name+'已选方格 · 黄色方块在同一条视线上':'视图方向固定，跟随模型更新。'}</p></section>`;
+  }
+  function settings(){
+    const paint=app.page()==='paint';
+    const counts=paint?paintData():null;
+    const palette=['薄荷绿','天空蓝','金黄色','珊瑚粉','淡紫色'];
+    return (paint?card('外表面涂色',`<p>橙色表示颜料能到达的外表面。</p><div class="line-list">${counts.classes.map((n,i)=>`<div><span>${i?i+' 面涂色':'没有涂色'}</span><b>${n} 个</b></div>`).join('')}</div><div class="line-list"><div><span>外表面积</span><b>${counts.area} 平方单位</b></div></div>${fields(paintOptions.map(([label],i)=>num(label,'prism-'+i,dimensions[i],1,N)))}<div class="row">${btn('生成长方体','make-prism',{style:'primary'})}</div>`):'')
+    +card('搭建设置',`
+      <div class="row" aria-label="方块颜色">${colors.map((v,i)=>`<button class="choice ${color===i?'on':''}" data-act="color" data-value="${i}" style="background:${v}" aria-label="${palette[i]}" aria-pressed="${color===i}" title="${palette[i]}"></button>`).join('')}</div>
+      ${!app.inQuiz()?check('允许悬空','floating',floating):''}
+      <details class="field" ${edit==='move'?'open':''}><summary>按坐标摆放</summary>
+       ${fields([num('从左数（x）','coord-x',coords.x+1,1,N),num('从后数（z）','coord-z',coords.z+1,1,N),num('层数（y）','coord-y',coords.y+1,1,N)])}
+       <div class="row">${btn(edit==='move'?'移动到坐标':edit==='delete'?'删除该坐标':'添加到坐标','apply-coord')}</div>
+      </details>`)
+    +card('分层观察',`${range('显示至第 <b id="layer-val">'+layer+'</b> 层','layer',layer,1,N)}
+      ${check('只看所选层','solo',solo)}${check('透明模式','ghost',ghost)}
+      ${range('层间距离','explode',explode,0,1.5,.05)}
+      ${app.inQuiz()&&app.questionType()==='hidden'?'':`<div class="row">${btn('标记被遮挡方块','hidden',{glyph:'eye',style:mark==='hidden'?'on':''})}</div>`}`);
+  }
+  function solvePanel(){
+    const message=result?.error||'';
+    const examples=result?.models??[];
+    return card('绘制题目视图',`<p>点击格子填色。前面、左面的最下面是地面。</p>
+      ${viewGrids(target,primary,true,'target-cell')}
+      <div class="row">${btn('从模型取视图','capture')}${btn('清空视图','target-clear')}${btn('示例题','target-demo')}${btn('保存题目','custom-create')}</div>
+      <div class="row">${btn(pending?'计算中…':'求最少 / 最多','solve-now',{style:'primary',disabled:pending})}</div>
+      ${result&&(result.min!==undefined||result.max!==undefined)?`<div class="result"><div>最少<strong>${result.min??'待求'}</strong></div><div>最多<strong>${result.max??'待求'}</strong></div></div>`:''}
+      ${message?`<p class="error" role="status">${escape(message)}</p>`:''}
+      ${examples.length?`<div class="row">${examples.map((m,i)=>btn(examples.length===1?'查看方案':i===0?'最少方案':i===examples.length-1&&m.length===result.max?'最多方案':'另一种（'+m.length+' 个）','show-model',{value:i})).join('')}</div>`:''}
+      ${result&&!result.error&&!activeFloat()?`<p class="fine">每个上视图格至少放一颗。最高可以叠到前、左两面对应高度中的较小值。找最少时，试着让同一列同时满足两面的最高要求。</p>`:''}`);
+  }
+  const toolBar=()=>`<div class="workspace-bar"><div class="tools">
+    ${tool('添加','plus','cube-tool','add',edit==='add')}${tool('删除','minus','cube-tool','delete',edit==='delete')}${tool('移动','move','cube-tool','move',edit==='move')}${tool('转动','orbit','cube-tool','orbit',edit==='orbit')}
+    <div class="tools history">${tool('撤销','undo','cube-undo','',false,!current().canUndo)}${tool('重做','redo','cube-redo','',false,!current().canRedo)}</div></div>
+    <div class="tools">${tool('清空','trash','cube-clear','',false,!activeModel().length)}</div></div>`;
+  function stats(model=activeModel()){
+    const top=projection(model,'top').size;
+    let hidden=0;
+    const seen=new Set(Object.keys(directions).flatMap(s=>[...projection(model,s).values()].map(([c])=>key(c.x,c.y,c.z))));
+    for(const c of model)if(!seen.has(key(c.x,c.y,c.z)))hidden++;
+    return stat('小正方体',model.length,'个')+stat('最多层数',Math.max(0,...model.map(c=>c.y+1)),'层')+stat('占地',top,'格')+(app.page()==='layers'?stat('六面均被遮挡',hidden,'个'):'');
+  }
+  function html(page){
+    const quiz=app.inQuiz();
+    const studio=`<div class="workbench"><section class="panel workspace">${toolBar()}<div class="stage"><canvas id="scene" aria-label="小正方体三维搭建画布" tabindex="0"></canvas>
+      <div class="stage-top">${btn('斜视','camera-reset',{style:Math.abs(cam.yaw-.72)<.001?'on':''})}${Object.keys(directions).map(s=>btn(directions[s].name,'camera-view',{value:s})).join('')}</div>
+      <div class="stage-actions">${ibtn('plus','camera-zoom','放大','1')}${ibtn('minus','camera-zoom','缩小','-1')}${ibtn('reset','camera-reset','重置镜头')}${ibtn('eye','camera-projection',cam.perspective?'切换到正交投影':'切换到透视投影')}</div>
+      <div class="stage-note" id="scene-note">${cam.perspective?'透视':'正交'} · ${note()}</div></div>
+      ${quiz?'':`<div class="statbar" id="cube-stats">${stats()}</div>`}</section>
+      <div class="inspector">${page==='solve'&&!quiz?solvePanel():''}${quiz&&app.questionType()==='draw'?'':projections()}${settings()}</div></div>`;
+    if(quiz)return studio;
+    const checked=submittedModel===activeModel();
+    const correct=checked&&matches(activeModel(),target);
+    const status=checked?`<p class="${correct?'success':'error'}" role="status">${correct?'三个视图全部吻合！':'还有视图对不上。比较蓝色题目和绿色实时视图。'}</p>`:'';
+    const submit=page==='solve'?`<section class="panel answer-dock" aria-label="提交搭法">${status}<div class="row">${btn('提交搭法','check-target',{style:'primary',glyph:'check'})}</div></section>`:'';
+    return head(labels[page],intro[page],btn('载入示例','cube-demo',{glyph:'cube'})+btn('操作回放','replay',{glyph:'play',disabled:current().frames.length===1})+btn('导出图片','cube-export',{glyph:'download'}))+studio+submit;
+  }
+  function place(hit){
+    if(!hit)return;
+    const {c,d,ground}=hit;
+    if(edit==='delete'){
+      if(!ground)placeExact(c);
+      return;
+    }
+    if(edit==='move'&&!chosen){
+      if(ground)return;
+      chosen=key(c.x,c.y,c.z);mark='';app.render();return;
+    }
+    const p=ground?c:{x:c.x+d[0],y:c.y+d[1],z:c.z+d[2]};
+    placeExact(p);
+  }
+  function placeExact(p){
+    const m=activeModel(), id=key(p.x,p.y,p.z);
+    if(edit==='orbit')return;
+    if(!inBounds(p)){toast('已到网格边界。');return;}
+    const existing=m.find(c=>key(c.x,c.y,c.z)===id);
+    if(edit==='delete'&&!existing){toast('这格没有方块。');return;}
+    if(edit==='move'&&!chosen){
+      if(!existing){toast('先选择要移动的方块。');return;}
+      chosen=id;app.render();return;
+    }
+    if(edit!=='delete'&&existing){toast('这格已有方块。');return;}
+    const moving=edit==='move'?m.find(c=>key(c.x,c.y,c.z)===chosen):null;
+    if(edit==='move'&&!moving){chosen=null;return;}
+    const next=edit==='delete'?m.filter(c=>c!==existing):[...m.filter(c=>c!==moving),cube(p.x,p.y,p.z,moving?.color??colors[color])];
+    if(!validModel(next,activeFloat())){toast('这里会有方块悬空，请先搭好支撑。');return;}
+    if(edit!=='delete'&&(p.y+1>layer||(solo&&p.y+1!==layer))){layer=p.y+1;solo=false;toast('已自动显示至第 '+layer+' 层。');}
+    chosen=null;preview=null;mark='';update(next);
+  }
+  function hiddenSet(){
+    const model=activeModel();
+    const seen=new Set();
+    Object.keys(directions).forEach(side=>projection(model,side).forEach(([p])=>seen.add(key(p.x,p.y,p.z))));
+    return new Set(model.map(c=>key(c.x,c.y,c.z)).filter(id=>!seen.has(id)));
+  }
+  let mounted;
+  function mount(){
+    const canvas=document.querySelector('#scene');
+    if(!canvas)return;
+    let pick=()=>null, pointers=new Map(), gesture=null, dragCube=null;
+    mounted=surfaceCanvas(canvas,(ctx,w,h)=>{
+      let selected=new Set([chosen,dragCube?.id].filter(Boolean));
+      if(mark==='hidden')selected=hiddenSet();
+      else if(mark){
+        const [side,id]=mark.split('/');
+        selected=new Set((projection(activeModel(),side).get(id)??[]).map(c=>key(c.x,c.y,c.z)));
+      }
+      pick=drawScene(ctx,w,h,replayModel??activeModel(),cam,{layer,solo,ghost:ghost||mark==='hidden',explode,selection:selected,paint:app.page()==='paint'?paintData().paint:null,preview});
+      const noteEl=document.querySelector('#scene-note');
+      if(noteEl)noteEl.textContent=(cam.perspective?'透视':'正交')+' · '+(replayModel?'操作回放中':note());
+    });
+    const render=()=>mounted?.render();
+    const midpoint=([a,b])=>[(a.x+b.x)/2,(a.y+b.y)/2], dist=([a,b])=>Math.hypot(a.x-b.x,a.y-b.y);
+    function pinch(){
+      const pair=[...pointers.values()];
+      return {m:midpoint(pair),d:Math.max(1,dist(pair))};
+    }
+    canvas.onpointerdown=e=>{
+      canvas.setPointerCapture(e.pointerId);
+      pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,pan:e.shiftKey||e.button===2||e.button===1,moved:false});
+      if(pointers.size===2){gesture=pinch();dragCube=null;pointers.forEach(p=>{p.moved=true;});}
+      else if(edit==='move'&&!chosen&&!e.shiftKey&&e.button===0&&!replayModel){
+        const hit=pick(...pointerPos(canvas,e));
+        if(hit&&!hit.ground)dragCube={id:hit.id};
+      }
+      preview=null;
+    };
+    canvas.onpointermove=e=>{
+      const p=pointers.get(e.pointerId);
+      if(!p){
+        const hit=pick(...pointerPos(canvas,e));
+        preview=edit==='add'&&hit?.ground?hit.c:null;
+        render();return;
+      }
+      const dx=e.clientX-p.x,dy=e.clientY-p.y;
+      p.x=e.clientX;p.y=e.clientY;
+      if(Math.hypot(p.x-p.sx,p.y-p.sy)>4)p.moved=true;
+      if(pointers.size===2){
+        const next=pinch();
+        cam.zoom=bounds(cam.zoom*next.d/gesture.d,.4,3.5);
+        cam.dx+=next.m[0]-gesture.m[0];cam.dy+=next.m[1]-gesture.m[1];gesture=next;
+      }else if(p.moved&&dragCube){
+        const hit=pick(...pointerPos(canvas,e));
+        if(hit&&hit.id!==dragCube.id){
+          const {c,d,ground}=hit, next=ground?c:{x:c.x+d[0],y:c.y+d[1],z:c.z+d[2]};
+          preview=inBounds(next)?next:null;
+        }else preview=null;
+      }else if(p.moved){
+        if(p.pan){cam.dx+=dx;cam.dy+=dy;}
+        else{cam.yaw-=dx*.012;cam.pitch=bounds(cam.pitch+dy*.011,-Math.PI/2,Math.PI/2);}
+      }
+      render();
+    };
+    const release=(e,click)=>{
+      const p=pointers.get(e.pointerId);pointers.delete(e.pointerId);
+      const drag=dragCube;dragCube=null;
+      if(drag&&p?.moved){
+        const destination=preview;preview=null;
+        if(click&&destination){chosen=drag.id;placeExact(destination);}else render();
+        return;
+      }
+      if(click && p&&!p.moved&&!p.pan&&edit!=='orbit'&&!replayModel)place(pick(...pointerPos(canvas,e)));
+    };
+    canvas.onpointerup=e=>release(e,true);
+    canvas.onpointercancel=e=>release(e,false);
+    canvas.onpointerleave=()=>{preview=null;render();};
+    canvas.oncontextmenu=e=>e.preventDefault();
+    canvas.addEventListener('wheel',e=>{e.preventDefault();cam.zoom=bounds(cam.zoom*Math.exp(-e.deltaY*.0016),.4,3.5);render();},{passive:false});
+    canvas.onkeydown=e=>{
+      const delta={ArrowLeft:[.17,0],ArrowRight:[-.17,0],ArrowUp:[0,.17],ArrowDown:[0,-.17]}[e.key];
+      if(delta){e.preventDefault();cam.yaw+=delta[0];cam.pitch=bounds(cam.pitch+delta[1],-Math.PI/2,Math.PI/2);render();}
+    };
+    return ()=>{mounted?.dispose();mounted=null;if(cancelReplay){cancelReplay();cancelReplay=null;replayModel=null;}};
+  }
+  function exportModel(){
+    const scene=document.querySelector('#scene');
+    if(!scene)return;
+    const c=document.createElement('canvas');
+    c.width=1000;c.height=920;const ctx=c.getContext('2d');ctx.fillStyle='#f5f9fc';ctx.fillRect(0,0,1000,920);
+    const fit=Math.min(920/scene.width,600/scene.height);
+    ctx.drawImage(scene,(1000-scene.width*fit)/2,55,scene.width*fit,scene.height*fit);
+    ctx.fillStyle='#20374d';ctx.font='bold 27px system-ui';ctx.fillText('数学几何实验室 · '+activeModel().length+' 个小正方体',46,47);
+    primary.forEach((s,i)=>{
+      const x=155+i*320,y=730,p=projection(activeModel(),s);
+      ctx.fillStyle='#20374d';ctx.font='20px system-ui';ctx.fillText(directions[s].name,x,710);
+      for(let u=0;u<N;u++)for(let v=0;v<N;v++){
+        ctx.fillStyle=p.has(u+','+v)?'#46af9b':'#e2edf4';ctx.fillRect(x+u*23,y+v*23,22,22);
+      }
+    });
+    const a=document.createElement('a');a.download='立体模型和三视图.png';a.href=c.toDataURL();a.click();
+  }
+  function action(act,value){
+    switch(act){
+      case 'cube-tool':setMode(value);break;
+      case 'cube-undo':
+      case 'cube-redo':chosen=null;mark='';current()[act.slice(5)]();app.render();break;
+      case 'cube-clear':replace([]);break;
+      case 'cube-demo':sample++;replace(example((sample-1)%3));break;
+      case 'camera-view':fixed(value);break;
+      case 'camera-reset':cam=defaultCamera();app.render();break;
+      case 'camera-zoom':cam.zoom=bounds(cam.zoom*(+value>0?1.24:.81),.4,3.5);mounted?.render();break;
+      case 'camera-projection':cam.perspective=!cam.perspective;app.render();break;
+      case 'view-cell':mark=mark===value?'':value;chosen=null;app.render();break;
+      case 'all-views':allViews=!allViews;app.render();break;
+      case 'hidden':mark=mark==='hidden'?'':'hidden';chosen=null;app.render();break;
+      case 'color':color=+value;app.render();break;
+      case 'apply-coord':placeExact(coords);break;
+      case 'target-cell':target=toggleCell(target,value);resetResult();app.render();break;
+      case 'target-clear':target={front:[],left:[],top:[]};resetResult();app.render();break;
+      case 'capture':target=targetFrom(activeModel());resetResult();app.render();break;
+      case 'target-demo':target=targetFrom(example(1));resetResult();app.render();break;
+      case 'custom-create':app.custom(target);break;
+      case 'solve-now':startSolve();break;
+      case 'check-target':submittedModel=activeModel();app.render();break;
+      case 'show-model':replace(result.models[+value]);break;
+      case 'make-prism':{
+        const [l,w,h]=dimensions;
+        replace(fromHeights(Array.from({length:l*w},(_,i)=>[i%l,Math.floor(i/l),h])));break;
+      }
+      case 'cube-export':exportModel();break;
+      case 'replay':{
+        modal('操作回放',`<p>按搭建顺序重看最近 ${current().frames.length} 个步骤。</p>${range('播放速度','replay-speed',replaySpeed,.5,2,.25)}<div class="row">${btn('开始播放','replay-start',{style:'primary'})}${btn('暂停 / 结束','replay-stop')}</div>`);break;
+      }
+      case 'replay-start':{
+        document.querySelector('#dialog').close();
+        cancelReplay?.();
+        const frames=current().frames;
+        replayModel=frames[0];mounted?.render();
+        cancelReplay=playFrame(0,Math.max(1,frames.length*.48/replaySpeed),t=>{
+          replayModel=t<1?frames[Math.min(frames.length-1,Math.floor(t*frames.length))]:null;
+          mounted?.render();if(t===1)cancelReplay=null;
+        });break;
+      }
+      case 'replay-stop':cancelReplay?.();cancelReplay=null;replayModel=null;mounted?.render();break;
+      default:return false;
+    }
+    return true;
+  }
+  function input(id,el){
+    if(id.startsWith('coord-')){const k=id.at(-1);coords[k]=Math.round(readNumber(el,coords[k]+1))-1;return true;}
+    if(id.startsWith('prism-')){const i=+id.at(-1);dimensions[i]=Math.round(readNumber(el,dimensions[i]));return true;}
+    switch(id){
+      case 'floating':
+        if(!el.checked&&!validModel(activeModel(),false)){el.checked=true;toast('画面里还有悬空方块，请先补好支撑。');return true;}
+        // Old floating snapshots must not re-enter a supported workspace through undo.
+        if(!el.checked)model.filter(v=>validModel(v,false));
+        floating=el.checked;put('floating',floating);resetResult();app.render();break;
+      case 'layer':layer=+el.value;document.querySelector('#layer-val').textContent=layer;mounted?.render();break;
+      case 'ghost':ghost=el.checked;mounted?.render();break;
+      case 'solo':solo=el.checked;mounted?.render();break;
+      case 'explode':explode=+el.value;mounted?.render();break;
+      case 'replay-speed':replaySpeed=+el.value;break;
+      default:return false;
+    }
+    return true;
+  }
+  return {html,mount,action,input,get exercise(){return exercise.value;},startExercise(next=[]){exercise=history(next);chosen=null;mark='';cam=defaultCamera();edit='add';layer=N;solo=false;ghost=false;explode=0;},get model(){return model.value;}};
+}
+
+return {viewGrids,toggleCell,createCubeLab};
+})();
+__modules["plane.mjs"]=(()=>{
+const {mirror, polygonMeasure, rotate}=__modules["math.mjs"];
+
+const shapes={
+  '三角形':[[-2,-1],[2,-1],[0,2]],
+  '正方形':[[-2,-2],[2,-2],[2,2],[-2,2]],
+  '长方形':[[-3,-1],[3,-1],[3,1],[-3,1]],
+  '多边形':[[-2,-1],[1,-2],[3,0],[1,2],[-2,2]],
+};
+const piece=(name='三角形')=>name==='圆形'?{circle:[0,0],r:2}:{points:shapes[name].map(p=>[...p])};
+const tangram=()=>[
+  [[0,0],[4,0],[2,2]],[[0,0],[2,2],[0,4]],[[4,2],[4,4],[2,4]],
+  [[2,2],[3,3],[1,3]],[[4,0],[4,2],[3,1]],[[2,2],[3,1],[4,2],[3,3]],[[0,4],[1,3],[3,3],[2,4]],
+].map(points=>({points:points.map(([x,y])=>[x-2,y-2])}));
+const pieceColors=['#2c9b86','#557cd5','#e8a94d','#bd6cb3','#e87180','#1d83a7','#8c6bc4'];
+
+function transform(s,method,center,{angle=0,x=0,y=0,ratio=1}={}){
+  const point=p=>{
+    if(method==='rotate')return rotate(p,center,-angle);
+    if(method==='move')return [p[0]+x,p[1]+y];
+    if(method==='mirror')return mirror(p,center,angle);
+    return p.map((v,i)=>center[i]+(v-center[i])*ratio);
+  };
+  return s.circle?{circle:point(s.circle),r:s.r*(method==='scale'?ratio:1)}:{points:s.points.map(point)};
+}
+function contains(shape,[x,y]){
+  if(shape.circle)return Math.hypot(x-shape.circle[0],y-shape.circle[1])<=shape.r;
+  return shape.points.reduce((found,[a,b],i)=>{
+    const [c,d]=shape.points[(i+1)%shape.points.length];
+    return ((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)?!found:found;
+  },false);
+}
+function measure(shape){
+  if(shape.circle)return {area:Math.PI*shape.r**2,length:2*Math.PI*shape.r};
+  const m=polygonMeasure(shape.points);
+  return {...m,area:Math.abs(m.area)};
+}
+function geometryKey(shape){
+  const p=shape.points;
+  return p.map(q=>q.map(v=>Math.round(v*1000)).join(',')).sort().join(';');
+}
+function drawPlane(ctx,w,h,state){
+  const {pieces,original,center,active,draft,method,angle,tool,guides=[],marks=[],coordinates=true,goal,proposal}=state;
+  const unit=Math.max(13,Math.min(w/17,h/13)), origin=[w/2,h/2];
+  const xy=([x,y])=>[origin[0]+unit*x,origin[1]-unit*y];
+  const from=([x,y])=>[(x-origin[0])/unit,(origin[1]-y)/unit];
+  const line=(a,b,color,width=1)=>{ctx.beginPath();ctx.moveTo(...xy(a));ctx.lineTo(...xy(b));ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();};
+  const poly=(points,stroke,fill,width=2,close=true)=>{
+    if(!points.length)return;
+    ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(...xy(p)):ctx.moveTo(...xy(p)));if(close)ctx.closePath();
+    if(fill){ctx.fillStyle=fill;ctx.fill();}ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();
+  };
+  const circle=(point,r,stroke,fill)=>{
+    ctx.beginPath();ctx.arc(...xy(point),Math.max(0,r*unit),0,Math.PI*2);if(fill){ctx.fillStyle=fill;ctx.fill();}ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke();
+  };
+  const xlimit=Math.ceil(w/(2*unit)),ylimit=Math.ceil(h/(2*unit));
+  ctx.clearRect(0,0,w,h);
+  ctx.font='12px system-ui';ctx.fillStyle='#4d6782';
+  for(let x=-xlimit;x<=xlimit;x++){
+    line([x,-ylimit],[x,ylimit],x===0?'#7996b5':'#d5e2ee',x===0?1.6:1);
+    if(x && x%2===0&&coordinates)ctx.fillText(x,xy([x,0])[0]+3,origin[1]+15);
+  }
+  for(let y=-ylimit;y<=ylimit;y++){
+    line([-xlimit,y],[xlimit,y],y===0?'#7996b5':'#d5e2ee',y===0?1.6:1);
+    if(y&&y%2===0&&coordinates)ctx.fillText(y,origin[0]+6,xy([0,y])[1]-4);
+  }
+  if(coordinates){ctx.fillText('x',w-15,origin[1]-8);ctx.fillText('y',origin[0]+7,14);}
+  const render=(s,stroke,fill,width)=>s.circle?circle(s.circle,s.r,stroke,fill):poly(s.points,stroke,fill,width);
+  if(original){ctx.setLineDash([5,4]);render(original,'#5579ab','#5591be20');ctx.setLineDash([]);}
+  if(proposal){ctx.setLineDash([4,3]);render(proposal,'#6359a2','#907ac726');ctx.setLineDash([]);}
+  if(goal){ctx.setLineDash([4,4]);render(goal,'#aa7c32','#ffd67931');ctx.setLineDash([]);}
+  if(method==='mirror' || state.axis){
+    const a=(state.axis?.angle??angle)*Math.PI/180, p=state.axis?.center??center, delta=[Math.cos(a)*30,Math.sin(a)*30];
+    ctx.setLineDash([6,3]);line(p.map((v,i)=>v-delta[i]),p.map((v,i)=>v+delta[i]),'#975e35',1.5);ctx.setLineDash([]);
+  }
+  for(const g of guides){
+    if(g.type==='compass'){circle(g.points[0],Math.hypot(g.points[0][0]-g.points[1][0],g.points[0][1]-g.points[1][1]),'#6c58ad');continue;}
+    poly(g.points,'#8064a7',null,2,false);
+    const p=xy(g.points[1]);ctx.fillStyle='#5d4580';ctx.fillText(g.label,p[0]+6,p[1]-7);
+  }
+  pieces.forEach((s,i)=>{
+    const color=pieceColors[i%pieceColors.length];
+    render(s,color,color+(i===active?'68':'43'),i===active?2.8:2);
+    if(i===active&&s.points){s.points.forEach(p=>circle(p,.105,color,'white'));}
+  });
+  if(draft.length){poly(draft,'#5e72ad',null,2,false);draft.forEach(p=>circle(p,.08,'#5e72ad','white'));}
+  marks.forEach(p=>circle(p,.115,'#9c651e','#ffcc70'));
+  if(tool==='center'||method==='rotate'||method==='mirror'||method==='scale'){
+    circle(center,.14,'#9a611c','#ffd285');
+    const p=xy(center);ctx.fillStyle='#8a5418';ctx.fillText('O',p[0]+8,p[1]-7);
+  }
+  return from;
+}
+
+return {shapes,piece,tangram,pieceColors,transform,contains,measure,geometryKey,drawPlane};
+})();
+__modules["plane-lab.mjs"]=(()=>{
+const {splitPolygon}=__modules["math.mjs"];
+
+const {shapes,piece,tangram,transform,contains,measure,drawPlane,geometryKey}=__modules["plane.mjs"];
+
+const {btn,tool,card,stat,head,history,get,put,fields,num,range,select,check,rounded,toast,surfaceCanvas,pointerPos,readNumber,downloadCanvas,escape,bounds}=__modules["ui.mjs"];
+
+const modules={
+  draw:['自由绘图','在坐标方格纸上画图、数格子，读出顶点的数对。'],
+  transform:['平移、旋转与轴对称','在方格纸任意一点设定中心，观察图形和顶点如何移动。'],
+  cut:['分割与拼接','在图形上画出一条切割线，再把剪下的部分移动或旋转。'],
+  tangram:['七巧板','移动、旋转和翻转七块拼板，试着把它们拼成正方形。'],
+};
+function goodPolygon(points){
+  if(points.length<3 || measure({points}).area<1e-6 || new Set(points.map(p=>p.join(','))).size!==points.length)return false;
+  const cross=([x,y],[a,b],[c,d])=>(a-x)*(d-y)-(b-y)*(c-x);
+  const intersects=(a,b,c,d)=>{
+    const f=cross(a,b,c),g=cross(a,b,d),h=cross(c,d,a),j=cross(c,d,b);
+    const overlap=[0,1].every(k=>Math.min(a[k],b[k])<=Math.max(c[k],d[k])&&Math.min(c[k],d[k])<=Math.max(a[k],b[k]));
+    return f*g<=0 && h*j<=0&&overlap;
+  };
+  return !points.some((p,i)=>points.some((q,j)=>i+1<j&&!(i===0&&j===points.length-1)&&intersects(p,points[(i+1)%points.length],q,points[(j+1)%points.length])));
+}
+const start=()=>({pieces:[piece()],guides:[]});
+function createPlaneLab(app){
+  const saved=get('plane',start());
+  const store=history(saved?.pieces&&saved?.guides?saved:start(),v=>put('plane',v));
+  let puzzle=history({pieces:tangram(),guides:[]}), exercise=history(start());
+  const current=()=>app.inQuiz()?exercise:app.page()==='tangram'?puzzle:store;
+  let mode='select', method='rotate', active=0, center=[0,0], angle=90, mirrorAngle=90, dx=2,dy=0,ratio=1.5, coords=true, snap=true, keepOriginal=false;
+  let draft=[],marks=[],baseline=null,preview=null, view, goal=null,axis=null,showProposal=false;
+  const list=()=>current().value.pieces;
+  const selected=()=>list()[active];
+  const set=(pieces,guides=current().value.guides)=>{current().add({pieces,guides});app.render();};
+  function shapeCenter(s){
+    if(!s)return [0,0];
+    if(s.circle)return [...s.circle];
+    const xs=s.points.map(p=>p[0]), ys=s.points.map(p=>p[1]);
+    return [(Math.min(...xs)+Math.max(...xs))/2,(Math.min(...ys)+Math.max(...ys))/2];
+  }
+  function replace(s){const next=list().slice();next[active]=s;set(next);}
+  function apply(which=method){
+    if(!selected()){toast('先选择一个图形。');return;}
+    baseline=selected();showProposal=false;
+    const next=transform(selected(),which,center,{angle:which==='mirror'?mirrorAngle:angle,x:dx,y:dy,ratio});
+    if(keepOriginal){active=list().length;set([...list(),next]);}
+    else replace(next);
+  }
+  const actualPreview=()=>preview??list();
+  const proposal=()=>showProposal&&app.page()==='transform'&&selected()?transform(selected(),method,center,{angle:method==='mirror'?mirrorAngle:angle,x:dx,y:dy,ratio}):null;
+  function html(page){
+    const s=selected(), quiz=app.inQuiz();
+    const guideText=mode==='poly'?'点选顶点，完成后按「闭合图形」。':mode==='center'?'点击任一方格交点设定中心。':
+      mode==='cut'?'点击切割线上的两点。':mode==='protractor'?'依次点击边上的一点、角的顶点、另一条边上的一点。':
+      mode==='ruler'||mode==='line'?'点击线段两端。':mode==='compass'||mode==='circle'?'点击圆心，再点圆周上的一点。':'点击选择或拖动图形，方格可帮助对齐。';
+    const measureHtml=app.questionType()==='area'?'':measureStats();
+    const controls=page==='transform'||page==='tangram'||page==='cut'||quiz;
+    return (quiz?'':head(...modules[page],btn('导出方格纸','plane-export',{glyph:'download'})))+
+     `<div class="workbench"><section class="panel workspace"><div class="workspace-bar"><div class="tools">
+      ${tool('选择 / 拖动','move','plane-mode','select',mode==='select')}${tool('画多边形','plane','plane-mode','poly',mode==='poly')}${tool('画圆','orbit','plane-mode','circle',mode==='circle')}
+      ${tool('设中心','plus','plane-mode','center',mode==='center')}${tool('切割','ruler','plane-mode','cut',mode==='cut')}
+      <div class="tools history">${tool('撤销','undo','plane-undo','',false,!current().canUndo)}${tool('重做','redo','plane-redo','',false,!current().canRedo)}</div>
+      ${mode==='poly'?btn('闭合图形','close-poly',{style:'primary'}):''}
+      </div></div><div class="stage"><canvas id="plane" tabindex="0" aria-label="可编辑的二维坐标方格纸"></canvas><div class="stage-note">${guideText}</div></div>
+      <div class="statbar" id="plane-stats">${measureHtml}</div></section>
+      <div class="inspector">
+      ${controls?card('图形变换',`
+        <div class="row">${[['rotate','旋转'],['move','平移'],['mirror','轴对称'],['scale','缩放']].map(([id,label])=>btn(label,'plane-method',{value:id,style:method===id?'on':''})).join('')}</div>
+        ${method==='rotate'?range('旋转角度 <b id="angle-value">'+angle+'°</b>（正数为顺时针）','plane-angle',angle,-180,180)
+          :method==='move'?fields([num('水平格数','plane-dx',dx,-15,15),num('竖直格数','plane-dy',dy,-15,15)])
+          :method==='mirror'?select('对称轴方向','plane-axis',['水平（0°）','垂直（90°）','斜向（45°）','斜向（135°）'],({0:'水平（0°）',90:'垂直（90°）',45:'斜向（45°）',135:'斜向（135°）'})[mirrorAngle])
+          :num('缩放倍数','plane-ratio',ratio,.1,8,.1)}
+        ${method==='move'?'':fields([num('中心 x','plane-cx',center[0],-15,15,.25),num('中心 y','plane-cy',center[1],-15,15,.25)])}
+        ${check('变换时保留原图','plane-keep',keepOriginal)}
+        <div class="row">${btn('应用变换','transform-apply',{style:'primary',disabled:!s})}${btn('移除原图虚线','plane-baseline',{disabled:!baseline})}</div>`):''}
+      ${page==='tangram'?card('七巧板',`${quiz?'':`<div class="row">${btn('打散拼板','tangram-scatter')}${btn('还原正方形','tangram-reset')}</div>`}<div class="row">${btn('左转 45°','tangram-rot',{value:-45,disabled:!s})}${btn('右转 45°','tangram-rot',{value:45,disabled:!s})}${btn('右转 90°','tangram-rot',{value:90,disabled:!s})}${btn('左右翻转','tangram-flip',{value:90,disabled:!s})}</div><p>拼成边长 4 格的正方形。选中一块后，可以拖动、原地转动或翻面。</p>`):card('添加图形',`<div class="row">${[...Object.keys(shapes),'圆形'].map(v=>btn(v,'add-shape',{value:v})).join('')}</div>`)}
+      ${card('方格纸工具',`<div class="row">${[['ruler','直尺'],['protractor','量角器'],['compass','圆规'],['line','辅助线']].map(([v,l])=>btn(l,'plane-mode',{value:v,style:mode===v?'on':''})).join('')}</div>
+        ${check('吸附到方格交点','plane-snap',snap)}${check('显示坐标','plane-coords',coords)}
+        <div class="row">${btn('复制所选','plane-duplicate',{disabled:!s})}${btn('删除所选','plane-delete',{disabled:!s})}${btn('清空画布','plane-clear')}${btn('清除辅助线','guides-clear',{disabled:!current().value.guides.length})}</div>
+        <div id="plane-points">${pointLabels()}</div>`)}
+      </div></div>`;
+  }
+  function measureStats(){
+    const s=actualPreview()[active], m=s?measure(s):{area:0,length:0};
+    return stat('所选面积',rounded(m.area),'平方单位')+stat('所选周长',rounded(m.length),'单位')+stat('图形',list().length,'个');
+  }
+  function pointLabels(){
+    const s=actualPreview()[active];
+    if(!s||!coords)return '';
+    if(s.circle)return '<p class="fine">圆心（'+s.circle.map(rounded).join('，')+'） · 半径 '+rounded(s.r)+'</p>';
+    return '<p class="fine">'+s.points.map((p,i)=>String.fromCharCode(65+i)+'（'+p.map(rounded).join('，')+'）').join(' · ')+'</p>';
+  }
+  function redraw(){
+    view?.render();
+    const stats=document.querySelector('#plane-stats'),pts=document.querySelector('#plane-points');
+    if(stats&&app.questionType()!=='area')stats.innerHTML=measureStats();
+    if(pts)pts.innerHTML=pointLabels();
+  }
+  function mount(){
+    const canvas=document.querySelector('#plane');
+    if(!canvas)return;
+    let map=()=>[0,0], pointer=null;
+    view=surfaceCanvas(canvas,(ctx,w,h)=>{map=drawPlane(ctx,w,h,{pieces:actualPreview(),original:baseline,center,active,draft,method,angle:mirrorAngle,tool:mode,guides:current().value.guides,marks,coordinates:coords,goal,axis,proposal:proposal()});});
+    const world=e=>map(pointerPos(canvas,e));
+    const snapPoint=p=>snap?p.map(Math.round):p.map(rounded);
+    canvas.onpointerdown=e=>{
+      if(pointer)return;
+      canvas.setPointerCapture(e.pointerId);
+      const p=world(e);
+      pointer={id:e.pointerId,p,drag:false,shape:null};
+      if(mode==='select'){
+        const index=list().findLastIndex(s=>contains(s,p));
+        if(index>=0){active=index;pointer.shape=list()[index];redraw();}
+      }
+    };
+    canvas.onpointermove=e=>{
+      if(mode!=='select'||pointer?.id!==e.pointerId||!pointer.shape)return;
+      const p=world(e);
+      const delta=snapPoint(p.map((v,i)=>v-pointer.p[i]));
+      if(Math.hypot(...delta)<.01&&!pointer.drag)return;
+      pointer.drag=true;preview=list().slice();preview[active]=transform(pointer.shape,'move',center,{x:delta[0],y:delta[1]});redraw();
+    };
+    canvas.onpointerup=e=>{
+      if(pointer?.id!==e.pointerId)return;
+      const p=pointer;pointer=null;
+      if(p.drag&&preview){const next=preview;preview=null;baseline=p.shape;set(next);return;}
+      if(mode!=='select')click(snapPoint(world(e)));else if(p.shape)app.render();
+    };
+    canvas.onpointercancel=()=>{pointer=null;preview=null;redraw();};
+    canvas.onkeydown=e=>{
+      const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];
+      if(d&&selected()){e.preventDefault();replace(transform(selected(),'move',center,{x:d[0],y:d[1]}));document.querySelector('#plane')?.focus();}
+      if(e.key==='Enter'&&mode==='poly')action('close-poly');
+    };
+    return ()=>{view?.dispose();view=null;preview=null;};
+  }
+  function click(p){
+    if(mode==='center'){center=p;mode='select';showProposal=true;app.render();return;}
+    if(mode==='poly'){if(draft.length>=24){toast('最多可画 24 个顶点。');return;}if(draft.length>2&&p.join(',')===draft[0].join(',')){action('close-poly');return;}draft.push(p);redraw();return;}
+    if(!marks.length){marks=[p];redraw();return;}
+    const a=marks[0];
+    if(mode==='protractor'&&marks.length===1){marks.push(p);redraw();return;}
+    const length=Math.hypot(a[0]-p[0],a[1]-p[1]);
+    if(mode==='circle'){
+      marks=[];if(!length){toast('请选择两个不同的点。');redraw();return;}
+      active=list().length;set([...list(),{circle:a,r:length}]);return;
+    }
+    if(mode==='cut'){
+      marks=[];
+      const s=selected(), pieces=s?.points&&length?splitPolygon(s.points,a,p):null;
+      if(!pieces){toast('这条线需要把选中的多边形分成两块。');redraw();return;}
+      const next=list().slice();next.splice(active,1,...pieces.map(points=>({points})));
+      baseline=null;set(next);return;
+    }
+    let label='';
+    if(mode==='protractor'){
+      const b=marks[1], u=[a[0]-b[0],a[1]-b[1]],v=[p[0]-b[0],p[1]-b[1]],den=Math.hypot(...u)*Math.hypot(...v);
+      if(!den){marks=[];redraw();return;}
+      label=rounded(Math.acos(bounds((u[0]*v[0]+u[1]*v[1])/den,-1,1))*180/Math.PI)+'°';
+    }
+    if(mode==='ruler')label=rounded(length)+' 格';
+    const points=[...marks,p];marks=[];
+    set(list(),[...current().value.guides,{type:mode,points,label}]);
+  }
+  function action(act,v){
+    switch(act){
+      case 'plane-mode':mode=v;marks=[];draft=[];app.render();break;
+      case 'plane-method':method=v;showProposal=true;app.render();break;
+      case 'add-shape':active=list().length;baseline=null;set([...list(),piece(v)]);break;
+      case 'close-poly':
+        if(!goodPolygon(draft)){toast('请用至少 3 个不同的点画出边线不交叉的图形。');break;}
+        active=list().length;set([...list(),{points:draft}]);draft=[];mode='select';app.render();break;
+      case 'plane-duplicate':
+        if(selected()){const copy=transform(selected(),'move',[0,0],{x:1,y:0});active=list().length;baseline=null;set([...list(),copy]);}break;
+      case 'plane-delete':if(selected()){const next=list().filter((_,i)=>i!==active);active=Math.max(0,active-1);baseline=null;set(next);}break;
+      case 'plane-clear':active=0;baseline=null;draft=[];marks=[];set([],[]);break;
+      case 'guides-clear':set(list(),[]);break;
+      case 'plane-undo':
+      case 'plane-redo':current()[act.slice(6)]();active=Math.min(active,Math.max(0,list().length-1));baseline=null;app.render();break;
+      case 'transform-apply':apply();break;
+      case 'plane-baseline':baseline=null;app.render();break;
+      case 'plane-export':downloadCanvas(document.querySelector('#plane'),'几何方格纸');break;
+      case 'tangram-reset':active=0;baseline=null;set(tangram(),[]);break;
+      case 'tangram-scatter':{
+        const offsets=[[-4,2],[4,2],[4,-1],[-1,-3],[-3,-2],[2,2],[2,-3]];
+        baseline=null;active=0;set(tangram().map((s,i)=>transform(transform(s,'rotate',s.points[0],{angle:(i%4)*90}),'move',[0,0],{x:offsets[i][0],y:offsets[i][1]})),[]);break;
+      }
+      case 'tangram-rot':
+        if(selected()){baseline=selected();replace(transform(selected(),'rotate',shapeCenter(selected()).map(Math.round),{angle:+v}));}break;
+      case 'tangram-flip':
+        if(selected()){baseline=selected();replace(transform(selected(),'mirror',shapeCenter(selected()).map(Math.round),{angle:+v}));}break;
+      default:return false;
+    }
+    return true;
+  }
+  function input(id,el){
+    if(!id.startsWith('plane-'))return false;
+    switch(id){
+      case 'plane-angle':angle=+el.value;document.querySelector('#angle-value').textContent=angle+'°';break;
+      case 'plane-axis':mirrorAngle=+el.value.match(/\d+/)[0];break;
+      case 'plane-dx':dx=readNumber(el,dx);break;
+      case 'plane-dy':dy=readNumber(el,dy);break;
+      case 'plane-ratio':ratio=readNumber(el,ratio);break;
+      case 'plane-cx':center[0]=readNumber(el,center[0]);break;
+      case 'plane-cy':center[1]=readNumber(el,center[1]);break;
+      case 'plane-snap':snap=el.checked;break;
+      case 'plane-coords':coords=el.checked;break;
+      case 'plane-keep':keepOriginal=el.checked;return true;
+      default:return false;
+    }
+    showProposal=true;redraw();return true;
+  }
+  return {html,mount,action,input,startExercise(config={}){
+    exercise=history({pieces:config.pieces??[piece()],guides:[]});active=0;baseline=null;preview=null;mode='select';method=config.method??'rotate';
+    center=[...(config.center??[0,0])];angle=90;mirrorAngle=90;dx=0;dy=0;keepOriginal=Boolean(config.keepOriginal);draft=[];marks=[];goal=config.goal??null;axis=config.axis??null;
+  },leaveExercise(){goal=null;axis=null;keepOriginal=false;draft=[];marks=[];active=0;baseline=null;},exercise:()=>exercise.value.pieces};
+}
+
+return {createPlaneLab};
+})();
+__modules["nets.mjs"]=(()=>{
+const steps=[[1,0],[-1,0],[0,1],[0,-1]];
+const plus=(a,b)=>a.map((v,i)=>v+b[i]);
+const scale=(a,s)=>a.map(v=>v*s);
+const neg=a=>scale(a,-1);
+const cross=([x,y,z],[a,b,c])=>[y*c-z*b,z*a-x*c,x*b-y*a];
+const coordinates=(p,axis,t)=>plus(plus(scale(p,Math.cos(t)),scale(cross(axis,p),Math.sin(t))),scale(axis,axis.reduce((s,v,i)=>s+v*p[i],0)*(1-Math.cos(t))));
+const id=p=>p.join(',');
+function normalize(points){
+  const minX=Math.min(...points.map(p=>p[0])), minY=Math.min(...points.map(p=>p[1]));
+  return points.map(([x,y])=>[x-minX,y-minY]).sort((a,b)=>a[1]-b[1]||a[0]-b[0]);
+}
+function canonical(points){
+  const variants=[];
+  for(const swap of [false,true])for(const sx of [-1,1])for(const sy of [-1,1]){
+    variants.push(normalize(points.map(([x,y])=>swap?[sx*y,sy*x]:[sx*x,sy*y])).map(id).join(';'));
+  }
+  return variants.sort()[0];
+}
+function tree(points){
+  if(!points.length)return [];
+  const targets=new Set(points.map(id)), queue=[{p:points[Math.floor(points.length/2)],parent:-1,step:[0,0]}], seen=new Set([id(queue[0].p)]);
+  for(let i=0;i<queue.length;i++)for(const step of steps){
+    const p=plus(queue[i].p,step), index=id(p);
+    if(targets.has(index)&&!seen.has(index)){seen.add(index);queue.push({p,parent:i,step});}
+  }
+  return queue;
+}
+function canFold(points){
+  const nodes=tree(points);
+  if(points.length!==6||nodes.length!==6)return false;
+  const connections=points.reduce((sum,p)=>sum+steps.filter(step=>points.some(q=>id(q)===id(plus(p,step)))).length,0)/2;
+  if(connections!==5)return false;
+  const normals=new Set();
+  const basis=[];
+  for(const {parent,step:[x,y]} of nodes){
+    if(parent<0){basis.push([[1,0,0],[0,1,0],[0,0,1]]);continue;}
+    const [u,v,n]=basis[parent];
+    basis.push(x?[scale(n,-x),v,scale(u,x)]:[u,scale(n,-y),scale(v,y)]);
+  }
+  basis.forEach(([, , n])=>normals.add(id(n)));
+  return normals.size===6;
+}
+function cubeNets(){
+  let shapes=new Map([['0,0',[[0,0]]]]);
+  for(let length=1;length<6;length++){
+    const next=new Map();
+    for(const points of shapes.values()){
+      for(const p of points)for(const step of steps){
+        const q=plus(p,step);
+        if(points.some(v=>id(v)===id(q)))continue;
+        const name=canonical([...points,q]);
+        if(!next.has(name))next.set(name,name.split(';').map(v=>v.split(',').map(Number)));
+      }
+    }
+    shapes=next;
+  }
+  return [...shapes.values()].filter(canFold);
+}
+const palette=['#59c5ae','#ffcb70','#74a7ed','#ccabef','#f399aa','#8cce8d'];
+function polygon(ctx,points,fill,stroke='#465675'){
+  ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();
+  ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=1.6;ctx.stroke();
+}
+function drawNet(ctx,w,h,points,amount,prism=false){
+  if(!points.length)return;
+  const nodes=tree(normalize(points)), frames=[], angle=amount*Math.PI/2;
+  const raw=Array.isArray(prism)?prism:prism?[1.35,1,.72]:[1,1,1];
+  const dimensions=Array.isArray(prism)?raw.map(v=>v/2):raw;
+  const unit=Math.min(w,h)*.142;
+  const orient=(axis,vec,t)=>coordinates(vec,axis,t);
+  for(const {parent, step:[x,y]} of nodes){
+    if(parent<0){frames.push({c:[0,0,0],u:[1,0,0],v:[0,1,0],a:dimensions[0],b:dimensions[1],d:dimensions[2]});continue;}
+    const {c,u,v,a,b,d}=frames[parent];
+    const right=x?orient(v,u,-x*angle):u, down=y?orient(u,v,y*angle):v;
+    const across=x?d:a, tall=y?d:b, deep=x?a:b;
+    const middle=plus(c,x?scale(u,x*a/2):scale(v,y*b/2));
+    frames.push({c:plus(middle,x?scale(right,x*across/2):scale(down,y*tall/2)),u:right,v:down,a:across,b:tall,d:deep});
+  }
+  const yaw=amount*.58, tilt=amount*.37;
+  const projected=frames.map(({c,u,v,a,b},i)=>{
+    const points=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([s,t])=>{
+      const [x,y,z]=plus(c,plus(scale(u,s*a/2),scale(v,t*b/2)));
+      const rx=x*Math.cos(yaw)-z*Math.sin(yaw), rz=x*Math.sin(yaw)+z*Math.cos(yaw);
+      return [rx*unit,(y*Math.cos(tilt)-rz*Math.sin(tilt))*unit,y*Math.sin(tilt)+rz*Math.cos(tilt)];
+    });
+    return {points, fill:palette[i%palette.length], depth:points.reduce((sum,p)=>sum+p[2],0)/4};
+  });
+  const all=projected.flatMap(p=>p.points);
+  const xs=all.map(p=>p[0]), ys=all.map(p=>p[1]);
+  const spanX=Math.max(1,Math.max(...xs)-Math.min(...xs)), spanY=Math.max(1,Math.max(...ys)-Math.min(...ys));
+  const fit=Math.min(1,(w*.84)/spanX,(h*.8)/spanY);
+  const center=[(Math.max(...xs)+Math.min(...xs))/2,(Math.max(...ys)+Math.min(...ys))/2];
+  projected.sort((a,b)=>b.depth-a.depth).forEach(({points,fill})=>polygon(ctx,points.map(([x,y])=>[(x-center[0])*fit+w/2,(y-center[1])*fit+h/2]),fill));
+}
+
+function drawRoundNet(ctx,w,h,amount,cone){
+  const r=Math.min(w*.135,h*.15), cx=w/2, cy=h/2, steps=120, eye=[.48,.40,.78], halfHeight=cone?r*.75:r, slant=Math.hypot(r,2*halfHeight);
+  const view=([x,y,z])=>[cx+x*.86-z*.51,cy+y*.92-(x*.51+z*.86)*.38,x*eye[0]+y*eye[1]+z*eye[2]];
+  const blend=(a,b)=>a.map((v,i)=>v+(b[i]-v)*amount);
+  const patches=[];
+  const add=(points,color)=>{const projected=points.map(view);patches.push({points:projected,color,depth:projected.reduce((s,p)=>s+p[2],0)/projected.length});};
+  for(let i=0;i<steps;i++){
+    const curved=(t,top)=>{
+      const a=(t-.5)*Math.PI*2;
+      if(cone){
+        if(top)return [0,-halfHeight,0];
+        const s=(t-.5)*Math.PI*2*r/slant;
+        return blend([Math.sin(s)*slant,Math.cos(s)*slant-halfHeight,0],[r*Math.sin(a),halfHeight,r*(Math.cos(a)-1)]);
+      }
+      if(amount<.0001)return [a*r,top?-r:r,0];
+      return [r/amount*Math.sin(a*amount),top?-r:r,r/amount*(Math.cos(a*amount)-1)];
+    };
+    const a=i/steps,b=(i+1)/steps;
+    add([curved(a,true),curved(b,true),curved(b,false),curved(a,false)],i%4===0?'#80cfbf':'#75caba');
+  }
+  for(const sign of cone?[1]:[-1,1]){
+    const disk=[];
+    for(let i=0;i<steps;i++){
+      const a=i*Math.PI*2/steps;
+      const hinge=cone?slant-halfHeight+(2*halfHeight-slant)*amount:sign*halfHeight;
+      const distance=r*(1+Math.sin(a)), theta=amount*Math.PI/2;
+      disk.push([r*Math.cos(a),hinge+sign*distance*Math.cos(theta),-distance*Math.sin(theta)]);
+    }
+    add(disk,sign===1?'#ffd488':'#a0c7f4');
+  }
+  patches.sort((a,b)=>a.depth-b.depth).forEach(p=>polygon(ctx,p.points,p.color,p.color));
+}
+
+return {normalize,canFold,cubeNets,drawNet,drawRoundNet};
+})();
+__modules["measure.mjs"]=(()=>{
+const {cube}=__modules["math.mjs"];
+
+const {drawScene,defaultCamera}=__modules["scene.mjs"];
+
+const lessons=[
+  {id:'para',name:'平行四边形面积',summary:'沿着高剪开，把左边的三角形平移到右边。',formula:'长方形面积 = 底 × 高',params:[['底',6],['高',4]]},
+  {id:'tri',name:'三角形面积',summary:'翻转一个同样大的三角形，拼成平行四边形。',formula:'三角形面积 = 底 × 高 ÷ 2',params:[['底',6],['高',4]]},
+  {id:'trap',name:'梯形面积',summary:'旋转一个同样大的梯形，拼成平行四边形。',formula:'梯形面积 =（上底 + 下底）× 高 ÷ 2',params:[['上底',3],['下底',6],['高',4]]},
+  {id:'circle',name:'圆的面积',summary:'把扇形交错排列。等分越多，拼出的图形越接近长方形。',formula:'圆的面积 = π × 半径²',params:[['半径',3],['等分数',24]]},
+  {id:'prism',name:'长方体体积',summary:'先数第一层的小正方体，再看可以放多少层。',formula:'长方体体积 = 长 × 宽 × 高',params:[['长',4],['宽',3],['高',3]]},
+  {id:'water',name:'圆柱与圆锥体积',summary:'同底等高时，三次装满圆锥的水刚好装满圆柱。',formula:'圆锥体积 = 圆柱体积 ÷ 3',params:[['半径',3],['高',4]]},
+];
+const values=({id},[a,b,c])=>{
+  if(id==='para')return a*b;
+  if(id==='tri')return a*b/2;
+  if(id==='trap')return (a+b)*c/2;
+  if(id==='circle')return Math.PI*a*a;
+  if(id==='prism')return a*b*c;
+  return Math.PI*a*a*b/3;
+};
+function blend(a,b,t){return a.map((v,i)=>v+(b[i]-v)*t);}
+const rotateAt=([x,y],[a,b],angle)=>[a+(x-a)*Math.cos(angle)-(y-b)*Math.sin(angle),b+(x-a)*Math.sin(angle)+(y-b)*Math.cos(angle)];
+function drawMeasure(ctx,w,h,lesson,params,t){
+  const {id}=lesson,[a,b,c]=params;
+  ctx.clearRect(0,0,w,h);
+  const s=Math.min(w/19,h/13), x=w/2,y=h/2;
+  const pt=([a,b])=>[x+a*s,y+b*s];
+  function poly(points,paint,stroke='#2e687e'){
+    ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(...pt(p)):ctx.moveTo(...pt(p)));ctx.closePath();
+    ctx.fillStyle=paint;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=1.7;ctx.stroke();
+  }
+  function label(str,point){ctx.fillStyle='#315572';ctx.textAlign='center';ctx.font='600 15px system-ui';ctx.fillText(str,...pt(point));}
+  if(id==='prism'){
+    const all=[];
+    for(let j=0;j<c;j++)for(let k=0;k<b;k++)for(let i=0;i<a;i++){
+      if(all.length<Math.ceil(a*b*c*t))all.push(cube(i,j,k));
+    }
+    drawScene(ctx,w,h,all,defaultCamera());return;
+  }
+  if(id==='para'){
+    const d=Math.min(1.6,a*.43), l=-a/2-d/2, r=l+a, top=-b/2, base=b/2;
+    poly([[l+d,top],[r+d,top],[r,base],[l+d,base]],'#7ed6c4');
+    poly([[l+d,top],[l+d,base],[l,base]].map(([x,y])=>[x+a*t,y-Math.sin(t*Math.PI)*.5]),'#f9c772');
+    label('底 '+a,[l+a/2+d*t,base+.65]);label('高 '+b,[r+d+.8,0]);return;
+  }
+  if(id==='tri'||id==='trap'){
+    const bottom=id==='tri'?a:b, top=id==='tri'?0:a, height=id==='tri'?b:c;
+    const l=-bottom/2-1.4, ty=-height/2, by=height/2, shift=id==='tri'?bottom*.31:(bottom-top)/2;
+    const p=[l+shift,ty],q=[l+shift+top,ty],r=[l+bottom,by],j=[l,by];
+    const main=id==='tri'?[p,r,j]:[p,q,r,j];
+    const pivot=blend(q,r,.5);
+    poly(main,'#7ed6c4');
+    const translated=main.map(v=>{
+      const point=rotateAt(v,pivot,Math.PI*t);
+      return [point[0]+.86*(1-t),point[1]-.33*(1-t)];
+    });
+    ctx.globalAlpha=.83;poly(translated,'#f9c772');ctx.globalAlpha=1;
+    label('高 '+height,[l-.8,0]);
+    if(id==='tri')label('底 '+a,[l+bottom/2,by+.65]);
+    else{label('上底 '+a,[l+shift+top/2,ty-.45]);label('下底 '+b,[l+bottom/2,by+.65]);}
+    return;
+  }
+  if(id==='circle'){
+    const n=b, r=Math.min(a,3.4), delta=Math.PI*2/n, step=2*r*Math.sin(delta/2);
+    for(let i=0;i<n;i++){
+      const mid=-Math.PI/2+delta*i, side=i<n/2?1:-1, j=i%(n/2);
+      const target=[(j-(n/2-1)/2)*step+(side===1?0:step/2),side?-r*.5*side:0];
+      const center=blend([-.8*(1-t),0],target,t), goal=side*Math.PI/2;
+      const axis=mid+(goal-mid)*t;
+      const points=[center];
+      for(let j=0;j<=7;j++){const angle=axis+delta*(j/7-.5);points.push([center[0]+Math.cos(angle)*r,center[1]+Math.sin(angle)*r]);}
+      poly(points,side===1?'#75cdbd':'#ffce81','#448f91');
+    }
+    if(t>.85)label('长度接近 πr，高度接近 r',[0,r*.7+.65]);return;
+  }
+  const r=Math.min(2.4,a*.6), hh=Math.min(6,b), base=hh/2;
+  const ellipse=(cx,cy,rx,ry,fill)=>{
+    if(rx<=0)return;
+    ctx.beginPath();ctx.ellipse(...pt([cx,cy]),rx*s,ry*s,0,0,Math.PI*2);
+    ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle='#477d8e';ctx.stroke();
+  };
+  const pass=Math.min(3,Math.floor(t*3+1e-6)), pour=t>=1?1:Math.max(0,t*3-pass);
+  const hAir=hh*Math.cbrt(pour), cy=-base+hAir, coneR=r*(hAir/hh);
+  const water=base-hh*t, left=-3.1,right=3.1;
+  ellipse(left,base,r,r*.28,'#d7edf3');
+  poly([[left,-base],[left+r,base],[left-r,base]],'#e4f3f7aa');
+  if(t<1&&pour<0.999){
+    if(coneR>0.02){poly([[left-coneR,cy],[left+coneR,cy],[left+r,base],[left-r,base]],'#5bbdde');ellipse(left,base,r,r*.28,'#5bbdde');ellipse(left,cy,coneR,coneR*.28,'#9edff3');}
+    else{poly([[left,-base],[left+r,base],[left-r,base]],'#5bbdde');ellipse(left,base,r,r*.28,'#5bbdde');}
+  }
+  poly([[right-r,-base],[right+r,-base],[right+r,base],[right-r,base]],'#e4f3f7');
+  ellipse(right,base,r,r*.28,'#d5edf4');
+  if(t>0){poly([[right-r,water],[right+r,water],[right+r,base],[right-r,base]],'#5bbdde');ellipse(right,base,r,r*.28,'#5bbdde');ellipse(right,water,r,r*.28,'#9edff3');}
+  ellipse(right,-base,r,r*.28,'#e4f3f754');
+  label('圆锥',[left,base+.85]);label('圆柱',[right,base+.85]);label('已倒完 '+pass+' 次',[0,-base-.65]);
+}
+
+return {lessons,values,drawMeasure};
+})();
+__modules["lesson-lab.mjs"]=(()=>{
+const {cubeNets,canFold,drawNet,drawRoundNet}=__modules["nets.mjs"];
+
+const {lessons,values,drawMeasure}=__modules["measure.mjs"];
+
+const {btn,card,stat,head,range,select,rounded,toast,surfaceCanvas,playFrame,downloadCanvas,escape}=__modules["ui.mjs"];
+
+const nets=cubeNets();
+const kinds=['正方体','长方体','圆柱','圆锥','自画六格'];
+function netEditor(points,act){
+  return '<div class="views edit"><div class="viewblock"><div class="viewgrid">'+Array.from({length:36},(_,i)=>{
+    const x=i%6,y=Math.floor(i/6),filled=points.some(p=>p[0]===x&&p[1]===y);
+    return `<button data-act="${act}" data-value="${x},${y}" class="${filled?'filled':''}" aria-label="第${y+1}行第${x+1}列" aria-pressed="${filled}"></button>`;
+  }).join('')+'</div></div></div>';
+}
+function createLessonLab(app){
+  let kind=kinds[0], net=0, custom=[], checked=false, lesson=0, prismDims=[3,2,1];
+  let value=0, speed=1, cancel=null, view;
+  const parameters=lessons.map(l=>l.params.map(p=>p[1]));
+  const netPoints=()=>kind==='自画六格'?custom:nets[net];
+  const lessonValue=()=>values(lessons[lesson],parameters[lesson]);
+  function animation(isNet){
+    return card('动画控制',`${range(isNet?'折叠进度 <b id="animation-value">'+Math.round(value*100)+'%</b>':'演示进度 <b id="animation-value">'+Math.round(value*100)+'%</b>','animation',Math.round(value*100),0,100)}
+    ${select('播放速度','animation-speed',['0.5 倍','1 倍','1.5 倍','2 倍'],speed+' 倍')}
+    <div class="row">${btn('播放','animation-play',{glyph:'play',style:'primary'})}${btn('暂停','animation-pause',{glyph:'pause'})}${btn('单步','animation-step')}${btn('重来','animation-reset',{glyph:'reset'})}</div>`);
+  }
+  function stage(title,sub,note,toolbar,panel,stats){
+    return head(title,sub,btn('导出图片','lesson-export',{glyph:'download'}))+`<div class="workbench"><section class="panel workspace"><div class="workspace-bar">${toolbar}</div><div class="stage net-stage"><canvas id="lesson-canvas" aria-label="${escape(title)}动画"></canvas><div class="stage-note">${note}</div></div><div class="statbar" id="lesson-stats">${stats}</div></section><div class="inspector">${panel}</div></div>`;
+  }
+  function html(page){
+    if(page==='nets'){
+      const customCard=kind==='自画六格'?card('绘制展开图',`<p>涂出六格，再检验它们能否折成正方体。</p>${netEditor(custom,'net-cell')}<div class="row">${btn('检验展开图','net-check',{style:'primary'})}${btn('清空','net-clear')}</div>${checked?`<p class="${canFold(custom)?'success':'error'}" role="status">${canFold(custom)?'可以折成正方体。播放动画验证。':'这六格不能折成正方体。检查相邻的边，以及折起后会重叠的面。'}</p>`:''}`):'';
+      const prismCard=kind==='长方体'?card('长方体尺寸',['长','宽','高'].map((label,i)=>range(label+' <b id="prism-dim-'+i+'">'+prismDims[i]+'</b>','prism-dim-'+i,prismDims[i],1,4,.5)).join('')):'';
+      return stage('展开与折叠','沿着相连的边折一折，看看哪些面最后合在一起。','拖动右侧进度条，观察每条折痕。','<div class="tools">'+kinds.map(v=>btn(v,'net-kind',{value:v,style:v===kind?'on':''})).join('')+'</div>',
+      ((kind==='正方体'||kind==='长方体')?card('挑选展开图',`<p>${kind==='正方体'?'正方体共有 11 种不同的展开图。':'改变各组对面的长、宽、高，观察长方体展开图。'}</p><div class="row">${nets.map((_,i)=>btn(String(i+1),'net-index',{value:i,style:i===net?'on':''})).join('')}</div>`):'')+prismCard+customCard+animation(true),netStats());
+    }
+    const l=lessons[lesson];
+    return stage('面积与体积','动手剪、拼、填充，观察公式是怎样得出来的。',escape(l.summary),'<div class="tools">'+lessons.map((l,i)=>btn(l.name,'lesson-index',{value:i,style:i===lesson?'on':''})).join('')+'</div>',
+     card(l.name,`<p>${escape(l.summary)}</p>${l.params.map(([label],i)=>range(label+' <b id="lesson-param-'+i+'">'+parameters[lesson][i]+'</b>','lesson-param-'+i,parameters[lesson][i],l.id==='circle'&&i===1?4:1,l.id==='circle'&&i===1?60:6,l.id==='circle'&&i===1?2:1)).join('')}`)+animation(false),lessonStats());
+  }
+  function netStats(){return stat('图形',kind==='自画六格'?'自画':kind)+stat('已折叠',Math.round(value*100)+'%');}
+  function lessonStats(){
+    const l=lessons[lesson], dimensional=l.id==='prism'||l.id==='water';
+    return value>.97?stat(l.id==='water'?'圆锥体积':l.name,rounded(lessonValue()),dimensional?'立方单位':'平方单位')+`<div class="stat">${escape(l.formula)}</div>`:
+      stat('演示进度',Math.round(value*100)+'%')+`<div class="stat">${escape(l.name)}</div>`;
+  }
+  function redraw(){
+    view?.render();
+    const e=document.querySelector('#animation-value');if(e)e.textContent=Math.round(value*100)+'%';
+    const range=document.querySelector('[data-input="animation"]');if(range)range.value=Math.round(value*100);
+    const stats=document.querySelector('#lesson-stats');if(stats)stats.innerHTML=app.page()==='nets'?netStats():lessonStats();
+  }
+  function mount(){
+    const canvas=document.querySelector('#lesson-canvas');if(!canvas)return;
+    view=surfaceCanvas(canvas,(ctx,w,h)=>{
+      ctx.clearRect(0,0,w,h);
+      if(app.page()!=='nets'){drawMeasure(ctx,w,h,lessons[lesson],parameters[lesson],value);return;}
+      if(kind==='圆柱'||kind==='圆锥'){drawRoundNet(ctx,w,h,value,kind==='圆锥');return;}
+      const points=netPoints();
+      if(kind==='自画六格'&&!canFold(points)){
+        const cell=Math.min(w,h)/9,x=(w-cell*6)/2,y=(h-cell*6)/2;
+        for(let j=0;j<6;j++)for(let i=0;i<6;i++){
+          ctx.fillStyle=points.some(p=>p[0]===i&&p[1]===j)?'#65c7b1':'#eaf2f9';ctx.fillRect(x+i*cell,y+j*cell,cell-1,cell-1);
+        }
+        return;
+      }
+      drawNet(ctx,w,h,points,value,kind==='长方体'?prismDims:false);
+    });
+    return ()=>{cancel?.();cancel=null;view?.dispose();view=null;};
+  }
+  function stop(){cancel?.();cancel=null;}
+  function prepare(){
+    if(app.page()==='nets'&&kind==='自画六格'&&!canFold(custom)){toast('请先画出可以折成正方体的六格图形。');return false;}
+    return true;
+  }
+  function action(act,v){
+    switch(act){
+      case 'net-kind':kind=v;value=0;checked=false;app.render();break;
+      case 'net-index':net=+v;value=0;app.render();break;
+      case 'lesson-index':lesson=+v;value=0;app.render();break;
+      case 'net-cell':{
+        const p=v.split(',').map(Number);
+        custom=custom.some(q=>q.join(',')===v)?custom.filter(q=>q.join(',')!==v):[...custom,p];
+        value=0;checked=false;app.render();break;
+      }
+      case 'net-check':
+        if(custom.length!==6){toast('请选择 6 个格子。');break;}checked=true;app.render();break;
+      case 'net-clear':value=0;custom=[];checked=false;app.render();break;
+      case 'animation-play':
+        if(!prepare())break;
+        stop();if(value>=1)value=0;
+        cancel=playFrame(value,(app.page()==='nets'?3.7:lessons[lesson].id==='water'?6:4)/speed,t=>{value=t;redraw();if(t===1)cancel=null;});break;
+      case 'animation-pause':stop();break;
+      case 'animation-reset':stop();value=0;redraw();break;
+      case 'animation-step':if(prepare()){stop();value=Math.min(1,value+.1);redraw();}break;
+      case 'lesson-export':downloadCanvas(document.querySelector('#lesson-canvas'),app.page()==='nets'?'几何展开图':'面积体积实验');break;
+      default:return false;
+    }
+    return true;
+  }
+  function input(id,el){
+    if(id.startsWith('prism-dim-')){
+      const i=+id.at(-1);prismDims[i]=+el.value;document.querySelector('#prism-dim-'+i).textContent=el.value;redraw();return true;
+    }
+    if(id.startsWith('lesson-param-')){
+      const i=+id.at(-1);parameters[lesson][i]=+el.value;document.querySelector('#lesson-param-'+i).textContent=el.value;redraw();return true;
+    }
+    if(id==='animation'){stop();if(prepare())value=+el.value/100;redraw();return true;}
+    if(id==='animation-speed'){speed=parseFloat(el.value);if(cancel){stop();action('animation-play');}return true;}
+    return false;
+  }
+  return {html,mount,action,input};
+}
+
+return {netEditor,createLessonLab};
+})();
+__modules["challenge.mjs"]=(()=>{
+const {N,cube,example,fromHeights,targetFrom,matches,surface,validModel,projection,directions,key,polygonMeasure}=__modules["math.mjs"];
+
+const {generateCubes,solveSupported}=__modules["solver.mjs"];
+
+const {cubeNets,canFold,drawNet}=__modules["nets.mjs"];
+
+const {geometryKey,piece,transform,tangram}=__modules["plane.mjs"];
+
+const {viewGrids,toggleCell}=__modules["cube-lab.mjs"];
+
+const {btn,head,card,select,fields,get,put,escape,toast,surfaceCanvas,playFrame,rounded}=__modules["ui.mjs"];
+
+const types={
+  draw:'根据模型画三视图',build:'根据三视图搭建',min:'最少小正方体',max:'最多小正方体',hidden:'统计隐藏方块',
+  net:'判断正方体展开图',rotate:'顺时针旋转 90°',move:'向右平移 5 格',mirror:'补全轴对称图形',
+  area:'组合图形面积',tangram:'七巧板拼图',paint:'正方体表面涂色',
+};
+const messages={
+  draw:['先确认前、左、上的方向。','每条视线只画一格，重叠的方块只算一次。'],
+  build:['从上面看，先摆出占地形状。','对照每一列的高度，同一堆方块可能满足两面的要求。'],
+  min:['先在上面视图的每一格放一个方块。','寻找能同时满足前面、左面最高要求的列。'],
+  max:['前面和左面共同限制一堆方块的高度。','每个占地格都堆到两面对应列高度的较小值。'],
+  hidden:['按固定方向依次观察六个面。','如果一颗方块在六个方向都看不到，就是题目里的隐藏方块。'],
+  net:['先挑一个格子当底面。','相连的格子沿公共边折起，想一想是否有两片会重叠。'],
+  rotate:['先找到标记为 O 的旋转中心。','每个顶点绕 O 顺时针转四分之一圈，到 O 的距离保持一样。'],
+  move:['选中图形后，可以用拖动或输入格数。','左右变化对应 x，上下变化对应 y。'],
+  mirror:['数一数每个对应点离对称轴有几格。','关于竖直轴反射时，上下位置保持一样。'],
+  area:['用辅助线把图形分成两个长方形。','也可以从一个完整长方形中减去缺掉的一角。'],
+  tangram:['先让大三角形组成正方形的一对边。','七块都要用上，边长是 4 格，拼板之间不能重叠。'],
+  paint:['先看方块在棱上、角上，还是一张面中间。','外面每碰到一张面，颜料就多涂一面。'],
+};
+const prompts={
+  draw:'点击下面的方格，画出模型的前面、左面和上面。',
+  build:'在画布上搭一个模型，让三个视图同时吻合。可以有多种搭法。',
+  min:'符合三个视图时，最少需要几个小正方体？输入数量，再搭出一种最少方案。',
+  max:'符合三个视图时，最多可以用几个小正方体？输入数量，再搭出一种最多方案。',
+  hidden:'分别从六个固定方向观察这个模型，全部看不到的小正方体有几个？',
+  net:'这组六个相连的方格可以折成一个正方体吗？',
+  rotate:'以 O 为中心，把图形顺时针转 90°。虚线标出目标位置。',
+  move:'把图形向右平移 5 格。虚线标出目标位置。',
+  mirror:'保留原图形，把另一半补在竖直对称轴另一边。',
+  area:'这块组合图形的面积是多少平方单位？可以先画一条辅助线。',
+  tangram:'用七块拼板拼成一个边与方格线平行、边长 4 格的正方形。',
+  paint:'这个长方体的外表面都涂了色。填出恰好涂了 0、1、2、3 面的方块数。',
+};
+const blank=()=>({front:[],left:[],top:[]});
+const makePrism=(a,b,c)=>fromHeights(Array.from({length:a*b},(_,i)=>[i%a,Math.floor(i/a),c]));
+const random=(min,max)=>min+Math.floor(Math.random()*(max-min+1));
+const nLayouts=cubeNets();
+const invalidNets=[[[0,0],[1,0],[2,0],[3,0],[4,0],[2,1]],[[0,0],[1,0],[0,1],[1,1],[2,1],[2,2]],[[0,0],[1,0],[2,0],[3,0],[4,0],[5,0]]];
+const scatter=()=>tangram().map((s,i)=>{
+  const [x,y]=[[-3,2],[3,2],[4,-2],[-1,3],[-3,-2],[2,-2],[0,-4]][i];
+  return transform(transform(s,'rotate',s.points[0],{angle:(i%4)*90}),'move',[0,0],{x,y});
+});
+function gradeTangram(pieces){
+  if(pieces.length!==7||pieces.some(s=>!s.points))return false;
+  const points=pieces.flatMap(s=>s.points), [w,h]=[0,1].map(axis=>Math.max(...points.map(p=>p[axis]))-Math.min(...points.map(p=>p[axis])));
+  if(Math.abs(w-4)>.002||Math.abs(h-4)>.002)return false;
+  const expected=tangram().map(s=>Math.abs(polygonMeasure(s.points).area)).sort((a,b)=>a-b);
+  const actual=pieces.map(s=>Math.abs(polygonMeasure(s.points).area)).sort((a,b)=>a-b);
+  const distances=s=>s.points.flatMap((p,i)=>s.points.slice(i+1).map(q=>rounded(Math.hypot(p[0]-q[0],p[1]-q[1])))).sort((a,b)=>a-b).join(',');
+  if(tangram().map(distances).sort().join(';')!==pieces.map(distances).sort().join(';'))return false;
+  if(actual.some((a,i)=>Math.abs(a-expected[i])>.001))return false;
+  function disjoint(p,q){
+    return [p,q].some(poly=>poly.some((a,i)=>{
+      const b=poly[(i+1)%poly.length], normal=[b[1]-a[1],a[0]-b[0]];
+      const project=points=>points.map(([x,y])=>x*normal[0]+y*normal[1]);
+      const l=project(p),r=project(q);
+      return Math.max(...l)<=Math.min(...r)+.0001 || Math.max(...r)<=Math.min(...l)+.0001;
+    }));
+  }
+  return !pieces.some((s,i)=>pieces.slice(i+1).some(r=>!disjoint(s.points,r.points)));
+}
+function create(type,grade,difficulty,target){
+  const q={type};
+  if(['draw','build','min','max'].includes(type)){
+    q.model=generateCubes(grade,difficulty);q.target=target??targetFrom(q.model);
+    if(type!=='draw'){
+      const answer=solveSupported(q.target);q.answer=answer[type];q.examples=answer.models;
+    }
+  }else if(type==='hidden'||type==='paint'){
+    const a=random(3,grade>=5?5:4),b=random(3,difficulty==='挑战'?5:4),c=random(3,grade>=5?4:3);
+    q.model=makePrism(a,b,c);q.dims=[a,b,c];
+    if(type==='paint')q.answer=surface(q.model).classes.slice(0,4);
+    else{
+      const seen=new Set(Object.keys(directions).flatMap(side=>[...projection(q.model,side).values()].map(([c])=>key(c.x,c.y,c.z))));
+      q.answer=q.model.length-seen.size;
+    }
+  }else if(type==='net'){
+    const possible=Math.random()<.55, list=possible?nLayouts:invalidNets;
+    q.net=list[random(0,list.length-1)];q.answer=canFold(q.net);
+  }else if(type==='area'){
+    const a=random(4,7),b=random(3,5),c=random(1,3),d=random(1,2),ox=Math.floor(a/2),oy=Math.floor(b/2);
+    q.shape={points:[[0,0],[a,0],[a,b-d],[a-c,b-d],[a-c,b],[0,b]].map(([x,y])=>[x-ox,y-oy])};q.answer=a*b-c*d;
+  }else if(type==='tangram')q.pieces=scatter();
+  else{
+    q.shape=type==='mirror'?{points:[[-4,-2],[-1,-2],[-2,2]]}:type==='move'?{points:[[-5,-1],[-2,-1],[-4,2]]}:piece();
+    q.center=type==='rotate'?[random(-2,-1),random(-3,-2)]:[0,0];
+    q.goal=transform(q.shape,type,q.center,{angle:90,x:5});
+  }
+  return q;
+}
+
+function createChallenge(app,cubes,plane){
+  let grade=get('grade',5), difficulty=get('difficulty','基础'), type='min', q=null, fills=blank(), values={}, choice=null, hint=0, response=null, solution=false;
+  let exam=null, view=null, anim=null, ratio=0, tab='wrong';
+  let wrong=get('wrong',[]), stats=get('stats',{total:0,correct:0}), custom=get('custom',[]);
+  const isExam=()=>app.mode()==='exam';
+  const active=()=>!!q&&app.mode()!=='learn'&&app.page()!=='records';
+  const isCube=()=>q&&['draw','build','min','max','hidden','paint'].includes(q.type);
+  const isPlane=()=>q&&['rotate','move','mirror','area','tangram'].includes(q.type);
+  function initialize(question){
+    q=question;fills=blank();values={};choice=null;hint=0;response=null;solution=false;ratio=0;
+    if(isCube())cubes.startExercise(['draw','hidden','paint'].includes(q.type)?q.model:[]);
+    if(isPlane()){
+      const pieces=q.type==='tangram'?q.pieces:[q.shape];
+      plane.startExercise({pieces,method:['move','mirror','rotate'].includes(q.type)?q.type:'move',center:q.center,
+        keepOriginal:q.type==='mirror',goal:q.type==='mirror'||isExam()?null:q.goal,axis:q.type==='mirror'?{center:[0,0],angle:90}:null});
+    }
+  }
+  function ensure(){
+    if(q)return;
+    if(isExam())return;
+    initialize(create(type,grade,difficulty));
+  }
+  function options(){
+    return fields([select('年级','grade',['三年级','四年级','五年级','六年级'],['三年级','四年级','五年级','六年级'][grade-3]),select('难度','difficulty',['基础','进阶','挑战'],difficulty)]);
+  }
+  function details(){
+    if(!solution)return '';
+    const next=q.type==='draw'?viewGrids(q.target):
+      q.type==='build'?'<p>可以从任一满足条件的方案开始，比比每列的高度。</p>':
+      q.type==='tangram'?'<p>目标面积共 16 格。让两块大三角形先贴合正方形外边。</p>':
+      q.type==='net'?'<p>答案 · '+(q.answer?'可以折成正方体。':'不能折成正方体。')+'</p>':
+      q.answer!==undefined?`<p>答案 · ${Array.isArray(q.answer)?q.answer.join('、'):q.answer}</p>`:'<p>比较每个顶点前后的坐标，检查变换中心和方向。</p>';
+    return next+(q.examples?.length?`<div class="row">${btn('展示最少方案','challenge-example',{value:0})}${btn('展示最多方案','challenge-example',{value:q.examples.length-1})}</div>`:'');
+  }
+  function answerDock(){
+    const finalQuestion=isExam()&&exam.index===exam.questions.length-1;
+    const label=finalQuestion?'交卷并查看成绩':isExam()?'提交并继续':'提交答案';
+    const actions=response?.ok
+      ?btn('完成练习','show-records')+btn('下一题','next-question',{style:'primary'})
+      :btn(label,'submit',{style:'primary',glyph:'check'});
+    const status=response?`<p class="${response.ok?'success':'error'}" role="status">${escape(response.msg)}</p>`:'';
+    return `<section class="panel answer-dock" aria-label="提交">${status}<div class="row">${actions}</div></section>`;
+  }
+  function answerFields(){
+    const quantity=(i,label,name)=>`<label class="answer-field">${label}<input name="${name}" data-input="ans-${i}" type="number" min="0" inputmode="numeric" value="${escape(values[i]??'')}" ${response?.ok?'disabled':''}></label>`;
+    let fields='';
+    if(['min','max','hidden','area'].includes(q.type))fields=quantity(0,'你的答案','answer');
+    if(q.type==='paint')fields=[0,1,2,3].map(i=>quantity(i,i+' 面','paint-'+i)).join('');
+    if(q.type==='net')fields=btn('可以折成','net-answer',{value:'yes',style:choice===true?'on':'',disabled:response?.ok})+btn('不能折成','net-answer',{value:'no',style:choice===false?'on':'',disabled:response?.ok});
+    return fields?`<section class="panel answer-entry" aria-label="填写答案"><div class="row">${fields}</div></section>`:'';
+  }
+  function html(){
+    if(app.page()==='records')return records();
+    ensure();
+    if(isExam()&&!exam)return head('考试模式','完成五道题后查看得分。')+`<section class="panel quiz"><h2>开始一组考试</h2>${options()}<div class="row">${btn('开始考试','exam-start',{style:'primary'})}</div></section>`;
+    if(isExam()&&exam.finished){
+      return head('考试结果','本次考试已完成。')+`<section class="panel quiz"><h2>${exam.answers.filter(v=>v.ok).length} / ${exam.questions.length} 题正确</h2><div class="line-list">${exam.answers.map((v,i)=>`<div><span>${i+1}. ${types[v.type]}</span><b>${v.ok?'正确':'待复习'}</b></div>`).join('')}</div><div class="row">${btn('再考一组','exam-start',{style:'primary'})}${btn('查看错题','show-records')}</div></section>`;
+    }
+    if(!q)return '';
+    const mode=isExam()?'考试模式':'练习模式';
+    const settings=isExam()?`<p>第 ${exam.index+1} / ${exam.questions.length} 题</p>`:options()+select('题型','question-type',Object.values(types),types[type]);
+    const answer=q.type==='draw'?viewGrids(fills,undefined,true,'challenge-cell'):'';
+    return head(mode,'用模型、方格和数字作答。',isExam()?'':btn('学习记录','show-records',{glyph:'chart'}))+
+     `<section class="panel quiz"><div class="quiz-head"><h2>${types[q.type]}</h2>${!isExam()?btn('随机出题','new-question',{glyph:'reset'}):''}</div>
+      ${settings}<p>${isExam()?prompts[q.type].replace('虚线标出目标位置。',''):prompts[q.type]}${q.type==='paint'?' 长 '+q.dims[0]+'、宽 '+q.dims[1]+'、高 '+q.dims[2]+'。':''}</p>${q.target&&q.type!=='draw'?viewGrids(q.target,undefined,false,'question-cell'):''}
+      ${answer}${!isExam()?`<div class="row">${btn('看提示','hint',{glyph:'light',disabled:hint>=2})+btn('看答案','show-solution')+(q.type==='net'&&solution&&q.answer?btn('折叠验证','challenge-fold',{glyph:'play'}):'')}</div>`:''}
+      ${hint?`<ol>${messages[q.type].slice(0,hint).map(v=>`<li>${v}</li>`).join('')}</ol>`:''}
+      ${details()}</section>`+
+      (isCube()?cubes.html('build'):isPlane()?plane.html(q.type==='tangram'?'tangram':'transform'):`<section class="panel workspace"><div class="stage net-stage"><canvas id="challenge-net" aria-label="待判断的展开图"></canvas></div></section>`)+answerFields()+answerDock();
+  }
+  function records(){
+    let content='';
+    if(tab==='wrong'){
+      content=wrong.length?wrong.map((item,i)=>`<div class="quiz-head"><p>${types[item.q.type]} · ${escape(item.date)} · ${item.tries} 次</p><div class="row">${btn('再做这道','retry-wrong',{value:i})}${btn('同类训练','similar',{value:i})}${btn('删除','delete-wrong',{value:i,style:'danger'})}</div></div>`).join('')+`<div class="row">${btn('清空错题本','clear-wrong',{style:'danger'})}</div>`:'<p>暂无错题。做错的题会保存在当前浏览器。</p>';
+    }else{
+      content=custom.length?custom.map((item,i)=>`<div class="quiz-head"><p>${escape(item.name)}</p><div class="row">${btn('打开练习','custom-open',{value:i})}${btn('导出题目','custom-export',{value:i,glyph:'download'})}${btn('删除','delete-custom',{value:i,style:'danger'})}</div></div>`).join(''):'<p>在「三视图反推」绘制并保存自己的题目。</p>';
+      content+='<label class="field">导入三视图题目<input type="file" accept=".json,application/json" name="custom-import" data-input="custom-import"></label>';
+    }
+    return head('学习记录','查看做题进度、重做错题或练习自定义题目。')+
+      `<div class="workbench"><section class="panel quiz"><div class="row">${btn('错题本','record-tab',{value:'wrong',style:tab==='wrong'?'on':''})}${btn('我的题目','record-tab',{value:'custom',style:tab==='custom'?'on':''})}</div>${content}</section>`+
+      card('练习进度',`<div class="line-list"><div>已提交次数<b>${stats.total}</b></div><div>正确次数<b>${stats.correct}</b></div><div>正确率<b>${stats.total?Math.round(stats.correct/stats.total*100):0}%</b></div></div><div class="row">${btn('重置进度','reset-stats',{style:'danger',disabled:!stats.total})}</div>`)+ '</div>';
+  }
+  function evaluate(){
+    const eq=(a,b)=>a.length===b.length&&a.every(v=>b.includes(v));
+    let ok=false,msg='';
+    switch(q.type){
+      case 'draw':ok=Object.keys(fills).every(s=>eq(fills[s],q.target[s]));msg='比较每个方向的填色位置。';break;
+      case 'build':ok=validModel(cubes.exercise,false)&&matches(cubes.exercise,q.target);msg='搭法的视图还没有完全吻合。';break;
+      case 'min':case 'max':{
+        const modelMatches=validModel(cubes.exercise,false)&&matches(cubes.exercise,q.target);
+        ok=values[0]===q.answer&&modelMatches&&cubes.exercise.length===q.answer;
+        msg=!modelMatches?'先搭出一个符合三视图的模型。':'再比较填写数量与你搭出的数量，看看能否达到要求。';break;
+      }
+      case 'net':ok=choice===q.answer;msg='想一想折起后是否有两个面重合。';break;
+      case 'rotate':case 'move':
+        ok=plane.exercise().length===1&&plane.exercise()[0].points&&geometryKey(plane.exercise()[0])===geometryKey(q.goal);
+        msg='检查每个顶点最终所在的格点。';break;
+      case 'mirror':{
+        const pcs=plane.exercise().filter(s=>s.points).map(geometryKey);
+        ok=plane.exercise().length===2&&pcs.includes(geometryKey(q.shape))&&pcs.includes(geometryKey(q.goal));
+        msg='保留原图，在对称轴另一侧补全它的对应图形。';break;
+      }
+      case 'tangram':ok=gradeTangram(plane.exercise());msg='检查正方形边长，以及拼板间有没有缝隙或重叠。';break;
+      case 'paint':ok=q.answer.every((n,i)=>values[i]===n);msg='从角、棱和面中间分别数一数。';break;
+      default:ok=values[0]===q.answer;msg='可以画一条辅助线，再重新数一数。';
+    }
+    return {ok,msg:ok?'正确！':msg,type:q.type};
+  }
+  function record(result){
+    stats={total:stats.total+1,correct:stats.correct+Number(result.ok)};put('stats',stats);
+    const sig=JSON.stringify(q);
+    if(result.ok){
+      const idx=wrong.findIndex(v=>JSON.stringify(v.q)===sig);
+      if(idx>=0){wrong.splice(idx,1);put('wrong',wrong);toast('已掌握！该题已从错题本移出。');}
+      return;
+    }
+    const found=wrong.find(v=>JSON.stringify(v.q)===sig);
+    if(found)found.tries++;else wrong.unshift({q,date:new Date().toLocaleDateString('zh-CN'),tries:1});
+    wrong=wrong.slice(0,150);put('wrong',wrong);
+  }
+  function startExam(){
+    const pool=(grade<=4?['draw','build','min','max','net','rotate','move','mirror','area','tangram']:Object.keys(types)).map(type=>({type,p:Math.random()})).sort((a,b)=>a.p-b.p);
+    exam={questions:pool.slice(0,5).map(({type})=>create(type,grade,difficulty)),index:0,answers:[],finished:false};
+    initialize(exam.questions[0]);app.render();
+  }
+  function openPractice(question){app.setMode('practice',false);type=question.type;initialize(question);app.render();}
+  function focusQuestion(){
+    const title=document.querySelector('main h1');
+    if(!title)return;
+    title.tabIndex=-1;
+    title.focus();
+    window.scrollTo(0,0);
+  }
+  function requireAnswer(message,selector){
+    toast(message);
+    document.querySelector(selector)?.focus();
+  }
+  function action(act,v){
+    switch(act){
+      case 'new-question':initialize(create(type,grade,difficulty));app.render();break;
+      case 'next-question':
+        initialize(create(type,grade,difficulty));app.render();focusQuestion();break;
+      case 'exam-start':startExam();focusQuestion();break;
+      case 'challenge-cell':if(!response?.ok){fills=toggleCell(fills,v);app.render();}break;
+      case 'question-cell':break;
+      case 'net-answer':if(!response?.ok){choice=v==='yes';app.render();}break;
+      case 'hint':hint=Math.min(2,hint+1);app.render();break;
+      case 'show-solution':solution=true;app.render();break;
+      case 'challenge-example':cubes.startExercise(q.examples[+v]);app.render();break;
+      case 'challenge-fold':
+        anim?.();ratio=0;anim=playFrame(0,3.7,t=>{ratio=t;view?.render();});break;
+      case 'submit':{
+        if(response?.ok)break;
+        if(['min','max','area','hidden'].includes(q.type)&&values[0]===undefined){requireAnswer('请先输入数量。','[data-input="ans-0"]');break;}
+        const unfilled=q.type==='paint'?[0,1,2,3].find(i=>values[i]===undefined):undefined;
+        if(unfilled!==undefined){requireAnswer('请填好四类数量。',`[data-input="ans-${unfilled}"]`);break;}
+        if(q.type==='net'&&choice===null){requireAnswer('请先选择答案。','[data-act="net-answer"]');break;}
+        const result=evaluate();record(result);
+        if(isExam()){
+          exam.answers.push(result);exam.index++;
+          if(exam.index>=exam.questions.length){exam.finished=true;q=null;}
+          else initialize(exam.questions[exam.index]);
+        }else response=result;
+        app.render();
+        if(isExam())focusQuestion();
+        else if(result.ok)document.querySelector('[data-act="next-question"]')?.focus({preventScroll:true});
+        break;
+      }
+      case 'record-tab':tab=v;app.render();break;
+      case 'retry-wrong':openPractice(wrong[+v].q);break;
+      case 'similar':openPractice(create(wrong[+v].q.type,grade,difficulty));break;
+      case 'delete-wrong':wrong.splice(+v,1);put('wrong',wrong);app.render();break;
+      case 'clear-wrong':wrong=[];put('wrong',wrong);toast('错题本已清空。');app.render();break;
+      case 'delete-custom':custom.splice(+v,1);put('custom',custom);app.render();break;
+      case 'reset-stats':stats={total:0,correct:0};put('stats',stats);toast('练习进度已重置。');app.render();break;
+      case 'custom-open':openPractice(create('build',grade,difficulty,custom[+v].target));break;
+      case 'custom-export':{
+        const file=new Blob([JSON.stringify(custom[+v],null,2)],{type:'application/json'});
+        const url=URL.createObjectURL(file), a=document.createElement('a');a.href=url;a.download='几何实验室题目.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);break;
+      }
+      default:return false;
+    }
+    return true;
+  }
+  function addCustom(name,target){
+    if(!name.trim()||name.length>60||!target||!['front','left','top'].every(side=>Array.isArray(target[side])&&target[side].every(id=>typeof id==='string'&&/^[0-5],[0-5]$/.test(id))&&new Set(target[side]).size===target[side].length)||!target.top.length||solveSupported(target).error){
+      toast('请输入题目名称和一组三视图可搭建的非空题目。');return false;
+    }
+    custom=[{name:name.trim(),target},...custom].slice(0,100);put('custom',custom);toast('题目已存到「学习记录 · 我的题目」。');return true;
+  }
+  function input(id,el){
+    if(id.startsWith('ans-')){
+      const i=+id.at(-1);
+      if(el.value==='')delete values[i];else values[i]=el.valueAsNumber;
+      return true;
+    }
+    if(id==='grade'){grade=['三年级','四年级','五年级','六年级'].indexOf(el.value)+3;put('grade',grade);}
+    else if(id==='difficulty'){difficulty=el.value;put('difficulty',difficulty);}
+    else if(id==='question-type'){type=Object.keys(types).find(key=>types[key]===el.value);}
+    else if(id==='custom-import'){
+      const file=el.files?.[0];if(!file)return true;
+      if(file.size>100000){toast('这个题目文件太大。');return true;}
+      file.text().then(text=>{const data=JSON.parse(text);if(typeof data.name!=='string')throw new Error();if(addCustom(data.name,data.target))app.render();}).catch(()=>toast('无法读取该题目文件。'));return true;
+    }else return false;
+    if(!isExam()){initialize(create(type,grade,difficulty));app.render();}
+    return true;
+  }
+  function mount(){
+    if(!active())return;
+    if(isCube())return cubes.mount();
+    if(isPlane())return plane.mount();
+    const el=document.querySelector('#challenge-net');
+    if(!el)return;
+    view=surfaceCanvas(el,(ctx,w,h)=>{ctx.clearRect(0,0,w,h);drawNet(ctx,w,h,q.net,ratio);});
+    return ()=>{view?.dispose();anim?.();view=null;anim=null;};
+  }
+  return {html,mount,action,input,active,addCustom,type:()=>q?.type,reset(){q=null;exam=null;plane.leaveExercise();}};
+}
+
+return {createChallenge};
+})();
+__modules["app.mjs"]=(()=>{
+const {createCubeLab}=__modules["cube-lab.mjs"];
+
+const {createPlaneLab}=__modules["plane-lab.mjs"];
+
+const {createLessonLab}=__modules["lesson-lab.mjs"];
+
+const {createChallenge}=__modules["challenge.mjs"];
+
+const {btn,icon,modal,toast}=__modules["ui.mjs"];
+
+const groups=[
+  ['立体几何',[['build','立方体搭建','cube'],['views','三视图观察','eye'],['solve','三视图反推','grid'],['layers','分层与隐藏','layers'],['paint','表面涂色','paint'],['nets','展开与折叠','fold']]],
+  ['平面几何',[['draw','自由绘图','practice'],['transform','图形变换','plane'],['cut','分割与拼接','ruler'],['tangram','七巧板','fold']]],
+  ['空间测量',[['measure','面积与体积','ruler']]],
+  ['学习记录',[['records','错题与进度','chart']]],
+];
+const modes=[['learn','学习模式','book'],['practice','练习模式','practice'],['exam','考试模式','exam']];
+const main=document.querySelector('#main'), nav=document.querySelector('#sidebar'), modeNav=document.querySelector('#modes');
+let page='build', mode='learn', dispose=null, saveTarget=null;
+const app={
+  page:()=>page,mode:()=>mode,questionType:()=>challenge.type(),inQuiz:()=>mode!=='learn'&&page==='challenge',render,
+  setMode(next,display=true){
+    if(next!==mode)challenge.reset();
+    mode=next;page=mode==='learn'?'build':'challenge';if(display)render();
+  },
+  custom(target){
+    saveTarget=target;
+    modal('保存自定义题目','<p>把这组三视图存到「学习记录 · 我的题目」。</p><label class="field">题目名称<input id="custom-name" type="text" maxlength="60" placeholder="例如：课本三视图第 3 题"></label><div class="row">'+btn('保存题目','save-custom',{style:'primary'})+'</div>');
+  }
+};
+const cubes=createCubeLab(app),plane=createPlaneLab(app),lessons=createLessonLab(app);
+const challenge=createChallenge(app,cubes,plane);
+const cubePages=groups[0][1].slice(0,-1).map(p=>p[0]),planePages=groups[1][1].map(p=>p[0]);
+function render(){
+  const focused=document.activeElement, path=focused?.dataset?.act, focusValue=focused?.dataset?.value;
+  const focusInput=focused?.dataset?.input;
+  const focusArea=focused&&[main,nav,modeNav].find(n=>n.contains(focused));
+  const module=page==='challenge'||page==='records'?challenge:cubePages.includes(page)?cubes:planePages.includes(page)?plane:lessons;
+  if(dispose)dispose();
+  modeNav.innerHTML=modes.map(([id,label,glyph])=>`<button class="mode ${mode===id?'on':''}" data-act="mode" data-value="${id}" aria-pressed="${mode===id}">${icon(glyph)}${label}</button>`).join('');
+  nav.innerHTML=groups.map(([label,items])=>`<nav class="group" aria-label="${label}"><h2>${label}</h2>${items.map(([id,name,glyph])=>`<button class="side-button ${id===page?'on':''}" data-act="page" data-value="${id}" ${id===page?'aria-current="page"':''}>${icon(glyph)}${name}</button>`).join('')}</nav>`).join('');
+  main.innerHTML=module.html(page);
+  dispose=module.mount?.()??null;
+  if(focusArea){
+    const element=[...focusArea.querySelectorAll(path?'[data-act]':'[data-input]')].find(el=>path?el.dataset.act===path&&el.dataset.value===focusValue:el.dataset.input===focusInput);
+    element?.focus({preventScroll:true});
+  }
+}
+function navigate(next){
+  if(next==='records'){page=next;render();window.scrollTo(0,0);return;}
+  if(mode!=='learn'){mode='learn';challenge.reset();}
+  page=next;render();window.scrollTo({top:0,behavior:'instant'});
+}
+document.body.addEventListener('click',e=>{
+  const button=e.target.closest('button[data-act]');if(!button)return;
+  const {act,value}=button.dataset;
+  if(act==='page'){navigate(value);return;}
+  if(act==='mode'){if(mode!==value || page==='records')app.setMode(value);return;}
+  if(act==='show-records'){navigate('records');return;}
+  if(act==='save-custom'){
+    if(challenge.addCustom(document.querySelector('#custom-name').value,saveTarget))document.querySelector('#dialog').close();
+    return;
+  }
+  if(challenge.action(act,value)||cubes.action(act,value)||plane.action(act,value)||lessons.action(act,value))return;
+});
+function handleInput(e){
+  const el=e.target,id=el.dataset.input;
+  if(!id)return;
+  if(e.type==='input'&&['checkbox','select-one','file'].includes(el.type))return;
+  if(e.type==='change'&&['range','number','text'].includes(el.type))return;
+  challenge.input(id,el)||cubes.input(id,el)||plane.input(id,el)||lessons.input(id,el);
+}
+document.body.addEventListener('input',handleInput);
+document.body.addEventListener('change',handleInput);
+document.querySelector('.brand').onclick=e=>{e.preventDefault();navigate('build');};
+const help=document.querySelector('#help'), full=document.querySelector('#fullscreen'), close=document.querySelector('#close-dialog');
+help.innerHTML=icon('help');full.innerHTML=icon('full');close.innerHTML=icon('close');
+close.onclick=()=>document.querySelector('#dialog').close();
+help.onclick=()=>modal('怎么用几何实验室',`
+  <ul><li><b>搭立方体</b>。点网格或方块的面添加，拖动画布转动。两指缩放和平移，鼠标可用滚轮和 Shift + 拖动。</li>
+  <li><b>做三视图题</b>。打开「三视图反推」，按试卷给出的前面、左面和上面在对应方格填色，再计算或自行搭建。</li>
+  <li><b>变换图形</b>。在「图形变换」点「设中心」，在方格交点指定旋转中心，再选择角度。</li>
+  <li><b>练习</b>。选择年级、难度和题型。作品和作答记录保存在此浏览器。</li></ul>`);
+full.onclick=async()=>{
+  try {
+    if(document.fullscreenElement)await document.exitFullscreen();
+    else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();
+    else {document.body.classList.toggle('teaching');toast(document.body.classList.contains('teaching')?'教学视图已开启':'已退出教学视图');}
+  }catch{document.body.classList.toggle('teaching');}
+};
+document.addEventListener('fullscreenchange',()=>document.body.classList.toggle('teaching',!!document.fullscreenElement));
+document.addEventListener('keydown',e=>{
+  if(!(e.metaKey||e.ctrlKey)||e.altKey)return;
+  const tag=document.activeElement?.tagName;
+  if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT')return;
+  const k=e.key.toLowerCase();
+  if(k!=='z'&&k!=='y')return;
+  const redo=k==='y'||e.shiftKey;
+  const qType=challenge.type();
+  const inCube=page==='challenge'?['draw','build','min','max','hidden','paint'].includes(qType):cubePages.includes(page);
+  const inPlane=page==='challenge'?['rotate','move','mirror','area','tangram'].includes(qType):planePages.includes(page);
+  if(inCube){e.preventDefault();cubes.action(redo?'cube-redo':'cube-undo');}
+  else if(inPlane){e.preventDefault();plane.action(redo?'plane-redo':'plane-undo');}
+});
+render();
+
+return {};
+})();
+})();
+</script>
+</body>
+</html>
