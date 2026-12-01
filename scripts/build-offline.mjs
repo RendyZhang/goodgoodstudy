@@ -3,9 +3,10 @@ import { dirname, resolve } from 'node:path';
 import { Script } from 'node:vm';
 
 const read = (path, encoding) => readFile(new URL(`../dist/${path}`, import.meta.url), encoding);
-const [index, style, appSource, exercise, questions, geometrySource, workbook, ...curricula] = await Promise.all([
+const [index, style, appSource, exercise, questions, experimentData, textbookLab, geometrySource, workbook, ...curricula] = await Promise.all([
   read('index.html', 'utf8'), read('style.css', 'utf8'), read('app.mjs', 'utf8'),
-  read('exercise.mjs', 'utf8'), read('questions.mjs', 'utf8'), read('geometry/index.html', 'utf8'),
+  read('exercise.mjs', 'utf8'), read('questions.mjs', 'utf8'), read('textbook-experiments.mjs', 'utf8'),
+  read('textbook-lab.mjs', 'utf8'), read('geometry/index.html', 'utf8'),
   read('curriculum.xlsx'), ...['math', 'chinese', 'english'].map(id => read(`data/${id}.json`, 'utf8')),
 ]);
 
@@ -32,6 +33,8 @@ new Script(geometry.match(/<script>([\s\S]+)<\/script>/)[1]);
 
 const app = [
   ["import { mountExercise, renderRecords } from './exercise.mjs';", ''],
+  ["import { textbookExperiments } from './textbook-experiments.mjs';", ''],
+  ["import { mountTextbookLab } from './textbook-lab.mjs';", ''],
   [/const geometry = .*?;\n/, "const geometry = (page, back='#labs/math', variant, grade) => hash(`geometry/${page || 'build'}`, {back, ...(variant ? {variant} : {}), ...(grade ? {grade} : {})});\n"],
   [/async function readCatalog\(id\) \{[\s\S]*?\n\}/, 'async function readCatalog(id) { return offlineCatalog[id]; }'],
   ["['catalog','labs','lab','records'].includes(view)", "['catalog','labs','lab','records','geometry'].includes(view)"],
@@ -79,6 +82,8 @@ const offlineGeometryHtml = ${inlineJson(geometry)};
 const {open:openOfflineGeometry, close:closeOfflineGeometry} = (${offlineGeometry.toString()})();
 ${replace(questions, 'export const questions', 'const questions')}
 ${replace(exercise, "import { questions } from './questions.mjs';", '').replaceAll('export function ', 'function ')}
+${replace(experimentData, 'export const textbookExperiments', 'const textbookExperiments')}
+${replace(textbookLab, 'export function mountTextbookLab', 'function mountTextbookLab').replace('export const mathModels', 'const mathModels')}
 ${app}
 })();`;
 new Script(bundled);

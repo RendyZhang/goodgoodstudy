@@ -260,9 +260,10 @@
               {
                 "title": "用凑十法计算",
                 "difficulty": "把较小加数拆成凑十需要的数和剩余部分",
-                "tool": "十格阵列",
-                "practice": "拖点凑十",
-                "priority": "P1"
+                "tool": "把十格填满",
+                "practice": "把后一堆圆片移到前一堆，观察凑十前后总数怎样变化。",
+                "priority": "P1",
+                "lab": "book-math-1a"
               }
             ]
           },
@@ -371,9 +372,10 @@
               {
                 "title": "把十拆开再减",
                 "difficulty": "用十减9后合并原个位数",
-                "tool": "十格阵列",
-                "practice": "分解摆点并口算",
-                "priority": "P1"
+                "tool": "拆开十，做退位减法",
+                "practice": "在十格里划去圆片，再把两部分剩下的圆片合起来。",
+                "priority": "P1",
+                "lab": "book-math-1b"
               }
             ]
           },
@@ -651,9 +653,10 @@
               {
                 "title": "同样多的若干份用乘法表示",
                 "difficulty": "分清每份数与份数",
-                "tool": "点阵乘法板",
-                "practice": "摆相同份数并列式",
-                "priority": "P1"
+                "tool": "点阵乘法",
+                "practice": "调整排数和每排的点数，观察同数连加怎样写成乘法。",
+                "priority": "P1",
+                "lab": "book-math-2a"
               }
             ]
           },
@@ -919,9 +922,10 @@
               {
                 "title": "余数必须小于除数",
                 "difficulty": "余下数量若还能再分出一组说明商偏小",
-                "tool": "平均分操作板",
-                "practice": "拖拽分组并填商余",
-                "priority": "P1"
+                "tool": "给彩笔分袋",
+                "practice": "配好每袋的数量，把彩笔分装到不能再装满一袋为止。",
+                "priority": "P1",
+                "lab": "book-math-2b"
               }
             ]
           },
@@ -1407,9 +1411,10 @@
               {
                 "title": "分子和分母的含义",
                 "difficulty": "确定同一个整体后再数选中份数",
-                "tool": "分数拼片",
-                "practice": "看图写分数",
-                "priority": "P1"
+                "tool": "给分数条涂色",
+                "practice": "先选平均分的份数，再选其中涂色的份数。",
+                "priority": "P1",
+                "lab": "book-math-3a"
               }
             ]
           },
@@ -1615,9 +1620,10 @@
               {
                 "title": "由每排个数与排数推导面积公式",
                 "difficulty": "解释长乘宽为什么得到方格总数",
-                "tool": "面积铺格板",
-                "practice": "改变边长测算面积",
-                "priority": "P0"
+                "tool": "用单位方格铺面积",
+                "practice": "调整长和宽，用 1 平方厘米的方格铺满长方形。",
+                "priority": "P0",
+                "lab": "book-math-3b"
               }
             ]
           }
@@ -1806,9 +1812,10 @@
               {
                 "title": "用量角器读角度",
                 "difficulty": "对齐顶点和一条边后从对应的0刻度读数",
-                "tool": "量角器实验",
-                "practice": "拖放量角器并读数",
-                "priority": "P0"
+                "tool": "转动半圆量角器",
+                "practice": "转动一条边，沿着与起始边同一圈的刻度读数。",
+                "priority": "P0",
+                "lab": "book-math-4a"
               }
             ]
           },
@@ -2324,9 +2331,10 @@
               {
                 "title": "通过总只数和总脚数反推",
                 "difficulty": "替换一只动物时总只数不变而脚数改变",
-                "tool": "鸡兔同笼模型",
-                "practice": "拖拽替换并核对",
-                "priority": "P2"
+                "tool": "换一只，数两条腿",
+                "practice": "每次把一只鸡换成兔，观察总脚数增加多少。",
+                "priority": "P2",
+                "lab": "book-math-4b"
               }
             ]
           }
@@ -2671,9 +2679,10 @@
               {
                 "title": "根据等可能结果数量判断大小",
                 "difficulty": "短次数的频数可能偏离直觉",
-                "tool": "随机抽取器",
-                "practice": "多次模拟并比较频率",
-                "priority": "P1"
+                "tool": "调配摸球袋",
+                "practice": "改变红球和蓝球的比例，再重复摸球观察结果。",
+                "priority": "P1",
+                "lab": "book-math-5a"
               }
             ]
           }
@@ -3012,9 +3021,10 @@
               {
                 "title": "通过通分统一计数单位",
                 "difficulty": "只在分母相同时直接比较分子",
-                "tool": "分数拼片",
-                "practice": "先改等值分数再合并",
-                "priority": "P1"
+                "tool": "让两把分数尺对齐",
+                "practice": "用同样多的等分重画两条分数条，找到最少需要分成多少份。",
+                "priority": "P1",
+                "lab": "book-math-5b"
               }
             ]
           },
@@ -3268,9 +3278,10 @@
               {
                 "title": "依据相对0的位置判断大小",
                 "difficulty": "负数绝对值更大时该数更小",
-                "tool": "正负数轴",
-                "practice": "定位、排序和解释",
-                "priority": "P1"
+                "tool": "在数轴上找位置",
+                "practice": "移动标记，比较一个数在 0 的哪一侧，以及它和另一个数的大小。",
+                "priority": "P1",
+                "lab": "book-math-6a"
               }
             ]
           }
@@ -3614,9 +3625,10 @@
               {
                 "title": "换算图上和实际距离",
                 "difficulty": "在计算比值前把长度统一到同一单位",
-                "tool": "地图比例尺板",
-                "practice": "拖动比例尺并实测",
-                "priority": "P1"
+                "tool": "给地图画比例尺",
+                "practice": "改变图上长度，观察 1 厘米代表的实际距离怎样用于换算。",
+                "priority": "P1",
+                "lab": "book-math-6b"
               }
             ]
           }

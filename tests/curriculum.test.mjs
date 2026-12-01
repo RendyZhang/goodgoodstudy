@@ -3,6 +3,8 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { Script } from 'node:vm';
 import { questions } from '../dist/questions.mjs';
+import { textbookExperiments } from '../dist/textbook-experiments.mjs';
+import { mathModels } from '../dist/textbook-lab.mjs';
 
 const read = path => readFile(new URL(`../dist/${path}`,import.meta.url),'utf8');
 const geoVariants = {
@@ -14,6 +16,8 @@ const geoVariants = {
 test('每门学科的册次齐全，教学条目和实验链接有效', async () => {
   const app=await read('app.mjs');
   const routes=new Set([...app.matchAll(/^  '((?:geo|zh|en)-[^']+)':\{title:/gm)].map(x=>x[1]));
+  Object.keys(textbookExperiments).forEach(route=>routes.add(route));
+  const textbookLinks=[];
   for (const [subject,start] of [['math',1],['chinese',1],['english',3]]) {
     const books=JSON.parse(await read(`data/${subject}.json`));
     const expected=Array.from({length:7-start},(_,i)=>[`${i+start}上`,`${i+start}下`]).flat();
@@ -32,11 +36,45 @@ test('每门学科的册次齐全，教学条目和实验链接有效', async ()
             assert.match(point.priority,/^P[0-3]$/,context);
             if(!point.lab) continue;
             assert.ok(routes.has(point.lab),context);
+            if(Object.hasOwn(textbookExperiments,point.lab)) {
+              const experiment=textbookExperiments[point.lab];
+              assert.deepEqual([experiment.subject,experiment.grade,experiment.term,experiment.unit,experiment.point],
+                [subject,book.grade,book.term,unit.title,point.title],context);
+              textbookLinks.push(point.lab);
+            }
             if(point.variant) {
               const variants=geoVariants[point.lab]??new Set(questions[point.lab]?.map(q=>q.topic));
               assert.ok(variants.has(point.variant),context);
             }
           }
+        }
+      }
+      assert.equal(textbookLinks.filter(id=>id===`book-${subject}-${book.grade}${book.term==='上'?'a':'b'}`).length,1);
+    }
+  }
+  assert.equal(textbookLinks.length,Object.keys(textbookExperiments).length);
+});
+
+test('每册实验有多道任务，模型答案可以通过实际控件输入', () => {
+  for(const [id,experiment] of Object.entries(textbookExperiments)) {
+    assert.ok(experiment.cases.length>=2,id);
+    for(const task of experiment.cases) {
+      if(Object.hasOwn(mathModels,experiment.kind)) {
+        const model=mathModels[experiment.kind](task);
+        const choices=model.controls.reduce((current,{min,max,step})=>current.flatMap(values=>
+          Array.from({length:Math.floor((max-min)/step)+1},(_,i)=>[...values,min+i*step])),[[]]);
+        assert.equal(choices.filter(model.check).length,1,id);
+        assert.ok(model.draw(choices.find(model.check)),id);
+        assert.ok(model.hint && model.explain,id);
+      } else if (experiment.kind==='budget') {
+        assert.ok(task.items[task.required][1]<=task.budget-task.saving,id);
+      } else {
+        assert.ok(task.prompt && task.explain && task.tiles.length>1,id);
+        if(task.bins) {
+          assert.equal(task.tiles.length,task.targets.length,id);
+          assert.ok(task.targets.every(index=>Number.isInteger(index)&&task.bins[index]),id);
+        } else {
+          assert.deepEqual([...task.order].sort((a,b)=>a-b),task.tiles.map((_,i)=>i),id);
         }
       }
     }

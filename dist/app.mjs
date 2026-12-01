@@ -1,4 +1,6 @@
 import { mountExercise, renderRecords } from './exercise.mjs';
+import { textbookExperiments } from './textbook-experiments.mjs';
+import { mountTextbookLab } from './textbook-lab.mjs';
 
 const iconPaths = {
   logo:'M3 7l9-4 9 4-9 4-9-4Zm2 4v5l7 4 7-4v-5m-7 0v9',
@@ -31,6 +33,7 @@ const labs = {
   'geo-quiz':{title:'几何专项练习',subject:'math',icon:'quiz',page:'practice',description:'按年级、难度和题型随机练习。'},
   'zh-sentence':{title:'语文句子结构',subject:'chinese',icon:'text',description:'找句子主干，动手扩句、缩句和改写。'},
   'en-sentence':{title:'英语句型与语法',subject:'english',icon:'globe',description:'拼句子，练习否定、疑问和时态。'},
+  ...Object.fromEntries(Object.entries(textbookExperiments).map(([id,experiment])=>[id,{...experiment,icon:subjects[experiment.subject].icon}])),
 };
 const labGroups = {
   math:[['立体几何',['geo-build','geo-views','geo-solve','geo-net']],['平面几何与测量',['geo-transform','geo-measure']],['专项练习',['geo-quiz']]],
@@ -40,6 +43,7 @@ const labGroups = {
 
 const main = document.querySelector('#main');
 const grades = '一二三四五六';
+const volumeName = ({grade,term}) => `${grades[grade-1]}年级${term}册`;
 const catalog = new Map();
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const subjectKey = (key) => Object.hasOwn(subjects,key) ? key : 'math';
@@ -129,13 +133,14 @@ function linkedLabCards(books, grade, term, back) {
   const byLab = new Map();
   for (const book of books) {
     if ((grade && String(book.grade)!==grade) || (term && book.term!==term)) continue;
-    const volume = `${grades[book.grade-1]}年级${book.term}册`;
+    const volume = volumeName(book);
     for (const unit of book.units) for (const lesson of unit.lessons) for (const point of lesson.points) {
       if (!labKey(point.lab)) continue;
       const cards = byLab.get(point.lab) ?? [];
+      const dedicated = textbookExperiments[point.lab];
       cards.push(labCard(point.lab, {
-        back, variant:point.variant, grade:book.grade, heading:point.title,
-        detail:`${labs[point.lab].title} · ${volume} · ${unit.title}`,
+        back, variant:point.variant, grade:book.grade, heading:dedicated?.title??point.title,
+        detail:dedicated ? `${volume} · ${unit.title}` : `${labs[point.lab].title} · ${volume} · ${unit.title}`,
       }));
       byLab.set(point.lab,cards);
     }
@@ -145,17 +150,26 @@ function linkedLabCards(books, grade, term, back) {
 
 function labSection(id, {back, filtered, cards, showSubject}) {
   const level = showSubject ? 'h3' : 'h2';
+  const experimentIds = Object.keys(textbookExperiments).filter(key=>textbookExperiments[key].subject===id);
+  const textbookCards = filtered ? experimentIds.flatMap(key=>cards.get(key)??[]) : experimentIds.map(key=>{
+    const experiment = textbookExperiments[key];
+    return labCard(key,{back,detail:`${volumeName(experiment)} · ${experiment.unit}`});
+  });
+  const textbookGrid = `<div class="featured-grid">${textbookCards.join('')}</div>`;
+  const textbookSection = filtered
+    ? (textbookCards.length ? `<${level} class="group-heading">教材配套实验</${level}>${textbookGrid}` : '')
+    : `<details class="result book-lab-list"><summary>教材配套实验（${textbookCards.length}）</summary>${textbookGrid}</details>`;
   const groups = labGroups[id].map(([name,ids]) => {
     const items = filtered ? ids.flatMap(lab => cards.get(lab) ?? []) : ids.map(lab => labCard(lab,{back}));
     if (!items.length) return '';
     return `<${level} class="group-heading">${name}</${level}><div class="featured-grid">${items.join('')}</div>`;
   }).join('');
   const heading = showSubject ? `<h2 class="group-heading">${subjects[id].title}</h2>` : '';
-  if (!groups) return `<section>${heading}<p class="meta">所选范围暂无已关联的实验。 <a class="text-link" href="${labsRoute(id)}">查看全部${subjects[id].title}实验</a></p></section>`;
+  if (!groups && !textbookSection) return `<section>${heading}<p class="meta">所选范围暂无已关联的实验。 <a class="text-link" href="${labsRoute(id)}">查看全部${subjects[id].title}实验</a></p></section>`;
   const fullGeometry = id==='math' && !filtered
     ? `<p><a class="text-link" href="${esc(geometry('',back))}">打开完整几何实验室</a></p>`
     : '';
-  return `<section>${heading}${groups}${fullGeometry}</section>`;
+  return `<section>${heading}${textbookSection}${groups}${fullGeometry}</section>`;
 }
 
 async function directory({key,params}, generation) {
@@ -276,9 +290,13 @@ function render() {
   if (state.view==='lab' && labKey(state.key)) {
     const lab = labs[state.key];
     if (lab.page) { location.replace(labLink(state.key)); return; }
-    const back = safeBack(state.params.get('back'),`#labs/${lab.subject}`);
-    main.innerHTML=title(lab.title,lab.description)+`<div id="activity"></div>${button(back.startsWith('#labs')?'返回专项实验':'返回教材目录',back)}`;
-    mountExercise(main.querySelector('#activity'),state.key);
+    const dedicated = textbookExperiments[state.key];
+    const back = safeBack(state.params.get('back'),labsRoute(lab.subject,dedicated?.grade,dedicated?.term));
+    const subtitle = dedicated ? `${subjects[lab.subject].title} · ${volumeName(dedicated)} · ${dedicated.unit}` : lab.description;
+    main.innerHTML=title(lab.title,subtitle)+`<div id="activity"></div>${button(back.startsWith('#labs')?'返回专项实验':'返回教材目录',back)}`;
+    const activity = main.querySelector('#activity');
+    if (dedicated) mountTextbookLab(activity,dedicated);
+    else mountExercise(activity,state.key);
     return;
   }
   if (state.view==='records') {

@@ -51,9 +51,10 @@
               {
                 "title": "同桌问候与友好回应",
                 "difficulty": "在场景变化后沿用原来的问法或回应",
-                "tool": "英语情景互动",
-                "practice": "角色选择、问答接续、口头复述",
-                "priority": "P1"
+                "tool": "第一次见面",
+                "practice": "把打招呼和回应卡排成一段自然的对话。",
+                "priority": "P1",
+                "lab": "book-english-3a"
               }
             ]
           },
@@ -860,9 +861,10 @@
               {
                 "title": "根据图文给玩具找到去处",
                 "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
-                "tool": "英语阅读理解",
-                "practice": "图文定位、找依据、按提示复述",
-                "priority": "P2"
+                "tool": "给旧玩具找位置",
+                "practice": "读 in、on 和 under 指示，把玩具按位置归类。",
+                "priority": "P2",
+                "lab": "book-english-3b"
               }
             ]
           },
@@ -1211,9 +1213,10 @@
               {
                 "title": "读简图提取地点信息",
                 "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
-                "tool": "英语阅读理解",
-                "practice": "图文定位、找依据、按提示复述",
-                "priority": "P2"
+                "tool": "读社区地图",
+                "practice": "用简图匹配方位和场所，练习读懂方位短语。",
+                "priority": "P2",
+                "lab": "book-english-4a"
               }
             ]
           },
@@ -1720,9 +1723,10 @@
               {
                 "title": "画英语上学时间轴",
                 "difficulty": "把零散的词和句子组织成别人能看懂的作品",
-                "tool": "英语情景互动",
-                "practice": "情境创编、同伴互评、成果展示",
-                "priority": "P1"
+                "tool": "排好上学时间轴",
+                "practice": "读取英语时刻，把学校日的活动卡按开始时间排列。",
+                "priority": "P1",
+                "lab": "book-english-4b"
               }
             ]
           }
@@ -2295,9 +2299,10 @@
               {
                 "title": "给角色做一张健康习惯表",
                 "difficulty": "把零散的词和句子组织成别人能看懂的作品",
-                "tool": "英语情景互动",
-                "practice": "情境创编、同伴互评、成果展示",
-                "priority": "P1"
+                "tool": "整理一周习惯表",
+                "practice": "从角色的一周记录中找出频次，把习惯描述放到正确的分组。",
+                "priority": "P1",
+                "lab": "book-english-5a"
               }
             ]
           }
@@ -2928,9 +2933,10 @@
               {
                 "title": "根据日程查找时间、交通和活动",
                 "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
-                "tool": "英语阅读理解",
-                "practice": "图文定位、找依据、按提示复述",
-                "priority": "P2"
+                "tool": "把旅行计划做成卡片",
+                "practice": "阅读两天的行程，给时间、交通方式和活动信息分类。",
+                "priority": "P2",
+                "lab": "book-english-5b"
               }
             ]
           },
@@ -3281,9 +3287,10 @@
               {
                 "title": "从消费计划读取项目与金额",
                 "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
-                "tool": "英语阅读理解",
-                "practice": "图文定位、找依据、按提示复述",
-                "priority": "P2"
+                "tool": "零花钱计划台",
+                "practice": "读英文商品价签，选择要买的物品并留出储蓄。",
+                "priority": "P2",
+                "lab": "book-english-6a"
               }
             ]
           },
@@ -3718,9 +3725,10 @@
               {
                 "title": "制作一张家乡今昔对照图",
                 "difficulty": "把零散的词和句子组织成别人能看懂的作品",
-                "tool": "英语情景互动",
-                "practice": "情境创编、同伴互评、成果展示",
-                "priority": "P1"
+                "tool": "家乡今昔对照板",
+                "practice": "用时间线索和 was、were、is、are 区分过去与现在的描述。",
+                "priority": "P1",
+                "lab": "book-english-6b"
               }
             ]
           }
