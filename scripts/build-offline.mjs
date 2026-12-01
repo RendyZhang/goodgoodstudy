@@ -32,11 +32,11 @@ new Script(geometry.match(/<script>([\s\S]+)<\/script>/)[1]);
 
 const app = [
   ["import { mountExercise, renderRecords } from './exercise.mjs';", ''],
-  [/const geometry = .*?;\n/, "const geometry = (page, back='#labs/math', variant) => hash(`geometry/${page || 'build'}`, {back, ...(variant ? {variant} : {})});\n"],
+  [/const geometry = .*?;\n/, "const geometry = (page, back='#labs/math', variant, grade) => hash(`geometry/${page || 'build'}`, {back, ...(variant ? {variant} : {}), ...(grade ? {grade} : {})});\n"],
   [/async function readCatalog\(id\) \{[\s\S]*?\n\}/, 'async function readCatalog(id) { return offlineCatalog[id]; }'],
   ["['catalog','labs','lab','records'].includes(view)", "['catalog','labs','lab','records','geometry'].includes(view)"],
   ['  nav(state);', "  if (state.view === 'geometry') { openOfflineGeometry(state); return; }\n  closeOfflineGeometry();\n  nav(state);"],
-  ['main.focus({preventScroll:true});});', 'if (route().view !== \'geometry\') main.focus({preventScroll:true});});'],
+  ['(candidate ?? main).focus({preventScroll:true});', 'if (route().view !== \'geometry\') (candidate ?? main).focus({preventScroll:true});'],
 ].reduce((source, [pattern, replacement]) => replace(source, pattern, replacement), appSource);
 
 function offlineGeometry() {
@@ -47,7 +47,7 @@ function offlineGeometry() {
   });
   function open({key, params}) {
     const requestedBack = params.get('back') ?? '';
-    back = /^#(?:home|records|labs(?:\/(?:math|chinese|english))?|catalog\/(?:math|chinese|english)(?:\?.*)?)$/.test(requestedBack)
+    back = /^#(?:home|records|labs(?:\/(?:math|chinese|english))?|catalog\/(?:math|chinese|english))(?:\?.*)?$/.test(requestedBack)
       ? requestedBack
       : '#labs/math';
     const pages = ['build', 'views', 'solve', 'transform', 'nets', 'measure', 'practice', 'exam', 'records'];

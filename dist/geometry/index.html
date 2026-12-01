@@ -1935,7 +1935,9 @@ function createChallenge(app,cubes,plane){
     view=surfaceCanvas(el,(ctx,w,h)=>{ctx.clearRect(0,0,w,h);drawNet(ctx,w,h,q.net,ratio);});
     return ()=>{view?.dispose();anim?.();view=null;anim=null;};
   }
-  return {html,mount,action,input,active,addCustom,type:()=>q?.type,reset(){q=null;exam=null;plane.leaveExercise();}};
+  return {html,mount,action,input,active,addCustom,type:()=>q?.type,
+    setGrade(value){if (/^[3-6]$/.test(value)) grade=Number(value);},
+    reset(){q=null;exam=null;plane.leaveExercise();}};
 }
 
 return {createChallenge};
@@ -2034,7 +2036,7 @@ full.onclick=async()=>{
 document.addEventListener('fullscreenchange',()=>document.body.classList.toggle('teaching',!!document.fullscreenElement));
 const platformParams=new URLSearchParams(location.search);
 const returnRoute=platformParams.get('back');
-if(/^#(?:home|records|labs(?:\/(?:math|chinese|english))?|catalog\/(?:math|chinese|english)(?:\?.*)?)$/.test(returnRoute??'')){
+if(/^#(?:home|records|labs(?:\/(?:math|chinese|english))?|catalog\/(?:math|chinese|english))(?:\?.*)?$/.test(returnRoute??'')){
   document.querySelector('.platform-return').href='../index.html'+returnRoute;
 }
 document.addEventListener('keydown',e=>{
@@ -2052,7 +2054,10 @@ document.addEventListener('keydown',e=>{
 });
 function openPageFromHash(){
   const target=location.hash.slice(1);
-  if(modes.some(([id])=>id===target)) app.setMode(target,false);
+  if(modes.some(([id])=>id===target)) {
+    if (target==='practice'||target==='exam') challenge.setGrade(platformParams.get('grade'));
+    app.setMode(target,false);
+  }
   else if(groups.some(([,items])=>items.some(([id])=>id===target))){mode='learn';page=target;}
   else if(!target){mode='learn';page='build';}
   const variant=platformParams.get('variant');
