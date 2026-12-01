@@ -1,0 +1,101 @@
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { dirname, resolve } from 'node:path';
+import { Script } from 'node:vm';
+
+const read = (path, encoding) => readFile(new URL(`../dist/${path}`, import.meta.url), encoding);
+const [index, style, appSource, exercise, questions, geometrySource, workbook, ...curricula] = await Promise.all([
+  read('index.html', 'utf8'), read('style.css', 'utf8'), read('app.mjs', 'utf8'),
+  read('exercise.mjs', 'utf8'), read('questions.mjs', 'utf8'), read('geometry/index.html', 'utf8'),
+  read('curriculum.xlsx'), ...['math', 'chinese', 'english'].map(id => read(`data/${id}.json`, 'utf8')),
+]);
+
+const inlineJson = value => JSON.stringify(value).replaceAll('<', '\\u003c');
+
+function replace(source, pattern, replacement) {
+  const updated = source.replace(pattern, () => replacement);
+  if (updated === source) throw new Error(`Offline build cannot find ${pattern}`);
+  return updated;
+}
+
+let geometry = replace(geometrySource, 'new URLSearchParams(location.search)', 'new URLSearchParams(window.offlineGeometry.search)');
+geometry = replace(geometry, 'location.hash.slice(1)', 'window.offlineGeometry.page');
+geometry = replace(geometry, 'openPageFromHash();', `
+const offlineReturn = document.querySelector('.platform-return');
+offlineReturn.href = window.offlineGeometry.returnUrl;
+offlineReturn.target = '_parent';
+offlineReturn.addEventListener('click', event => {
+  event.preventDefault();
+  parent.postMessage('goodgoodstudy-return', '*');
+});
+openPageFromHash();`);
+new Script(geometry.match(/<script>([\s\S]+)<\/script>/)[1]);
+
+const app = [
+  ["import { mountExercise, renderRecords } from './exercise.mjs';", ''],
+  [/const geometry = .*?;\n/, "const geometry = (page, back='#labs/math', variant) => hash(`geometry/${page || 'build'}`, {back, ...(variant ? {variant} : {})});\n"],
+  [/async function readCatalog\(id\) \{[\s\S]*?\n\}/, 'async function readCatalog(id) { return offlineCatalog[id]; }'],
+  ["['catalog','labs','lab','records'].includes(view)", "['catalog','labs','lab','records','geometry'].includes(view)"],
+  ['  nav(state);', "  if (state.view === 'geometry') { openOfflineGeometry(state); return; }\n  closeOfflineGeometry();\n  nav(state);"],
+  ['main.focus({preventScroll:true});});', 'if (route().view !== \'geometry\') main.focus({preventScroll:true});});'],
+].reduce((source, [pattern, replacement]) => replace(source, pattern, replacement), appSource);
+
+function offlineGeometry() {
+  const mainFrame = document.querySelector('#offline-geometry');
+  let back = '#labs/math';
+  window.addEventListener('message', event => {
+    if (event.source === mainFrame.contentWindow && event.data === 'goodgoodstudy-return') location.hash = back;
+  });
+  function open({key, params}) {
+    const requestedBack = params.get('back') ?? '';
+    back = /^#(?:home|records|labs(?:\/(?:math|chinese|english))?|catalog\/(?:math|chinese|english)(?:\?.*)?)$/.test(requestedBack)
+      ? requestedBack
+      : '#labs/math';
+    const pages = ['build', 'views', 'solve', 'transform', 'nets', 'measure', 'practice', 'exam', 'records'];
+    const settings = {
+      page: pages.includes(key) ? key : 'build',
+      search: params.toString(),
+      returnUrl: new URL(back, location.href).href,
+    };
+    const json = JSON.stringify(settings).replaceAll('<', '\\u003c');
+    const setup = `<script>window.offlineGeometry=${json};</scr` + 'ipt>';
+    mainFrame.srcdoc = offlineGeometryHtml.replace('<script>', () => `${setup}<script>`);
+    document.body.classList.add('geometry-open');
+    mainFrame.hidden = false;
+    mainFrame.focus();
+  }
+  function close() {
+    if (mainFrame.hidden) return;
+    mainFrame.hidden = true;
+    mainFrame.removeAttribute('srcdoc');
+    document.body.classList.remove('geometry-open');
+  }
+  return {open, close};
+}
+
+const catalog = Object.fromEntries(['math', 'chinese', 'english'].map((id, index) => [id, JSON.parse(curricula[index])]));
+const bundled = `(() => {
+const offlineCatalog = ${inlineJson(catalog)};
+const offlineGeometryHtml = ${inlineJson(geometry)};
+const {open:openOfflineGeometry, close:closeOfflineGeometry} = (${offlineGeometry.toString()})();
+${replace(questions, 'export const questions', 'const questions')}
+${replace(exercise, "import { questions } from './questions.mjs';", '').replaceAll('export function ', 'function ')}
+${app}
+})();`;
+new Script(bundled);
+
+const offlineStyle = `
+body.geometry-open { display:block; }
+body.geometry-open > :not(#offline-geometry) { display:none; }
+#offline-geometry { width:100%; height:100dvh; border:0; }
+#offline-geometry:not([hidden]) { display:block; }
+`;
+const workbookUrl = `data:application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64,${workbook.toString('base64')}`;
+let html = replace(index, '  <script type="module" src="app.mjs"></script>\n', '');
+html = replace(html, '<link rel="stylesheet" href="style.css">', `<style>\n${style}\n${offlineStyle}</style>`);
+html = replace(html, 'href="curriculum.xlsx" download', `href="${workbookUrl}" download="人教版小学知识点及交互工具开发总表.xlsx"`);
+html = replace(html, '</body>', `<iframe id="offline-geometry" title="数学几何实验室" allowfullscreen hidden></iframe>\n<script>${bundled}</script>\n</body>`);
+
+const destination = resolve(process.argv[2] ?? '小学交互式学习平台（离线版）.html');
+await mkdir(dirname(destination), {recursive: true});
+await writeFile(destination, html);
+console.log(destination);
