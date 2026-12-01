@@ -1,0 +1,217 @@
+import { mountExercise, renderRecords } from './exercise.mjs';
+
+const iconPaths = {
+  logo:'M3 7l9-4 9 4-9 4-9-4Zm2 4v5l7 4 7-4v-5m-7 0v9',
+  home:'M3 11l9-8 9 8m-2-2v11H5V9m5 11v-6h4v6',
+  book:'M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v15',
+  lab:'M9 3h6m-5 0v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7 15h10',
+  cube:'M12 2 3 7v10l9 5 9-5V7l-9-5ZM3 7l9 5 9-5m-9 5v10m5-17.5L8 9.5',
+  text:'M4 5h16M4 10h16M4 15h11M4 20h7',
+  globe:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2c5 6 5 14 0 20-5-6-5-14 0-20Z',
+  records:'M8 4h12v17H4V4h4m0 0V2h8v4H8Zm0 7h8m-8 5h8',
+  eye:'M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Zm13 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
+  transform:'M4 11a8 8 0 1 1 2 7M4 4v7h7',
+  net:'M9 2h6v6H9zM3 8h18v6H3zm6 0v12h6V8',
+  ruler:'m3 16 13-13 5 5L8 21l-5-5Zm5-5 2 2m2-6 2 2m2-6 2 2',
+  quiz:'M9 4H5v17h14V4h-4m-6-2h6v4H9Zm-1 12 3 3 5-6',
+};
+const icon = (id) => `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${iconPaths[id]}"/></svg>`;
+const subjects = {
+  math:{title:'数学',year:'一至六年级',symbol:'∑',icon:'cube',edition:'人教版',description:'搭建、观察、变换图形，探索数学规律。'},
+  chinese:{title:'语文',year:'一至六年级',symbol:'文',icon:'text',edition:'人教社统编版',description:'认识文字，拆解句子，练习表达。'},
+  english:{title:'英语',year:'三至六年级',symbol:'Aa',icon:'globe',edition:'人教版 PEP',description:'拼组英文句子，理解词序和语法。'},
+};
+const labs = {
+  'geo-build':{title:'立方体搭建',subject:'math',icon:'cube',page:'build',description:'在网格上搭建模型并转动观察。'},
+  'geo-views':{title:'三视图观察',subject:'math',icon:'eye',page:'views',description:'观察物体的前面、左面和上面。'},
+  'geo-solve':{title:'三视图反推',subject:'math',icon:'eye',page:'solve',description:'根据给定视图反推出可能的立体摆法。'},
+  'geo-transform':{title:'图形变换',subject:'math',icon:'transform',page:'transform',description:'在方格纸上操作平移、旋转和轴对称。'},
+  'geo-net':{title:'展开与折叠',subject:'math',icon:'net',page:'nets',description:'转动立体模型，检验展开图。'},
+  'geo-measure':{title:'面积与体积',subject:'math',icon:'ruler',page:'measure',description:'动手测量平面图形和立体图形。'},
+  'geo-quiz':{title:'几何专项练习',subject:'math',icon:'quiz',page:'practice',description:'按年级、难度和题型随机练习。'},
+  'zh-sentence':{title:'语文句子结构',subject:'chinese',icon:'text',description:'找句子主干，动手扩句、缩句和改写。'},
+  'en-sentence':{title:'英语句型与语法',subject:'english',icon:'globe',description:'拼句子，练习否定、疑问和时态。'},
+};
+
+const main = document.querySelector('#main');
+const grades = '一二三四五六';
+const catalog = new Map();
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const subjectKey = (key) => Object.hasOwn(subjects,key) ? key : 'math';
+const labKey = (key) => Object.hasOwn(labs,key);
+const hash = (path, params={}) => `#${path}${Object.keys(params).length ? `?${new URLSearchParams(params)}` : ''}`;
+const geometry = (page, back='#labs/math', variant) => `geometry/index.html?${new URLSearchParams({back,...(variant?{variant}:{})})}${page ? `#${page}` : ''}`;
+const labLink = (id, back=location.hash, variant) => labs[id].page
+  ? geometry(labs[id].page,back || '#labs/math',variant)
+  : hash(`lab/${id}`,{...(back.startsWith('#catalog/')?{back}:{}),...(variant?{topic:variant}:{})});
+const button = (label,href,style='') => `<a class="button ${style}" href="${esc(href)}">${label}</a>`;
+const title = (heading, sub) => `<div class="page-title"><h1>${esc(heading)}</h1><p>${esc(sub)}</p></div>`;
+
+document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = icon(el.dataset.icon); });
+document.querySelector('.skip').addEventListener('click', (event) => { event.preventDefault(); main.focus(); });
+
+function route() {
+  const [path, raw] = location.hash.slice(1).split('?');
+  const [view='home', key=''] = path.split('/');
+  return {view: ['catalog','labs','lab','records'].includes(view) ? view : 'home', key, params:new URLSearchParams(raw)};
+}
+
+function nav({view,key}) {
+  const links = [
+    ['home','首页','home',view==='home'], ['catalog','教材同步','book',view==='catalog'&&!key],
+    ['labs','专项实验','lab',view==='labs'&&!key],
+    ['学科'], ...Object.entries(subjects).map(([id,s]) => [`catalog/${id}`,s.title,s.icon,view==='catalog'&&key===id||view==='labs'&&key===id||view==='lab'&&labKey(key)&&labs[key].subject===id]),
+    ['学习记录'], ['records','错题与进度','records',view==='records'],
+  ];
+  document.querySelector('#navigation').innerHTML = links.map(([path,label,glyph,active]) => label
+    ? `<a class="nav-item" ${active?'aria-current="page"':''} href="#${path}">${icon(glyph)}${label}</a>`
+    : `<span class="nav-title">${path}</span>`).join('');
+  const label = ({catalog:'教材同步',labs:'专项实验',lab:labKey(key)?labs[key].title:'专项实验',records:'错题与进度'})[view];
+  document.querySelector('#crumb').innerHTML = view==='home' ? '<strong>首页</strong>' : `<a href="#home">首页</a><span class="crumb-separator" aria-hidden="true">/</span><strong>${label}</strong>`;
+}
+
+function labCard(id) {
+  const lab = labs[id];
+  return `<a class="lab-card ${lab.subject}" href="${esc(labLink(id))}"><span class="icon-box">${icon(lab.icon)}</span><span><strong>${lab.title}</strong><small>${lab.description}</small></span></a>`;
+}
+
+function drawHero(canvas) {
+  const context = canvas.getContext('2d');
+  context.scale(2,2);
+  const poly = (points,color) => {
+    context.beginPath();
+    points.forEach(([x,y],i) => i ? context.lineTo(x,y) : context.moveTo(x,y));
+    context.closePath(); context.fillStyle=color; context.fill();
+  };
+  const cube = (x,y,s,[top,left,right]) => {
+    const a=s*.86,b=s*.46;
+    poly([[x,y-b],[x+a,y],[x,y+b],[x-a,y]],top);
+    poly([[x-a,y],[x,y+b],[x,y+b+s],[x-a,y+s]],left);
+    poly([[x,y+b],[x+a,y],[x+a,y+s],[x,y+b+s]],right);
+  };
+  context.fillStyle='#c1e9de';context.beginPath();context.ellipse(276,152,136,132,-.18,0,Math.PI*2);context.fill();
+  context.strokeStyle='#9ed5c7';context.lineWidth=1;
+  for(let i=-4;i<=5;i++){
+    context.beginPath();context.moveTo(210+i*20,205+i*10);context.lineTo(306+i*20,155+i*10);context.stroke();
+    context.beginPath();context.moveTo(210+i*18,205-i*9);context.lineTo(321+i*18,261-i*9);context.stroke();
+  }
+  const green=['#85d8c1','#40a992','#177f6c'];
+  const blue=['#a9c9ee','#649dd0','#477daa'];
+  const gold=['#ffdaa0','#edb36a','#bf7e3c'];
+  cube(221,169,51,blue);cube(264,192,51,green);cube(307,169,51,green);
+  cube(264,140,51,green);cube(307,117,51,gold);cube(264,89,51,green);
+  context.strokeStyle='#4e927f';context.lineWidth=2;
+  [[167,93,7],[342,66,6],[361,214,7],[130,153,4]].forEach(([x,y,s]) => {
+    context.beginPath();context.moveTo(x-s,y);context.lineTo(x+s,y);context.moveTo(x,y-s);context.lineTo(x,y+s);context.stroke();
+  });
+}
+
+function home() {
+  main.innerHTML = `<section class="hero"><canvas class="hero-art" width="880" height="612" aria-hidden="true"></canvas><div class="hero-content"><h1>小学交互式学习平台</h1><p>跟着人教版课本学，动动手，把知识看明白。</p><div class="actions">${button(`${icon('book')} 按教材学习`,'#catalog','primary')}${button(`${icon('lab')} 探索专项实验`,'#labs')}</div></div></section>
+    <div class="section-title"><h2>选择学科</h2></div><div class="course-grid">${Object.entries(subjects).map(([id,s])=>`<section class="course-card ${id}"><div class="course-title"><span class="course-badge" aria-hidden="true">${s.symbol}</span><h3>${s.title}</h3></div><p>${s.description}<br>${s.year} · ${s.edition}</p><div class="actions">${button('教材目录',`#catalog/${id}`,'plain')}${button('专项实验',`#labs/${id}`)}</div></section>`).join('')}</div>
+    <div class="section-title"><h2>动手做实验</h2><a class="text-link" href="#labs">查看全部</a></div><div class="featured-grid">${['geo-build','zh-sentence','en-sentence'].map(labCard).join('')}</div>`;
+  drawHero(main.querySelector('canvas'));
+}
+
+function directory(key) {
+  const ids = key ? [subjectKey(key)] : Object.keys(subjects);
+  const groups = {
+    math:[['立体几何',['geo-build','geo-views','geo-solve','geo-net']],['平面几何与测量',['geo-transform','geo-measure']],['专项练习',['geo-quiz']]],
+    chinese:[['句子结构',['zh-sentence']]], english:[['句型与语法',['en-sentence']]],
+  };
+  main.innerHTML = title(key ? `${subjects[ids[0]].title}专项实验` : '专项实验','按知识主题找实验和练习。')
+    +ids.map(id => `<section>${key?'':`<h2 class="group-heading">${subjects[id].title}</h2>`}${groups[id].map(([name,cards])=>`<h3 class="group-heading">${name}</h3><div class="featured-grid">${cards.map(labCard).join('')}</div>`).join('')}${id==='math'?`<p><a class="text-link" href="${esc(geometry('', '#labs/math'))}">打开完整几何实验室</a></p>`:''}</section>`).join('');
+}
+
+async function readCatalog(id) {
+  if (!catalog.has(id)) {
+    const response = fetch(`data/${id}.json`).then(result => {
+      if (!result.ok) throw new Error(`HTTP ${result.status}`);
+      return result.json();
+    }).catch(error => { catalog.delete(id); throw error; });
+    catalog.set(id,response);
+  }
+  return catalog.get(id);
+}
+
+const options = (list,selected) => list.map(([value,label])=>`<option value="${esc(value)}" ${String(value)===String(selected)?'selected':''}>${esc(label)}</option>`).join('');
+const field = (id,label,body) => `<label class="field">${label}<select id="${id}">${body}</select></label>`;
+
+async function textbook({key,params}, generation) {
+  const id = subjectKey(key); const subject = subjects[id];
+  main.innerHTML = title(`${subject.title}教材目录`,`${subject.edition} · ${subject.year}`)+'<p class="loading" role="status">正在加载教材目录…</p>';
+  let books;
+  try { books = await readCatalog(id); }
+  catch {
+    if (generation===renderCount) main.querySelector('.loading').textContent = '教材目录加载失败，请刷新后重试。';
+    return;
+  }
+  if (generation!==renderCount) return;
+  const grade = [...new Set(books.map(b=>b.grade))].find(n=>String(n)===params.get('grade')) ?? books[0].grade;
+  const term = params.get('term') === '下' ? '下' : '上';
+  const editions = books.filter(b=>b.grade===grade&&b.term===term);
+  const book = editions.find(b=>b.edition===params.get('edition')) ?? editions[0];
+  if (!book) {main.querySelector('.loading').textContent='这册教材暂未录入。';return;}
+  const unit = /^\d+$/.test(params.get('unit')??'') && Number(params.get('unit'))<book.units.length ? params.get('unit') : '';
+  const q = params.get('q') ?? '';
+  main.innerHTML = title(`${subject.title}教材目录`,`${subject.edition} · ${subject.year}`)+`<section class="panel" aria-label="筛选教材"><div class="filter-row">
+    ${field('subject','学科',options(Object.entries(subjects).map(([n,s])=>[n,s.title]),id))}
+    ${field('grade','年级',options([...new Set(books.map(b=>b.grade))].map(n=>[n,`${grades[n-1]}年级`]),grade))}
+    ${field('term','册次',options([['上','上册'],['下','下册']],term))}
+    ${field('unit','单元',options([['','全部单元'],...book.units.map((u,n)=>[n,u.title])],unit))}
+    ${editions.length>1?field('edition','教材修订版',options(editions.map(b=>[b.edition,b.edition]),book.edition)):''}
+    </div><p class="meta">${esc(book.edition)}。${esc(book.verification)} <a href="${esc(book.source.url)}" target="_blank" rel="noreferrer">${esc(book.source.title)}</a>${book.source.indexUrl?` · <a href="${esc(book.source.indexUrl)}" target="_blank" rel="noreferrer">目录索引</a>`:''}</p></section>
+    <label class="field">搜索本册知识点<input id="search" type="search" value="${esc(q)}" placeholder="例如：展开图、扩句、一般疑问句"></label><div id="results"></div>`;
+  const volume = {grade,term,...(editions.length>1?{edition:book.edition}:{})};
+  const getBack = (unitIndex=unit) => {
+    const search=main.querySelector('#search').value.trim();
+    return hash(`catalog/${id}`,{...volume,...(unitIndex!==''?{unit:unitIndex}:{}),...(search?{q:search}:{})});
+  };
+  function results() {
+    const query = main.querySelector('#search').value.trim().toLowerCase();
+    const visible = book.units.flatMap((u,n) => {
+      if (unit!=='' && n!==Number(unit)) return [];
+      const lessons = u.lessons.map(lesson=>({...lesson,points:lesson.points.filter(p=>[u.title,lesson.title,p.title,p.difficulty].join(' ').toLowerCase().includes(query))})).filter(l=>l.points.length);
+      return lessons.length ? [{...u,lessons,n}] : [];
+    });
+    main.querySelector('#results').innerHTML = visible.map((u,i) => `<details class="result" data-unit="${u.n}" ${i===0||query?'open':''}><summary>${esc(u.title)}</summary>${u.lessons.map(lesson=>`<div class="lesson"><h3>${esc(lesson.title)}</h3>${lesson.points.map(p=>`<div class="point"><div><h4>${esc(p.title)}</h4><p>${esc(p.difficulty)}</p></div>${labKey(p.lab) ? button('打开实验',labLink(p.lab,getBack(u.n),p.variant),'compact') : '<span class="availability">实验待开发</span>'}</div>`).join('')}</div>`).join('')}</details>`).join('') || '<p class="missing">本册没有找到匹配的知识点。</p>';
+  }
+  for (const filter of ['subject','grade','term','unit','edition']) {
+    const select=main.querySelector(`#${filter}`);
+    select?.addEventListener('change',() => {
+      const value = select.value;
+      location.hash = filter==='subject' ? hash(`catalog/${value}`) : hash(`catalog/${id}`,{...(filter==='unit'?volume:{grade,term}),[filter]:value});
+    });
+  }
+  main.querySelector('#search').addEventListener('input', () => { history.replaceState(null,'',getBack()); results(); });
+  results();
+}
+
+function safeBack(value, fallback) {
+  return /^#catalog\/(math|chinese|english)(?:\?.*)?$/.test(value??'') ? value : fallback;
+}
+
+let renderCount = 0;
+function render() {
+  const state = route();
+  const generation = ++renderCount;
+  nav(state);
+  if (state.view==='catalog') { void textbook(state,generation); return; }
+  if (state.view==='labs') { directory(state.key); return; }
+  if (state.view==='lab' && labKey(state.key)) {
+    const lab = labs[state.key];
+    if (lab.page) { location.replace(labLink(state.key)); return; }
+    main.innerHTML=title(lab.title,lab.description)+`<div id="activity"></div>${button('返回学习目录',safeBack(state.params.get('back'),`#labs/${lab.subject}`))}`;
+    mountExercise(main.querySelector('#activity'),state.key);
+    return;
+  }
+  if (state.view==='records') {
+    main.innerHTML=title('错题与进度','本浏览器上的练习和错题。')+`<div id="activity"></div><p><a class="text-link" href="${esc(geometry('records','#records'))}">查看几何实验室记录</a></p>`;
+    renderRecords(main.querySelector('#activity'));
+    return;
+  }
+  home();
+}
+
+window.addEventListener('hashchange', () => {render(); window.scrollTo(0,0); main.focus({preventScroll:true});});
+render();

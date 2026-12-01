@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172942">
+  <meta name="description" content="按年级和教材学习小学数学、语文和英语，动手探索几何、句子结构和英语语法。">
+  <title>小学交互式学习平台</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到内容</a>
+  <aside class="sidebar" aria-label="平台导航">
+    <a href="#home" class="brand"><span class="brand-icon" data-icon="logo"></span><span>学习实验室<small>小学交互式学习平台</small></span></a>
+    <nav class="side-nav" id="navigation"></nav>
+    <p class="side-foot"><span data-icon="book"></span> 人教版 · 六三学制</p>
+  </aside>
+  <div class="layout">
+    <header class="topbar"><div id="crumb"></div><span class="top-label"><span data-icon="book"></span> 教材同步</span></header>
+    <main id="main" tabindex="-1"><p class="loading">正在打开学习实验室…</p></main>
+    <footer><span>学习实验室</span><a href="curriculum.xlsx" download>下载开发总表</a></footer>
+  </div>
+  <noscript>请启用 JavaScript 以使用交互实验和教材目录。</noscript>
+</body>
+</html>

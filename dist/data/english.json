@@ -1,0 +1,3850 @@
+[
+  {
+    "grade": 3,
+    "term": "上",
+    "edition": "人教版 PEP · 2022 课标修订",
+    "verification": "单元据人教社配套资源核对，课时和知识点为平台学习安排。校本印次待确认。",
+    "source": {
+      "title": "人民教育出版社 PEP 三年级上册配套资源",
+      "url": "https://www.pep.com.cn/zslth/yyptzy/xypep/3s/"
+    },
+    "units": [
+      {
+        "title": "Unit 1 Making friends",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "用 I am 和 my 介绍自己",
+                "difficulty": "转换说话人后仍使用原来的人称",
+                "tool": "英语句型与语法实验室",
+                "practice": "词块排序、变换句型、即时判断",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "be 动词与介绍"
+              },
+              {
+                "title": "问候词和友好动作",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part A 语音与拼读",
+            "points": [
+              {
+                "title": "A–D 的字母名与常见起始音",
+                "difficulty": "依靠字母名称猜词，忽略真实发音和词内位置",
+                "tool": "自然拼读",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "同桌问候与友好回应",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 图文阅读",
+            "points": [
+              {
+                "title": "读图识别交友方式",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 项目活动",
+            "points": [
+              {
+                "title": "设计交友行动卡",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Unit 2 Different families",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "用 this is 介绍家庭成员",
+                "difficulty": "指着同一张图时混淆 he 和 she",
+                "tool": "英语句型与语法实验室",
+                "practice": "词块排序、变换句型、即时判断",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "be 动词与介绍"
+              },
+              {
+                "title": "亲属称呼和家庭活动",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part A 语音与拼读",
+            "points": [
+              {
+                "title": "E–H 的字母名与常见起始音",
+                "difficulty": "依靠字母名称猜词，忽略真实发音和词内位置",
+                "tool": "自然拼读",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "询问家人并作简短回答",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 图文阅读",
+            "points": [
+              {
+                "title": "判断图片人物的关系",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 项目活动",
+            "points": [
+              {
+                "title": "口头介绍自己的家庭图",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Unit 3 Amazing animals",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "用 is 描述一种动物",
+                "difficulty": "问句把 is 误放在主语后",
+                "tool": "英语句型与语法实验室",
+                "practice": "词块排序、变换句型、即时判断",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "be 动词与介绍"
+              },
+              {
+                "title": "宠物和常见野生动物",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part A 语音与拼读",
+            "points": [
+              {
+                "title": "I–L 的字母名与常见起始音",
+                "difficulty": "依靠字母名称猜词，忽略真实发音和词内位置",
+                "tool": "自然拼读",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "询问和识别远近的动物",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 图文阅读",
+            "points": [
+              {
+                "title": "按动物特征匹配说明",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 项目活动",
+            "points": [
+              {
+                "title": "制作动物卡片并向同伴介绍",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Unit 4 Plants around us",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "用 do 提问喜爱的水果",
+                "difficulty": "把动词本身当成助动词直接提到句首",
+                "tool": "英语句型与语法实验室",
+                "practice": "词块排序、变换句型、即时判断",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "一般疑问句"
+              },
+              {
+                "title": "水果、植物和基本生长条件",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part A 语音与拼读",
+            "points": [
+              {
+                "title": "M–P 的字母名与常见起始音",
+                "difficulty": "依靠字母名称猜词，忽略真实发音和词内位置",
+                "tool": "自然拼读",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "谈论植物需要什么",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 图文阅读",
+            "points": [
+              {
+                "title": "从图文中找照料植物的动作",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 项目活动",
+            "points": [
+              {
+                "title": "画一种植物的照料图",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Unit 5 The colourful world",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "用 be 动词描述物品颜色",
+                "difficulty": "复数主语仍搭配 is",
+                "tool": "英语句型与语法实验室",
+                "practice": "词块排序、变换句型、即时判断",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "be 动词与介绍"
+              },
+              {
+                "title": "常见色彩与物品",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part A 语音与拼读",
+            "points": [
+              {
+                "title": "Q–T 的字母名与常见起始音",
+                "difficulty": "依靠字母名称猜词，忽略真实发音和词内位置",
+                "tool": "自然拼读",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "谈喜欢的颜色及颜色混合",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 图文阅读",
+            "points": [
+              {
+                "title": "阅读图例并识别生活里的颜色",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 项目活动",
+            "points": [
+              {
+                "title": "用身边物品制作颜色图",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Unit 6 Useful numbers",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "用复数名词表达物品数量",
+                "difficulty": "数词大于一时漏写名词复数",
+                "tool": "英语句型与语法实验室",
+                "practice": "词块排序、变换句型、即时判断",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "人称与复数"
+              },
+              {
+                "title": "一到十与生日年龄",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part A 语音与拼读",
+            "points": [
+              {
+                "title": "U–Z 的字母名与常见起始音",
+                "difficulty": "依靠字母名称猜词，忽略真实发音和词内位置",
+                "tool": "自然拼读",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "用 How many 问数量",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 图文阅读",
+            "points": [
+              {
+                "title": "在标签里找数字的用途",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 项目活动",
+            "points": [
+              {
+                "title": "设计生活数字寻宝卡",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Revision Being a good guest",
+        "lessons": [
+          {
+            "title": "综合听说",
+            "points": [
+              {
+                "title": "听出做客时的问候和回应",
+                "difficulty": "在做客礼貌与自我介绍中区分关键信息和背景信息",
+                "tool": "英语情景互动",
+                "practice": "边听边选、按信息接话",
+                "priority": "P1"
+              },
+              {
+                "title": "用 I’m / my 介绍自己",
+                "difficulty": "同一场景中选择合适的主语、语序和动词形式",
+                "tool": "英语句型与语法实验室",
+                "practice": "判断句式、拼成完整句、即时订正",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "be 动词与介绍"
+              }
+            ]
+          },
+          {
+            "title": "读写与项目",
+            "points": [
+              {
+                "title": "从对话中找待客礼貌行为",
+                "difficulty": "整合文本、图示中的对应信息",
+                "tool": "英语阅读理解",
+                "practice": "找依据、整理信息、复述",
+                "priority": "P2"
+              },
+              {
+                "title": "设计礼貌做客对话",
+                "difficulty": "让作品包含主题要求的关键信息且顺序清楚",
+                "tool": "英语情景互动",
+                "practice": "角色活动、短文写作、展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "grade": 3,
+    "term": "下",
+    "edition": "人教版 PEP · 2022 课标修订",
+    "verification": "单元据人教社配套资源核对，课时和知识点为平台学习安排。校本印次待确认。",
+    "source": {
+      "title": "人民教育出版社 PEP 三年级下册配套资源",
+      "url": "https://www.pep.com.cn/zslth/yyptzy/xypep/3x/"
+    },
+    "units": [
+      {
+        "title": "Unit 1 Meeting new people",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "用 be 提问和回答来自哪里",
+                "difficulty": "混淆 I’m 与 you’re，不清楚国家名称前何时用 the",
+                "tool": "英语句型与语法实验室",
+                "practice": "词块排序、变换句型、即时判断",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "特殊疑问句"
+              },
+              {
+                "title": "国家名称和常用称呼",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part A 语音与拼读",
+            "points": [
+              {
+                "title": "a-e 在单词中的常见读音",
+                "difficulty": "依靠字母名称猜词，忽略真实发音和词内位置",
+                "tool": "自然拼读",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "介绍别人并使用合适的称呼",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 阅读与表达",
+            "points": [
+              {
+                "title": "填写人物的姓名和来源",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 项目活动",
+            "points": [
+              {
+                "title": "制作国际朋友简卡",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Unit 2 Expressing yourself",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "用 have 和 has 描述外貌",
+                "difficulty": "将 he、she 或 it 与 have 误配",
+                "tool": "英语句型与语法实验室",
+                "practice": "词块排序、变换句型、即时判断",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "be 动词与介绍"
+              },
+              {
+                "title": "外貌、身体部位和情绪",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part A 语音与拼读",
+            "points": [
+              {
+                "title": "词尾 -e 读 /iː/",
+                "difficulty": "依靠字母名称猜词，忽略真实发音和词内位置",
+                "tool": "自然拼读",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "用语言或行为表达友好",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 阅读与表达",
+            "points": [
+              {
+                "title": "读人物卡找外貌线索",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 项目活动",
+            "points": [
+              {
+                "title": "为自己的宠物或玩偶做一张卡",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Unit 3 Learning better",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "用 be 疑问句确认物品",
+                "difficulty": "问句和简短回答对不上 is 与 are",
+                "tool": "英语句型与语法实验室",
+                "practice": "词块排序、变换句型、即时判断",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "一般疑问句"
+              },
+              {
+                "title": "学习用品和感官动作",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part A 语音与拼读",
+            "points": [
+              {
+                "title": "i-e 在单词中的常见读音",
+                "difficulty": "依靠字母名称猜词，忽略真实发音和词内位置",
+                "tool": "自然拼读",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "礼貌借用学习用品",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 阅读与表达",
+            "points": [
+              {
+                "title": "识别用眼、耳、手学习的办法",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 项目活动",
+            "points": [
+              {
+                "title": "制作自己的学习方法卡",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Unit 4 Healthy food",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "用 do 询问和回答饮食偏好",
+                "difficulty": "把 do you 问句答成 yes, I am",
+                "tool": "英语句型与语法实验室",
+                "practice": "词块排序、变换句型、即时判断",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "一般疑问句"
+              },
+              {
+                "title": "食物、饮品和餐次",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part A 语音与拼读",
+            "points": [
+              {
+                "title": "o-e 在单词中的常见读音",
+                "difficulty": "依靠字母名称猜词，忽略真实发音和词内位置",
+                "tool": "自然拼读",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "点餐并讨论饮食选择",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 阅读与表达",
+            "points": [
+              {
+                "title": "从图文区分食物类别",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 项目活动",
+            "points": [
+              {
+                "title": "给一餐设计均衡菜单",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Unit 5 Old toys",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "用方位介词说明玩具的位置",
+                "difficulty": "把 in、on、under 的空间关系对换",
+                "tool": "英语句型与语法实验室",
+                "practice": "词块排序、变换句型、即时判断",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "方位介词"
+              },
+              {
+                "title": "玩具、摆放位置和整理动作",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part A 语音与拼读",
+            "points": [
+              {
+                "title": "u-e 在单词中的常见读音",
+                "difficulty": "依靠字母名称猜词，忽略真实发音和词内位置",
+                "tool": "自然拼读",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "说明旧玩具怎样再利用",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 阅读与表达",
+            "points": [
+              {
+                "title": "根据图文给玩具找到去处",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 项目活动",
+            "points": [
+              {
+                "title": "为闲置玩具做交换标签",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Unit 6 Numbers in life",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "数量变化与名词单复数",
+                "difficulty": "把 How many 后的名词保留为单数",
+                "tool": "英语句型与语法实验室",
+                "practice": "词块排序、变换句型、即时判断",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "人称与复数"
+              },
+              {
+                "title": "较大的数字和日常计数",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part A 语音与拼读",
+            "points": [
+              {
+                "title": "字母 c、g 在不同单词中的读音",
+                "difficulty": "依靠字母名称猜词，忽略真实发音和词内位置",
+                "tool": "自然拼读",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "询问数量、价格并回应",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 阅读与表达",
+            "points": [
+              {
+                "title": "读懂简单价签和数量记录",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 项目活动",
+            "points": [
+              {
+                "title": "为班级小摊设计价目表",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Revision",
+        "lessons": [
+          {
+            "title": "综合听说",
+            "points": [
+              {
+                "title": "按顺序听辨一段日常对话",
+                "difficulty": "在人物、物品、食物与数字复习中区分关键信息和背景信息",
+                "tool": "英语情景互动",
+                "practice": "边听边选、按信息接话",
+                "priority": "P1"
+              },
+              {
+                "title": "复习 be 和 do 的疑问句",
+                "difficulty": "同一场景中选择合适的主语、语序和动词形式",
+                "tool": "英语句型与语法实验室",
+                "practice": "判断句式、拼成完整句、即时订正",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "一般疑问句"
+              }
+            ]
+          },
+          {
+            "title": "读写与项目",
+            "points": [
+              {
+                "title": "按人物和物品归纳已知信息",
+                "difficulty": "整合文本、图示中的对应信息",
+                "tool": "英语阅读理解",
+                "practice": "找依据、整理信息、复述",
+                "priority": "P2"
+              },
+              {
+                "title": "合演一个新朋友来访的场景",
+                "difficulty": "让作品包含主题要求的关键信息且顺序清楚",
+                "tool": "英语情景互动",
+                "practice": "角色活动、短文写作、展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "grade": 4,
+    "term": "上",
+    "edition": "人教版 PEP · 2022 课标修订",
+    "verification": "单元据人教社配套资源核对，课时和知识点为平台学习安排。校本印次待确认。",
+    "source": {
+      "title": "人民教育出版社 PEP 四年级上册配套资源",
+      "url": "https://www.pep.com.cn/zslth/yyptzy/xypep/4s/"
+    },
+    "units": [
+      {
+        "title": "Unit 1 Helping at home",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "用 can 交流能做的家务",
+                "difficulty": "在 can 后加 to 或误用动词第三人称形式",
+                "tool": "规则句型卡",
+                "practice": "场景选择、语序重组、归纳规则",
+                "priority": "P0"
+              },
+              {
+                "title": "常见家务和家庭分工",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part A 语音与拼读",
+            "points": [
+              {
+                "title": "ch 的常见发音",
+                "difficulty": "依靠字母名称猜词，忽略真实发音和词内位置",
+                "tool": "自然拼读",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "说明要做什么家务并回应邀请",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 阅读与表达",
+            "points": [
+              {
+                "title": "读一份家庭分工记录",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 项目活动",
+            "points": [
+              {
+                "title": "安排一周家务轮值",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Unit 2 My friends",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "用第三人称介绍朋友的特点",
+                "difficulty": "把 he、she 与动词原形直接连用",
+                "tool": "英语句型与语法实验室",
+                "practice": "词块排序、变换句型、即时判断",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "be 动词与介绍"
+              },
+              {
+                "title": "人物特征和兴趣",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part A 语音与拼读",
+            "points": [
+              {
+                "title": "辨认朋友主题词中的目标音",
+                "difficulty": "依靠字母名称猜词，忽略真实发音和词内位置",
+                "tool": "自然拼读",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "谈共同活动与相互帮助",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 阅读与表达",
+            "points": [
+              {
+                "title": "从介绍中找人物证据",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 项目活动",
+            "points": [
+              {
+                "title": "为朋友做一张介绍页",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Unit 3 Places we live in",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "用 there is / there are 描述住处周围",
+                "difficulty": "把存在句的 be 动词与后面的单复数配错",
+                "tool": "英语句型与语法实验室",
+                "practice": "词块排序、变换句型、即时判断",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "人称与复数"
+              },
+              {
+                "title": "住处、公共地点和方向",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part A 语音与拼读",
+            "points": [
+              {
+                "title": "听辨地名或场所词中的字母组合",
+                "difficulty": "依靠字母名称猜词，忽略真实发音和词内位置",
+                "tool": "自然拼读",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "用方位表达介绍生活地点",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 阅读与表达",
+            "points": [
+              {
+                "title": "读简图提取地点信息",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 项目活动",
+            "points": [
+              {
+                "title": "画生活地图并写两句说明",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Unit 4 Helping in the community",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "用主语、动词与地点说明社区服务",
+                "difficulty": "第三人称描述工作时漏掉动词变化",
+                "tool": "英语句型与语法实验室",
+                "practice": "词块排序、变换句型、即时判断",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "一般现在时"
+              },
+              {
+                "title": "社区岗位和服务动作",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part A 语音与拼读",
+            "points": [
+              {
+                "title": "听读社区服务词并补全音形",
+                "difficulty": "依靠字母名称猜词，忽略真实发音和词内位置",
+                "tool": "自然拼读",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "谈论可提供的社区帮助",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 阅读与表达",
+            "points": [
+              {
+                "title": "识别社区公告中的人物和行动",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 项目活动",
+            "points": [
+              {
+                "title": "设计一条社区服务公告",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Unit 5 The weather and us",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "用 it is 描述天气",
+                "difficulty": "把天气形容词直接接在主语后",
+                "tool": "英语句型与语法实验室",
+                "practice": "词块排序、变换句型、即时判断",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "be 动词与介绍"
+              },
+              {
+                "title": "天气现象和出行活动",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part A 语音与拼读",
+            "points": [
+              {
+                "title": "区别天气词里的相近音",
+                "difficulty": "依靠字母名称猜词，忽略真实发音和词内位置",
+                "tool": "自然拼读",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "说明天气怎样影响活动安排",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 阅读与表达",
+            "points": [
+              {
+                "title": "根据预报决定出行活动",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 项目活动",
+            "points": [
+              {
+                "title": "做一段简短天气口播",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Unit 6 Changing for the seasons",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "用一般现在时描述季节变化",
+                "difficulty": "把特定季节的习惯误写为正在发生的动作",
+                "tool": "英语句型与语法实验室",
+                "practice": "词块排序、变换句型、即时判断",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "一般现在时"
+              },
+              {
+                "title": "季节、衣物与户外活动",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part A 语音与拼读",
+            "points": [
+              {
+                "title": "按听到的音给季节及衣物词分类",
+                "difficulty": "依靠字母名称猜词，忽略真实发音和词内位置",
+                "tool": "自然拼读",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "说明不同季节如何穿衣和活动",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 阅读与表达",
+            "points": [
+              {
+                "title": "比较两个季节的人和自然现象",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 项目活动",
+            "points": [
+              {
+                "title": "制作四季生活图册",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Revision Let’s help!",
+        "lessons": [
+          {
+            "title": "综合听说",
+            "points": [
+              {
+                "title": "听出谁需要什么帮助",
+                "difficulty": "在在家庭与社区提供帮助中区分关键信息和背景信息",
+                "tool": "英语情景互动",
+                "practice": "边听边选、按信息接话",
+                "priority": "P1"
+              },
+              {
+                "title": "复习描述地点和人物的 be 句型",
+                "difficulty": "同一场景中选择合适的主语、语序和动词形式",
+                "tool": "英语句型与语法实验室",
+                "practice": "判断句式、拼成完整句、即时订正",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "be 动词与介绍"
+              }
+            ]
+          },
+          {
+            "title": "读写与项目",
+            "points": [
+              {
+                "title": "从通知里找天气和行动要求",
+                "difficulty": "整合文本、图示中的对应信息",
+                "tool": "英语阅读理解",
+                "practice": "找依据、整理信息、复述",
+                "priority": "P2"
+              },
+              {
+                "title": "拟订一次班级助人行动",
+                "difficulty": "让作品包含主题要求的关键信息且顺序清楚",
+                "tool": "英语情景互动",
+                "practice": "角色活动、短文写作、展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "grade": 4,
+    "term": "下",
+    "edition": "人教版 PEP · 2022 课标修订",
+    "verification": "单元据人教社配套资源核对，课时和知识点为平台学习安排。校本印次待确认。",
+    "source": {
+      "title": "人民教育出版社 PEP 四年级下册配套资源",
+      "url": "https://www.pep.com.cn/zslth/yyptzy/xypep/4x/"
+    },
+    "units": [
+      {
+        "title": "Unit 1 Class rules",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "肯定和否定祈使句",
+                "difficulty": "省略 don’t 或把祈使句写成名词短语",
+                "tool": "规则句型卡",
+                "practice": "场景选择、语序重组、归纳规则",
+                "priority": "P0"
+              },
+              {
+                "title": "课堂动作和规则词",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part A 语音与拼读",
+            "points": [
+              {
+                "title": "听辨规则口令中的目标音",
+                "difficulty": "依靠字母名称猜词，忽略真实发音和词内位置",
+                "tool": "自然拼读",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "说明课堂规则及其用途",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 阅读与表达",
+            "points": [
+              {
+                "title": "从标识中辨认允许与禁止",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 项目活动",
+            "points": [
+              {
+                "title": "为班级制作规则卡",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Unit 2 Family rules",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "用 can 或祈使句表达家庭约定",
+                "difficulty": "分不清许可、禁止和建议的语气",
+                "tool": "规则句型卡",
+                "practice": "场景选择、语序重组、归纳规则",
+                "priority": "P0"
+              },
+              {
+                "title": "家庭活动和日常要求",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part A 语音与拼读",
+            "points": [
+              {
+                "title": "听读家庭规则并补写目标词",
+                "difficulty": "依靠字母名称猜词，忽略真实发音和词内位置",
+                "tool": "自然拼读",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "就家庭作息和物品使用达成约定",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 阅读与表达",
+            "points": [
+              {
+                "title": "阅读并比较家庭规则",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 项目活动",
+            "points": [
+              {
+                "title": "设计一页家庭公约",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Unit 3 Time for school",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "用 What time 与 at 表达时间",
+                "difficulty": "混淆时间点的 at 与活动开始的提示",
+                "tool": "英语句型与语法实验室",
+                "practice": "词块排序、变换句型、即时判断",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "时间表达"
+              },
+              {
+                "title": "时刻和上下学活动",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part A 语音与拼读",
+            "points": [
+              {
+                "title": "辨认时刻表达的重音",
+                "difficulty": "依靠字母名称猜词，忽略真实发音和词内位置",
+                "tool": "自然拼读",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "用时间组织上学日的顺序",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 阅读与表达",
+            "points": [
+              {
+                "title": "读作息表找开始时间",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 项目活动",
+            "points": [
+              {
+                "title": "画英语上学时间轴",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Unit 4 Going shopping",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "用 How much 询价并作单复数回答",
+                "difficulty": "看到商品复数仍用 is it 回答",
+                "tool": "英语句型与语法实验室",
+                "practice": "词块排序、变换句型、即时判断",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "特殊疑问句"
+              },
+              {
+                "title": "商品、衣服尺码和价格",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part A 语音与拼读",
+            "points": [
+              {
+                "title": "辨认商品词中相近的字母组合",
+                "difficulty": "依靠字母名称猜词，忽略真实发音和词内位置",
+                "tool": "自然拼读",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "询问尺码、颜色、价格并作选择",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 阅读与表达",
+            "points": [
+              {
+                "title": "从购物清单和标签找价格",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 项目活动",
+            "points": [
+              {
+                "title": "制作小商店角色卡",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Unit 5 Farms and us",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "用 these / those 和复数名词介绍农场物品",
+                "difficulty": "把复数指示词与单数名词搭配",
+                "tool": "英语句型与语法实验室",
+                "practice": "词块排序、变换句型、即时判断",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "人称与复数"
+              },
+              {
+                "title": "农场动物、作物和活动",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part A 语音与拼读",
+            "points": [
+              {
+                "title": "匹配农场词的发音和拼写",
+                "difficulty": "依靠字母名称猜词，忽略真实发音和词内位置",
+                "tool": "自然拼读",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "识别和询问农场动物或作物",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 阅读与表达",
+            "points": [
+              {
+                "title": "读农场图文并配对产品来源",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 项目活动",
+            "points": [
+              {
+                "title": "给农场参观图加英文标记",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Unit 6 From farm to table",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "用一般现在时说明生产过程",
+                "difficulty": "叙述连续步骤时主语和动词不一致",
+                "tool": "英语句型与语法实验室",
+                "practice": "词块排序、变换句型、即时判断",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "一般现在时"
+              },
+              {
+                "title": "食材、运输和制作动作",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part A 语音与拼读",
+            "points": [
+              {
+                "title": "听辨食物加工词中的目标音",
+                "difficulty": "依靠字母名称猜词，忽略真实发音和词内位置",
+                "tool": "自然拼读",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "用顺序词说明食物怎样到餐桌",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 阅读与表达",
+            "points": [
+              {
+                "title": "给食物来源和处理步骤排序",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 项目活动",
+            "points": [
+              {
+                "title": "做一个从农场到餐桌的流程图",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Revision A great weekend plan",
+        "lessons": [
+          {
+            "title": "综合听说",
+            "points": [
+              {
+                "title": "听出地点、时间和活动顺序",
+                "difficulty": "在周末计划与生活安排中区分关键信息和背景信息",
+                "tool": "英语情景互动",
+                "practice": "边听边选、按信息接话",
+                "priority": "P1"
+              },
+              {
+                "title": "用时间表达整理周末安排",
+                "difficulty": "同一场景中选择合适的主语、语序和动词形式",
+                "tool": "英语句型与语法实验室",
+                "practice": "判断句式、拼成完整句、即时订正",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "时间表达"
+              }
+            ]
+          },
+          {
+            "title": "读写与项目",
+            "points": [
+              {
+                "title": "从周末计划表找行动信息",
+                "difficulty": "整合文本、图示中的对应信息",
+                "tool": "英语阅读理解",
+                "practice": "找依据、整理信息、复述",
+                "priority": "P2"
+              },
+              {
+                "title": "设计并介绍一个可执行的周末安排",
+                "difficulty": "让作品包含主题要求的关键信息且顺序清楚",
+                "tool": "英语情景互动",
+                "practice": "角色活动、短文写作、展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "grade": 5,
+    "term": "上",
+    "edition": "人教版 PEP · 2022 课标修订",
+    "verification": "单元据人教社配套资源核对，课时和知识点为平台学习安排。校本印次待确认。",
+    "source": {
+      "title": "人民教育出版社 PEP 五年级上册配套资源",
+      "url": "https://www.pep.com.cn/zslth/yyptzy/xypep/5s/"
+    },
+    "units": [
+      {
+        "title": "Unit 1 Different friends",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "用 be / have 描述不同朋友",
+                "difficulty": "把外形形容词与身体名词用同一种谓语表达",
+                "tool": "英语句型与语法实验室",
+                "practice": "词块排序、变换句型、即时判断",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "be 动词与介绍"
+              },
+              {
+                "title": "性格、外形和兴趣",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part A 语音与拼读",
+            "points": [
+              {
+                "title": "ai、ay 的常见读音 /eɪ/",
+                "difficulty": "依靠字母名称猜词，忽略真实发音和词内位置",
+                "tool": "自然拼读",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "对比朋友的兴趣或特点",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 阅读与表达",
+            "points": [
+              {
+                "title": "从描述中区分两个人",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 综合运用",
+            "points": [
+              {
+                "title": "写朋友采访卡",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Unit 2 My feelings",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "用 be 表达感受并提出问题",
+                "difficulty": "分不清 feel 加形容词和 be 加形容词的句法",
+                "tool": "英语句型与语法实验室",
+                "practice": "词块排序、变换句型、即时判断",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "be 动词与介绍"
+              },
+              {
+                "title": "情绪和表达感受的动词",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part A 语音与拼读",
+            "points": [
+              {
+                "title": "ee、ea 在本课词汇中的长元音 /iː/",
+                "difficulty": "依靠字母名称猜词，忽略真实发音和词内位置",
+                "tool": "自然拼读",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "说明情绪原因并作恰当回应",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 阅读与表达",
+            "points": [
+              {
+                "title": "从情境中找感受与原因",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 综合运用",
+            "points": [
+              {
+                "title": "给故事人物制作情绪卡",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Unit 3 Work and play",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "用 does 询问他人的日常活动",
+                "difficulty": "在 does 后仍给动词加 -s",
+                "tool": "英语句型与语法实验室",
+                "practice": "词块排序、变换句型、即时判断",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "一般疑问句"
+              },
+              {
+                "title": "日常活动、星期和作息",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part A 语音与拼读",
+            "points": [
+              {
+                "title": "辨认日程词里的字母组合",
+                "difficulty": "依靠字母名称猜词，忽略真实发音和词内位置",
+                "tool": "自然拼读",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "描述工作学习与休闲安排",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 阅读与表达",
+            "points": [
+              {
+                "title": "按日期整理日程信息",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 综合运用",
+            "points": [
+              {
+                "title": "设计一张学习与休息周计划",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Unit 4 Healthy habits",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "用一般现在时描述日常习惯",
+                "difficulty": "把频率词放到不合适的位置",
+                "tool": "英语句型与语法实验室",
+                "practice": "词块排序、变换句型、即时判断",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "一般现在时"
+              },
+              {
+                "title": "卫生、运动和作息用语",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part A 语音与拼读",
+            "points": [
+              {
+                "title": "辨认健康习惯短语的重音",
+                "difficulty": "依靠字母名称猜词，忽略真实发音和词内位置",
+                "tool": "自然拼读",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "围绕作息和运动提出简单建议",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 阅读与表达",
+            "points": [
+              {
+                "title": "从短文提取习惯及频次",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 综合运用",
+            "points": [
+              {
+                "title": "给角色做一张健康习惯表",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Unit 5 Food we eat",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "按可数性表达食物的数量",
+                "difficulty": "在不可数食物名词后加复数标记",
+                "tool": "规则句型卡",
+                "practice": "场景选择、语序重组、归纳规则",
+                "priority": "P0"
+              },
+              {
+                "title": "餐食、食材和味道",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part A 语音与拼读",
+            "points": [
+              {
+                "title": "听辨并拼写食物词",
+                "difficulty": "依靠字母名称猜词，忽略真实发音和词内位置",
+                "tool": "自然拼读",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "谈想吃的食物和选择理由",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 阅读与表达",
+            "points": [
+              {
+                "title": "比较菜单里的食物选择",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 综合运用",
+            "points": [
+              {
+                "title": "设计一份农场午餐菜单",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Unit 6 Nature and us",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "用 there be 和方位词介绍自然景观",
+                "difficulty": "把 is / are 与景物数量配错",
+                "tool": "英语句型与语法实验室",
+                "practice": "词块排序、变换句型、即时判断",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "方位介词"
+              },
+              {
+                "title": "景观、动植物及活动",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part A 语音与拼读",
+            "points": [
+              {
+                "title": "从语音定位自然景观词的拼写",
+                "difficulty": "依靠字母名称猜词，忽略真实发音和词内位置",
+                "tool": "自然拼读",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "讨论人们能在自然中做什么",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 阅读与表达",
+            "points": [
+              {
+                "title": "读自然场所介绍找景物和活动",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 综合运用",
+            "points": [
+              {
+                "title": "制作公园游览说明",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Revision New Year’s party",
+        "lessons": [
+          {
+            "title": "综合听说",
+            "points": [
+              {
+                "title": "听出聚会物品和活动时间",
+                "difficulty": "在计划新年聚会中区分关键信息和背景信息",
+                "tool": "英语情景互动",
+                "practice": "边听边选、按信息接话",
+                "priority": "P1"
+              },
+              {
+                "title": "复习人物、食物与活动的句型",
+                "difficulty": "同一场景中选择合适的主语、语序和动词形式",
+                "tool": "英语句型与语法实验室",
+                "practice": "判断句式、拼成完整句、即时订正",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "一般现在时"
+              }
+            ]
+          },
+          {
+            "title": "读写与项目",
+            "points": [
+              {
+                "title": "按角色和活动读取聚会清单",
+                "difficulty": "整合文本、图示中的对应信息",
+                "tool": "英语阅读理解",
+                "practice": "找依据、整理信息、复述",
+                "priority": "P2"
+              },
+              {
+                "title": "设计一份聚会准备方案",
+                "difficulty": "让作品包含主题要求的关键信息且顺序清楚",
+                "tool": "英语情景互动",
+                "practice": "角色活动、短文写作、展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "grade": 5,
+    "term": "下",
+    "edition": "人教版 PEP · 2022 课标修订",
+    "verification": "修订版单元据人教社配套资源核对，实际用书版本待学校确认。课时为平台学习安排。",
+    "source": {
+      "title": "人民教育出版社 PEP 五年级下册配套资源",
+      "url": "https://www.pep.com.cn/zslth/yyptzy/xypep/5x/"
+    },
+    "units": [
+      {
+        "title": "Unit 1 Following the rules",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "肯定、否定规则和情态动词",
+                "difficulty": "把否定词放到情态动词前或漏掉动词原形",
+                "tool": "规则句型卡",
+                "practice": "场景选择、语序重组、归纳规则",
+                "priority": "P0"
+              },
+              {
+                "title": "公共规则和安全标识",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part A 语音与拼读",
+            "points": [
+              {
+                "title": "比较告示语里的重音和停顿",
+                "difficulty": "依靠字母名称猜词，忽略真实发音和词内位置",
+                "tool": "自然拼读",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "识别规则适用场景并解释原因",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 阅读与表达",
+            "points": [
+              {
+                "title": "阅读场所规则并配对行为",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 综合运用",
+            "points": [
+              {
+                "title": "制作公共场所提示牌",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Unit 2 Our community",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "用方位介词和存在句描述社区",
+                "difficulty": "混淆 across from、next to 与 between",
+                "tool": "英语句型与语法实验室",
+                "practice": "词块排序、变换句型、即时判断",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "方位介词"
+              },
+              {
+                "title": "社区设施和道路方向",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part A 语音与拼读",
+            "points": [
+              {
+                "title": "听辨地名和方位短语",
+                "difficulty": "依靠字母名称猜词，忽略真实发音和词内位置",
+                "tool": "自然拼读",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "问路、指路并说明附近设施",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 阅读与表达",
+            "points": [
+              {
+                "title": "按地图匹配设施和路线",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 综合运用",
+            "points": [
+              {
+                "title": "介绍一张理想社区地图",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Unit 3 Life in different seasons",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "用 in 表达月份与季节",
+                "difficulty": "混淆月份和日期前的 in / on",
+                "tool": "英语句型与语法实验室",
+                "practice": "词块排序、变换句型、即时判断",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "时间表达"
+              },
+              {
+                "title": "月份、天气和季节活动",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part A 语音与拼读",
+            "points": [
+              {
+                "title": "辨认月份名称的重音",
+                "difficulty": "依靠字母名称猜词，忽略真实发音和词内位置",
+                "tool": "自然拼读",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "询问季节喜好并给出理由",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 阅读与表达",
+            "points": [
+              {
+                "title": "从日历查找月份与活动",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 综合运用",
+            "points": [
+              {
+                "title": "设计一页四季活动年历",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Unit 4 My hometown",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "用 be 和 there be 介绍家乡",
+                "difficulty": "描述地点与介绍某处存在什么时句型混用",
+                "tool": "英语句型与语法实验室",
+                "practice": "词块排序、变换句型、即时判断",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "人称与复数"
+              },
+              {
+                "title": "家乡景物、公共场所和特色活动",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part A 语音与拼读",
+            "points": [
+              {
+                "title": "辨认地名读法和介绍语停顿",
+                "difficulty": "依靠字母名称猜词，忽略真实发音和词内位置",
+                "tool": "自然拼读",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "从位置和特色介绍家乡",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 阅读与表达",
+            "points": [
+              {
+                "title": "按类别提取家乡介绍中的信息",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 综合运用",
+            "points": [
+              {
+                "title": "写一张家乡明信片",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Unit 5 Travelling around",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "用一般现在时和 by 说出出行方式",
+                "difficulty": "把交通工具前的 by 和步行表达混用",
+                "tool": "英语句型与语法实验室",
+                "practice": "词块排序、变换句型、即时判断",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "一般现在时"
+              },
+              {
+                "title": "交通工具、路线和出行用语",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part A 语音与拼读",
+            "points": [
+              {
+                "title": "辨认出行短语的连读",
+                "difficulty": "依靠字母名称猜词，忽略真实发音和词内位置",
+                "tool": "自然拼读",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "问怎样出行并比较路线",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 阅读与表达",
+            "points": [
+              {
+                "title": "从调查表提取不同人的交通方式",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 综合运用",
+            "points": [
+              {
+                "title": "做一次交通方式小调查",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Unit 6 Making a travel plan",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "用 be going to 说明计划",
+                "difficulty": "遗漏 be 或在 going to 后用非原形",
+                "tool": "英语句型与语法实验室",
+                "practice": "词块排序、变换句型、即时判断",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "时态"
+              },
+              {
+                "title": "旅行活动、目的地和行李",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part A 语音与拼读",
+            "points": [
+              {
+                "title": "听出计划对话中的时间和关键词重音",
+                "difficulty": "依靠字母名称猜词，忽略真实发音和词内位置",
+                "tool": "自然拼读",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "询问目的地、时间和准备事项",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 阅读与表达",
+            "points": [
+              {
+                "title": "根据日程查找时间、交通和活动",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 综合运用",
+            "points": [
+              {
+                "title": "写一份两天旅行计划",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Revision",
+        "lessons": [
+          {
+            "title": "综合听说",
+            "points": [
+              {
+                "title": "听出多轮对话里的地点和计划",
+                "difficulty": "在规则、社区、季节和出行复习中区分关键信息和背景信息",
+                "tool": "英语情景互动",
+                "practice": "边听边选、按信息接话",
+                "priority": "P1"
+              },
+              {
+                "title": "用一般现在时与将来表达复述场景",
+                "difficulty": "同一场景中选择合适的主语、语序和动词形式",
+                "tool": "英语句型与语法实验室",
+                "practice": "判断句式、拼成完整句、即时订正",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "时态"
+              }
+            ]
+          },
+          {
+            "title": "读写与项目",
+            "points": [
+              {
+                "title": "在行程文本中区分时间、地点、行动",
+                "difficulty": "整合文本、图示中的对应信息",
+                "tool": "英语阅读理解",
+                "practice": "找依据、整理信息、复述",
+                "priority": "P2"
+              },
+              {
+                "title": "编一段含规则与路线的出游对话",
+                "difficulty": "让作品包含主题要求的关键信息且顺序清楚",
+                "tool": "英语情景互动",
+                "practice": "角色活动、短文写作、展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "grade": 6,
+    "term": "上",
+    "edition": "人教版 PEP · 2022 课标修订",
+    "verification": "单元据人教社配套资源核对，课时和知识点为平台学习安排。校本印次待确认。",
+    "source": {
+      "title": "人民教育出版社 PEP 六年级上册配套资源",
+      "url": "https://www.pep.com.cn/zslth/yyptzy/xypep/6s/"
+    },
+    "units": [
+      {
+        "title": "Unit 1 Amazing places",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "用方位短语介绍地标所在位置",
+                "difficulty": "容易把地标、所在区域和方向的关系说反",
+                "tool": "英语句型与语法实验室",
+                "practice": "词块排序、变换句型、即时判断",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "方位介词"
+              },
+              {
+                "title": "地标、自然景观和方位",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "单元语音练习",
+            "points": [
+              {
+                "title": "听辨地点名称与介绍语的重音",
+                "difficulty": "依靠字母名称猜词，忽略真实发音和词内位置",
+                "tool": "自然拼读",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "询问并介绍知名地点的特色",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 阅读与表达",
+            "points": [
+              {
+                "title": "从介绍中查找位置和特色",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 综合运用",
+            "points": [
+              {
+                "title": "设计地标导览卡",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Unit 2 Getting together",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "用将来时间表达聚会安排",
+                "difficulty": "混淆已发生的活动和拟定的日程",
+                "tool": "英语句型与语法实验室",
+                "practice": "词块排序、变换句型、即时判断",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "时态"
+              },
+              {
+                "title": "节日、聚会活动和准备事项",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "单元语音练习",
+            "points": [
+              {
+                "title": "听辨邀请句与回应句的语调",
+                "difficulty": "依靠字母名称猜词，忽略真实发音和词内位置",
+                "tool": "自然拼读",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "发出邀请并恰当接受或婉拒",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 阅读与表达",
+            "points": [
+              {
+                "title": "从邀请和活动单找人物时间地点",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 综合运用",
+            "points": [
+              {
+                "title": "拟订一张活动邀请单",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Unit 3 Healthy life",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "用 be 表达状态并询问原因",
+                "difficulty": "把身体状态、动作和给建议的句型混用",
+                "tool": "英语句型与语法实验室",
+                "practice": "词块排序、变换句型、即时判断",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "一般疑问句"
+              },
+              {
+                "title": "身体状态、健康习惯和建议用语",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "单元语音练习",
+            "points": [
+              {
+                "title": "听出症状和建议的关键词重音",
+                "difficulty": "依靠字母名称猜词，忽略真实发音和词内位置",
+                "tool": "自然拼读",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "描述不适并提出生活建议",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 阅读与表达",
+            "points": [
+              {
+                "title": "从健康说明中区分问题与建议",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 综合运用",
+            "points": [
+              {
+                "title": "制作一份健康生活提醒卡",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Unit 4 Managing money well",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "用 How much 和数量表达讨论支出",
+                "difficulty": "混淆价格、数量与剩余金额的问法",
+                "tool": "英语句型与语法实验室",
+                "practice": "词块排序、变换句型、即时判断",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "特殊疑问句"
+              },
+              {
+                "title": "零花钱、支出和储蓄用语",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "单元语音练习",
+            "points": [
+              {
+                "title": "听辨实际金额与相近数字",
+                "difficulty": "依靠字母名称猜词，忽略真实发音和词内位置",
+                "tool": "自然拼读",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "讨论储蓄、开支与消费选择",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 阅读与表达",
+            "points": [
+              {
+                "title": "从消费计划读取项目与金额",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 综合运用",
+            "points": [
+              {
+                "title": "制作并说明下月消费表",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Unit 5 Exploring space",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "对天体提问并比较特点",
+                "difficulty": "比较两个对象时漏掉 than 或缺少明确对象",
+                "tool": "英语句型与语法实验室",
+                "practice": "词块排序、变换句型、即时判断",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "比较级与最高级"
+              },
+              {
+                "title": "天体、太空活动和探索用语",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "单元语音练习",
+            "points": [
+              {
+                "title": "听辨天体词和疑问句重音",
+                "difficulty": "依靠字母名称猜词，忽略真实发音和词内位置",
+                "tool": "自然拼读",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "用原因和目标说明太空探索",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 阅读与表达",
+            "points": [
+              {
+                "title": "从科普短文找事实与解释",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 综合运用",
+            "points": [
+              {
+                "title": "制作一张天文问答卡",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Unit 6 Energy, nature and us",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "用一般现在时表达能源利用和环保习惯",
+                "difficulty": "区分日常行动、能力和行为建议",
+                "tool": "英语句型与语法实验室",
+                "practice": "词块排序、变换句型、即时判断",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "一般现在时"
+              },
+              {
+                "title": "能源、资源和环境行动词",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "单元语音练习",
+            "points": [
+              {
+                "title": "注意较长环保短语中的停顿",
+                "difficulty": "依靠字母名称猜词，忽略真实发音和词内位置",
+                "tool": "自然拼读",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "解释行动怎样帮助环境",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 阅读与表达",
+            "points": [
+              {
+                "title": "判断解释中的行为与结果",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 综合运用",
+            "points": [
+              {
+                "title": "写一份可实行的节能倡议",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Revision Learning in museums",
+        "lessons": [
+          {
+            "title": "综合听说",
+            "points": [
+              {
+                "title": "听辨展品和场馆活动信息",
+                "difficulty": "在博物馆主题综合应用中区分关键信息和背景信息",
+                "tool": "英语情景互动",
+                "practice": "边听边选、按信息接话",
+                "priority": "P1"
+              },
+              {
+                "title": "用时间与地点句型描述参观经历",
+                "difficulty": "同一场景中选择合适的主语、语序和动词形式",
+                "tool": "英语句型与语法实验室",
+                "practice": "判断句式、拼成完整句、即时订正",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "时态"
+              }
+            ]
+          },
+          {
+            "title": "读写与项目",
+            "points": [
+              {
+                "title": "从展签找证据回答问题",
+                "difficulty": "整合文本、图示中的对应信息",
+                "tool": "英语阅读理解",
+                "practice": "找依据、整理信息、复述",
+                "priority": "P2"
+              },
+              {
+                "title": "起草一页博物馆参观手册",
+                "difficulty": "让作品包含主题要求的关键信息且顺序清楚",
+                "tool": "英语情景互动",
+                "practice": "角色活动、短文写作、展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "grade": 6,
+    "term": "下",
+    "edition": "人教版 PEP · 2022 课标修订",
+    "verification": "目录依据教材影印资料整理，原社发布与校本印次待核。课时和知识点为平台学习安排。",
+    "source": {
+      "title": "人教版 PEP 六年级下册目录影印资料",
+      "url": "https://www.yeyulingfeng.com/a/1496274.html"
+    },
+    "units": [
+      {
+        "title": "Unit 1 Happy together",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "用 can 介绍自己或伙伴会说的语言",
+                "difficulty": "用 can 后仍保留动词人称变化，或混淆国家名和语言名",
+                "tool": "规则句型卡",
+                "practice": "场景选择、语序重组、归纳规则",
+                "priority": "P0"
+              },
+              {
+                "title": "营地、语言、同伴互动与合作",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "单元语音练习",
+            "points": [
+              {
+                "title": "听辨语言名称和交往活动词的重音",
+                "difficulty": "听到长短语时容易错过承载信息的重读词",
+                "tool": "英语语音练习",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "讲述跨文化交友或营地合作经历",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 阅读与表达",
+            "points": [
+              {
+                "title": "识别共同活动中的人物、差异和互助",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 综合运用",
+            "points": [
+              {
+                "title": "写一张国际营地伙伴卡",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Unit 2 Our traditions",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "用一般现在时介绍节日习俗并复述活动",
+                "difficulty": "把通常进行的活动与某一次过去活动混成同一时态",
+                "tool": "英语句型与语法实验室",
+                "practice": "词块排序、变换句型、即时判断",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "一般现在时"
+              },
+              {
+                "title": "传统节日、习俗、民间故事和文化用语",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "单元语音练习",
+            "points": [
+              {
+                "title": "在节日名称和习俗短语中划分意群",
+                "difficulty": "听到长短语时容易错过承载信息的重读词",
+                "tool": "英语语音练习",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "介绍家乡传统并回应他人的提问",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 阅读与表达",
+            "points": [
+              {
+                "title": "从节日介绍中归纳时间、活动和含义",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 综合运用",
+            "points": [
+              {
+                "title": "做一张家乡节日说明卡",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Unit 3 Then and now",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "用 was / were 与 is / are 对比今昔",
+                "difficulty": "错用 was / were 或忽略句子里的时间线索",
+                "tool": "英语句型与语法实验室",
+                "practice": "词块排序、变换句型、即时判断",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "时态"
+              },
+              {
+                "title": "旧物、地方、职业和生活变化",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "单元语音练习",
+            "points": [
+              {
+                "title": "听出对照前后语句中的关键词",
+                "difficulty": "听到长短语时容易错过承载信息的重读词",
+                "tool": "英语语音练习",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "从生活实例说明过去和现在的变化",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 阅读与表达",
+            "points": [
+              {
+                "title": "从对照材料找相同点并说明变化",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 综合运用",
+            "points": [
+              {
+                "title": "制作一张家乡今昔对照图",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Unit 4 Great inventions",
+        "lessons": [
+          {
+            "title": "Part A 主题与会话",
+            "points": [
+              {
+                "title": "用一般过去时讲述发明的出现",
+                "difficulty": "把发明出现的时间和现在的用途用同一时态表达",
+                "tool": "英语句型与语法实验室",
+                "practice": "词块排序、变换句型、即时判断",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "时态"
+              },
+              {
+                "title": "发明、发明者、工具及用途",
+                "difficulty": "认出图片后仍容易混淆对应的词形或词义",
+                "tool": "词汇与听写",
+                "practice": "看图配对、听辨词义、拼写回忆",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "单元语音练习",
+            "points": [
+              {
+                "title": "听辨工具和发明名词并划分重音",
+                "difficulty": "听到长短语时容易错过承载信息的重读词",
+                "tool": "英语语音练习",
+                "practice": "听音选词、音形配对、跟读",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 情境对话",
+            "points": [
+              {
+                "title": "询问发明时间并介绍其用途",
+                "difficulty": "在场景变化后沿用原来的问法或回应",
+                "tool": "英语情景互动",
+                "practice": "角色选择、问答接续、口头复述",
+                "priority": "P1"
+              }
+            ]
+          },
+          {
+            "title": "Part B 阅读与表达",
+            "points": [
+              {
+                "title": "在科普短文中定位发明者、时间与用途",
+                "difficulty": "只抓单个词，容易漏掉图文、人物或事件之间的关系",
+                "tool": "英语阅读理解",
+                "practice": "图文定位、找依据、按提示复述",
+                "priority": "P2"
+              }
+            ]
+          },
+          {
+            "title": "Part C 综合运用",
+            "points": [
+              {
+                "title": "为一件发明设计博物馆展签",
+                "difficulty": "把零散的词和句子组织成别人能看懂的作品",
+                "tool": "英语情景互动",
+                "practice": "情境创编、同伴互评、成果展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Revision Graduation week",
+        "lessons": [
+          {
+            "title": "综合听说",
+            "points": [
+              {
+                "title": "听出毕业周活动的负责同学、地点和时刻",
+                "difficulty": "辨认活动信息和说话者的建议",
+                "tool": "英语情景互动",
+                "practice": "边听边选、按信息接话",
+                "priority": "P1"
+              },
+              {
+                "title": "根据回顾、当下和计划切换时间表达",
+                "difficulty": "同一场景中选择合适的主语、语序和动词形式",
+                "tool": "英语句型与语法实验室",
+                "practice": "判断句式、拼成完整句、即时订正",
+                "priority": "P0",
+                "lab": "en-sentence",
+                "variant": "时态"
+              }
+            ]
+          },
+          {
+            "title": "读写与项目",
+            "points": [
+              {
+                "title": "比较毕业活动安排和同学的回忆",
+                "difficulty": "整合文本、图示中的对应信息",
+                "tool": "英语阅读理解",
+                "practice": "找依据、整理信息、复述",
+                "priority": "P2"
+              },
+              {
+                "title": "制作毕业周活动计划与回顾卡",
+                "difficulty": "让作品包含主题要求的关键信息且顺序清楚",
+                "tool": "英语情景互动",
+                "practice": "角色活动、短文写作、展示",
+                "priority": "P1"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
