@@ -18,5 +18,6 @@ python3 -m http.server 8766 --bind 127.0.0.1 --directory dist
 - 知识点可填写 `lab` 关联专项实验，`variant` 可指定实验内的预设或语言练习主题。运行 `node --test tests/curriculum.test.mjs` 核对教材和实验关联。
 - 每册的配套实验定义在 `dist/textbook-experiments.mjs`，并通过同一处知识点的 `lab` 字段关联两个学习入口。
 - 知识点实验的题目内容维护在 `dist/lab-content/`。运行 `node scripts/build-curriculum-labs.mjs` 更新目录关联和站内活动，再更新开发总表与单文件入口。
+- 修改英语听力文本后，在装有 Flo、Reed 美式英语语音和 FFmpeg 的 macOS 上运行 `node scripts/build-english-audio.mjs`，再生成单文件入口。
 - 几何实验室集成在 `dist/geometry/`，题型逻辑沿用原有 standalone 页面。语言训练题在 `dist/questions.mjs`。
 - `dist/curriculum.xlsx` 由教材 JSON 生成。安装环境提供 `@oai/artifact-tool` 和 `python3` 时，可运行 `node scripts/export-curriculum.mjs` 更新总表。

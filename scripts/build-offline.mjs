@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { Script } from 'node:vm';
+import { englishAudio } from '../dist/data/english-audio.mjs';
 
 const read = (path, encoding) => readFile(new URL(`../dist/${path}`, import.meta.url), encoding);
 const [index, style, appSource, exercise, questions, experimentData, textbookLab, lessonData, lessonLab, geometrySource, workbook, ...curricula] = await Promise.all([
@@ -11,6 +12,9 @@ const [index, style, appSource, exercise, questions, experimentData, textbookLab
 ]);
 
 const inlineJson = value => JSON.stringify(value).replaceAll('<', '\\u003c');
+const embeddedEnglishAudio = Object.fromEntries(await Promise.all(Object.entries(englishAudio).map(async ([prompt, path]) => [
+  prompt, `data:audio/mpeg;base64,${(await read(path)).toString('base64')}`,
+])));
 
 function replace(source, pattern, replacement) {
   const updated = source.replace(pattern, () => replacement);
@@ -81,13 +85,14 @@ const catalog = Object.fromEntries(['math', 'chinese', 'english'].map((id, index
 const bundled = `(() => {
 const offlineCatalog = ${inlineJson(catalog)};
 const offlineGeometryHtml = ${inlineJson(geometry)};
+const englishAudio = ${inlineJson(embeddedEnglishAudio)};
 const {open:openOfflineGeometry, close:closeOfflineGeometry} = (${offlineGeometry.toString()})();
 ${replace(questions, 'export const questions', 'const questions')}
 ${replace(exercise, "import { questions } from './questions.mjs';", '').replaceAll('export function ', 'function ')}
 ${replace(experimentData, 'export const textbookExperiments', 'const textbookExperiments')}
 ${replace(textbookLab, 'export {cardsActivity,modelActivity};', '').replaceAll('export function ', 'function ').replace('export const mathModels', 'const mathModels')}
 ${replace(lessonData, 'export const lessonExperiments', 'const lessonExperiments').replace(/<\/script/gi,'<\\/script')}
-${replace(lessonLab, "import {cardsActivity,mathModels,modelActivity} from './textbook-lab.mjs';", '').replaceAll('export function ', 'function ').replace('export const lessonVisual', 'const lessonVisual')}
+${replace(replace(lessonLab, "import {cardsActivity,mathModels,modelActivity} from './textbook-lab.mjs';", ''), "import {englishAudio} from './data/english-audio.mjs';", '').replaceAll('export function ', 'function ').replace('export const lessonVisual', 'const lessonVisual')}
 ${app}
 })();`;
 new Script(bundled);

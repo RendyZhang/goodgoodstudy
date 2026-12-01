@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import test from 'node:test';
 import { Script } from 'node:vm';
 import { questions } from '../dist/questions.mjs';
 import { textbookExperiments } from '../dist/textbook-experiments.mjs';
 import { mathModels } from '../dist/textbook-lab.mjs';
 import { lessonExperiments } from '../dist/data/lesson-experiments.mjs';
+import { englishAudio } from '../dist/data/english-audio.mjs';
 import { lessonVisual, matchesLessonAnswer } from '../dist/lesson-lab.mjs';
 
 const read = path => readFile(new URL(`../dist/${path}`,import.meta.url),'utf8');
@@ -123,6 +124,18 @@ test('输入题接受常用等价格式，并区分用词和符号错误', () =>
   assert.ok(matchesLessonAnswer('We’re ready.',["we're ready"]));
   assert.ok(!matchesLessonAnswer('1,200 平方米',[1200],'立方米'));
   assert.ok(!matchesLessonAnswer('red',["read"]));
+});
+
+test('每道英语听力题都有对应的美式音频文件', async () => {
+  const prompts = new Set(Object.values(lessonExperiments)
+    .filter(experiment => experiment.subject === 'english')
+    .flatMap(experiment => experiment.tasks.map(task => task.listen).filter(Boolean)));
+  assert.deepEqual(new Set(Object.keys(englishAudio)), prompts);
+  await Promise.all(Object.entries(englishAudio).map(async ([prompt, path]) => {
+    assert.match(path, /^audio\/english\/[a-f0-9]{16}\.mp3$/, prompt);
+    const file = await stat(new URL(`../dist/${path}`, import.meta.url));
+    assert.ok(file.isFile() && file.size > 1024, prompt);
+  }));
 });
 
 test('每册实验有多道任务，模型答案可以通过实际控件输入', () => {

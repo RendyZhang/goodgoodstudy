@@ -1,4 +1,5 @@
 import {cardsActivity,mathModels,modelActivity} from './textbook-lab.mjs';
+import {englishAudio} from './data/english-audio.mjs';
 
 const escapeLesson = value => String(value??'').replace(/[&<>"']/g,char=>
   ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -231,10 +232,11 @@ function lessonTrace(root,task,feedback,check) {
 
 export function mountLessonLab(root, experiment) {
   let taskIndex=0;
-  let spoken=null;
+  let stopPlayback=null;
   function stopAudio() {
-    if(spoken && window.speechSynthesis) window.speechSynthesis.cancel();
-    spoken=null;
+    const stop=stopPlayback;
+    stopPlayback=null;
+    stop?.();
   }
   function render(focus=false) {
     stopAudio();
@@ -243,7 +245,8 @@ export function mountLessonLab(root, experiment) {
     const prompt=task.prompt??model?.prompt;
     const guidance=task.hint??model?.hint??'注意题目给出的条件，再核对你的操作。';
     const explanation=task.explanation??model?.explain;
-    const listening=task.listen ? `<div class="lesson-listen"><button type="button" class="button" data-lesson-audio>播放音频</button><span data-audio-status role="status"></span><details><summary>查看听力文本</summary><p>${escapeLesson(task.listen)}</p></details></div>` : '';
+    const american=experiment.subject==='english';
+    const listening=task.listen ? `<div class="lesson-listen"><button type="button" class="button" data-lesson-audio>${american?'播放美式英语':'播放音频'}</button><span data-audio-status role="status"></span><details><summary>查看听力文本</summary><p${american?' lang="en-US"':''}>${escapeLesson(task.listen)}</p></details></div>` : '';
     root.innerHTML=`<section class="panel exercise textbook-lab lesson-experiment">
       <p class="meta">任务 ${taskIndex+1} / ${experiment.tasks.length}</p>
       <h2 class="prompt" tabindex="-1">${escapeLesson(prompt)}</h2>
@@ -286,18 +289,47 @@ export function mountLessonLab(root, experiment) {
     root.querySelector('[data-lesson-next]')?.addEventListener('click',()=>{taskIndex=(taskIndex+1)%experiment.tasks.length;render(true);});
     root.querySelector('[data-lesson-audio]')?.addEventListener('click',()=>{
       const audioStatus=root.querySelector('[data-audio-status]');
+      const failure='音频播放失败，可以重试或查看听力文本。';
+      stopAudio();
+      const track=stop=>{
+        stopPlayback=stop;
+        return {
+          show(message) {
+            if(stopPlayback===stop) audioStatus.textContent=message;
+          },
+          finish(message) {
+            if(stopPlayback!==stop) return;
+            audioStatus.textContent=message;
+            stopPlayback=null;
+          },
+        };
+      };
+
+      if(american) {
+        if(!Object.hasOwn(englishAudio,task.listen)) {
+          audioStatus.textContent='这道题的美式音频暂不可用，可以查看听力文本。';
+          return;
+        }
+        const clip=new Audio(englishAudio[task.listen]);
+        const playback=track(()=>clip.pause());
+        playback.show('正在加载音频');
+        clip.onplaying=()=>playback.show('正在播放');
+        clip.onended=()=>playback.finish('播放完成');
+        clip.onerror=()=>playback.finish(failure);
+        clip.play().catch(()=>playback.finish(failure));
+        return;
+      }
+
       if(!window.speechSynthesis || typeof SpeechSynthesisUtterance==='undefined') {
         audioStatus.textContent='此浏览器暂无法播放音频，可以查看听力文本。';return;
       }
-      stopAudio();
       const speech=new SpeechSynthesisUtterance(task.listen);
-      speech.lang=task.lang??(experiment.subject==='english'?'en-US':'zh-CN');
+      speech.lang=task.lang??'zh-CN';
       speech.rate=experiment.grade<=3?.78:.88;
-      spoken=speech;
-      const announce=message=>{if(spoken===speech) audioStatus.textContent=message;};
-      speech.onstart=()=>announce('正在播放');
-      speech.onend=()=>{announce('播放完成');if(spoken===speech) spoken=null;};
-      speech.onerror=()=>announce('音频播放失败，可以查看听力文本。');
+      const playback=track(()=>window.speechSynthesis.cancel());
+      speech.onstart=()=>playback.show('正在播放');
+      speech.onend=()=>playback.finish('播放完成');
+      speech.onerror=()=>playback.finish(failure);
       window.speechSynthesis.speak(speech);
     });
     if(focus) root.querySelector('.prompt').focus();
