@@ -293,7 +293,9 @@ function render() {
     const dedicated = textbookExperiments[state.key];
     const back = safeBack(state.params.get('back'),labsRoute(lab.subject,dedicated?.grade,dedicated?.term));
     const subtitle = dedicated ? `${subjects[lab.subject].title} · ${volumeName(dedicated)} · ${dedicated.unit}` : lab.description;
-    main.innerHTML=title(lab.title,subtitle)+`<div id="activity"></div>${button(back.startsWith('#labs')?'返回专项实验':'返回教材目录',back)}`;
+    const pointLink = dedicated ? hash(`catalog/${lab.subject}`,{grade:dedicated.grade,term:dedicated.term,q:dedicated.point}) : '';
+    const source = dedicated ? `<p class="meta lab-source">教材知识点 · <a class="text-link" href="${esc(pointLink)}">${esc(dedicated.point)}</a></p>` : '';
+    main.innerHTML=title(lab.title,subtitle)+source+`<div id="activity"></div>${button(back.startsWith('#labs')?'返回专项实验':'返回教材目录',back)}`;
     const activity = main.querySelector('#activity');
     if (dedicated) mountTextbookLab(activity,dedicated);
     else mountExercise(activity,state.key);

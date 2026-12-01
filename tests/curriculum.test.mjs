@@ -34,6 +34,7 @@ test('每门学科的册次齐全，教学条目和实验链接有效', async ()
             const context=`${subject} ${book.grade}${book.term} ${point.title}`;
             assert.ok(['title','difficulty','tool','practice'].every(field=>typeof point[field]==='string'&&point[field].trim()),context);
             assert.match(point.priority,/^P[0-3]$/,context);
+            if(point.priority==='P0') assert.ok(point.lab,context);
             if(!point.lab) continue;
             assert.ok(routes.has(point.lab),context);
             if(Object.hasOwn(textbookExperiments,point.lab)) {

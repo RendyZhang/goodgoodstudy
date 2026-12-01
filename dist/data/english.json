@@ -1022,9 +1022,10 @@
               {
                 "title": "用 can 交流能做的家务",
                 "difficulty": "在 can 后加 to 或误用动词第三人称形式",
-                "tool": "规则句型卡",
-                "practice": "场景选择、语序重组、归纳规则",
-                "priority": "P0"
+                "tool": "我能帮忙做什么",
+                "practice": "根据家务场景拼句，练习在 can 后面放动词原形。",
+                "priority": "P0",
+                "lab": "book-english-4a-can"
               },
               {
                 "title": "常见家务和家庭分工",
@@ -1522,9 +1523,10 @@
               {
                 "title": "肯定和否定祈使句",
                 "difficulty": "省略 don’t 或把祈使句写成名词短语",
-                "tool": "规则句型卡",
-                "practice": "场景选择、语序重组、归纳规则",
-                "priority": "P0"
+                "tool": "给教室写规则",
+                "practice": "按场景匹配教室规则，再拼出一条肯定或否定祈使句。",
+                "priority": "P0",
+                "lab": "book-english-4b-imperative"
               },
               {
                 "title": "课堂动作和规则词",
@@ -1594,9 +1596,10 @@
               {
                 "title": "用 can 或祈使句表达家庭约定",
                 "difficulty": "分不清许可、禁止和建议的语气",
-                "tool": "规则句型卡",
-                "practice": "场景选择、语序重组、归纳规则",
-                "priority": "P0"
+                "tool": "把家里的约定说清楚",
+                "practice": "区分许可、提醒和禁止，用 can 或祈使句表达家里的约定。",
+                "priority": "P0",
+                "lab": "book-english-4b-family"
               },
               {
                 "title": "家庭活动和日常要求",
@@ -2317,9 +2320,10 @@
               {
                 "title": "按可数性表达食物的数量",
                 "difficulty": "在不可数食物名词后加复数标记",
-                "tool": "规则句型卡",
-                "practice": "场景选择、语序重组、归纳规则",
-                "priority": "P0"
+                "tool": "给食物配上数量词",
+                "practice": "区分按个数的食物和按量计的食物，选用 many、much 或计量词。",
+                "priority": "P0",
+                "lab": "book-english-5a-food-quantity"
               },
               {
                 "title": "餐食、食材和味道",
@@ -2520,9 +2524,10 @@
               {
                 "title": "肯定、否定规则和情态动词",
                 "difficulty": "把否定词放到情态动词前或漏掉动词原形",
-                "tool": "规则句型卡",
-                "practice": "场景选择、语序重组、归纳规则",
-                "priority": "P0"
+                "tool": "给公共场所摆规则牌",
+                "practice": "按许可、要求和禁止分类，再拼出带情态动词的规则。",
+                "priority": "P0",
+                "lab": "book-english-5b-rules"
               },
               {
                 "title": "公共规则和安全标识",
@@ -3522,9 +3527,10 @@
               {
                 "title": "用 can 介绍自己或伙伴会说的语言",
                 "difficulty": "用 can 后仍保留动词人称变化，或混淆国家名和语言名",
-                "tool": "规则句型卡",
-                "practice": "场景选择、语序重组、归纳规则",
-                "priority": "P0"
+                "tool": "介绍我们的语言本领",
+                "practice": "从人物信息里找出语言名称，用 can speak 介绍自己或伙伴。",
+                "priority": "P0",
+                "lab": "book-english-6b-languages"
               },
               {
                 "title": "营地、语言、同伴互动与合作",

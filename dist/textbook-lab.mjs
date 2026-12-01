@@ -1,5 +1,6 @@
 const escapeLab = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const control = (label,min,max,initial=min,step=1) => ({label,min,max,initial,step});
+const choiceControl = (label,choices) => ({...control(label,0,choices.length),choices:['请选择',...choices]});
 const copies = (count,html) => Array.from({length:count},()=>html).join('');
 const dot = '<i class="lab-dot" aria-hidden="true"></i>';
 
@@ -36,7 +37,164 @@ function protractor(degrees) {
     <i class="lab-ray" aria-hidden="true" style="--angle:${-degrees}deg"></i></div>`;
 }
 
+function squareGrid(rows,columns,cellClass,label) {
+  const cells=Array.from({length:rows*columns},(_,index)=>
+    `<i class="${cellClass(Math.floor(index/columns),index%columns)}"></i>`);
+  return `<div class="lab-square-grid" style="--columns:${columns}" role="img" aria-label="${escapeLab(label)}">${cells.join('')}</div>`;
+}
+
+function areaCoverage(shape,painted,label) {
+  let remaining=painted;
+  const grid=squareGrid(shape.length,shape[0].length,(row,column)=>{
+    if(shape[row][column]==='0') return 'gap';
+    if(remaining<=0) return 'outline';
+    remaining-=1;
+    return 'cover';
+  },`${label}已铺 ${painted} 格`);
+  return `<div class="lab-figure"><p>${label}已铺 ${painted} 格</p>${grid}</div>`;
+}
+
+function lineShape(arrows) {
+  const start=arrows===2?'left arrow':'end';
+  const finish=arrows===0?'end':'right arrow';
+  const annotation=['两端都有端点','一端有端点，另一端有延伸箭头','两端都有延伸箭头'];
+  return `<div class="lab-line-shape" role="img" aria-label="${annotation[arrows]}"><i class="${start}"></i><i class="${finish}"></i></div>`;
+}
+
+function angleWheel(degrees,radius=1,rays=true) {
+  const ratio=100*degrees/360;
+  return `<div class="lab-angle-wheel" style="--sweep:${ratio}%;--radius:${radius};--turn:${-degrees}deg" role="img" aria-label="${rays?`活动边从右侧固定边逆时针转过 ${degrees} 度`:`半径 ${radius}，圆心角 ${degrees} 度的扇形`}">${rays?'<i></i><i></i>':''}</div>`;
+}
+
+const angleLabels=['锐角','直角','钝角','平角','周角'];
+
+const priorityMathModels = {
+  'join-shapes': ([base,start]) => ({
+    prompt:'转动黄色三角形，让它和蓝色三角形拼满方框。两块三角形的斜边应当正好贴合。',
+    controls:[control('黄色三角形向右转几次',0,3)],
+    draw:([turn])=>`<div class="lab-join" role="img" aria-label="蓝色三角形固定，黄色三角形已向右转 ${turn} 次"><i style="--turn:${base}deg"></i><i style="--turn:${start+turn*90}deg"></i></div>`,
+    check:([turn])=>(start+turn*90)%360===(base+180)%360,
+    hint:'找出两块三角形最长的边，让这两条边在方框的同一条对角线上。',
+    explain:'两块同样大的直角三角形沿着斜边正好拼成一个正方形。转动时，每块的形状和大小保持不变。',
+  }),
+  'line-kind': ([arrows]) => ({
+    prompt:'看这条线的两端，判断它是线段、射线，还是直线。',
+    controls:[choiceControl('选出线的类型',['线段','射线','直线'])],
+    draw:()=>lineShape(arrows),
+    check:([selected])=>selected===arrows+1,
+    hint:'实心点表示端点，箭头表示还可以向那个方向无限延伸。',
+    explain:[
+      '线段有两个端点，可以量出长度。',
+      '射线有一个端点，从这个端点向一个方向无限延伸。',
+      '直线没有端点，向两端无限延伸。',
+    ][arrows],
+  }),
+  'compare-area': ([a,b]) => {
+    const size=shape=>shape.join('').replaceAll('0','').length;
+    const [first,second]=[size(a),size(b)];
+    const relation=first===second?'两块图形的面积相同':`图形 ${first>second?'A':'B'} 的面积更大`;
+    return {
+      prompt:'用同样大的单位方格铺满图形 A 和图形 B，观察哪一个覆盖的面积更大。',
+      controls:[control('图形 A 铺几格',0,first),control('图形 B 铺几格',0,second)],
+      draw:([x,y])=>areaCoverage(a,x,'图形 A')+areaCoverage(b,y,'图形 B'),
+      check:([x,y])=>x===first&&y===second,
+      hint:'沿着每个图形的轮廓铺格，不留空，也不重复盖。',
+      explain:`A 铺了 ${first} 格，B 铺了 ${second} 格。单位方格一样大，所以${relation}。`,
+    };
+  },
+  'unit-scale': ({from,to,edge,dimension,amount,small}) => {
+    const factor=edge**dimension;
+    const result=amount*factor;
+    const answers=[amount*edge,result,result*10].sort((a,b)=>amount===1 ? b-a : a-b);
+    const length=small==='百米'?`${edge} 段 100 米`:`${edge} ${small}`;
+    const formula=Array(dimension).fill(edge).join(' × ');
+    const complete=dimension===3?'叠满每一层':'铺满整个面';
+    return {
+      prompt:`把模型分割到「${complete}」，再选出 ${amount} ${from}等于多少${to}。`,
+      controls:[control('分割方向个数',1,dimension),choiceControl(`换算结果（${to}）`,answers.map(n=>n.toLocaleString('zh-CN')))],
+      draw:([axes])=>`<div class="lab-unit-model ${axes>=2?'grid':''} ${axes===3?'stack':''}" role="img" aria-label="已沿 ${axes} 个方向分割，每边 ${length}"></div><p class="lab-calculation">每边 ${length} · ${axes===1?'沿一条边分割':axes===2?'铺满一层':'按同样方式叠满各层'}${edge>10?`。示意图每条粗格边代表 ${edge/10} ${small}。`:''}</p>`,
+      check:([axes,answer])=>axes===dimension&&answers[answer-1]===result,
+      hint:`每个方向有 ${edge} 个单位。${dimension===3?'用每层格数乘层数。':'用每排格数乘排数。'}`,
+      explain:`1 ${from}等于 ${formula} = ${factor.toLocaleString('zh-CN')} ${to}，所以 ${amount} ${from}等于 ${result.toLocaleString('zh-CN')} ${to}。`,
+    };
+  },
+  'angle-kind': ([degrees]) => {
+    const angles=[45,90,135,180,360];
+    const kind=angles.indexOf(degrees);
+    return {
+      prompt:`活动边从起始边转过 ${degrees}°。选出这种角的名称。`,
+      controls:[choiceControl('角的名称',angleLabels)],
+      draw:()=>angleWheel(degrees),
+      check:([selected])=>selected===kind+1,
+      hint:'把角度与 90°、180° 和 360° 比较。转一圈的角是 360°。',
+      explain:[
+        '45° 小于 90°，所以是锐角。',
+        '90° 的角是直角。',
+        '135° 大于 90°、小于 180°，所以是钝角。',
+        '180° 时，两条边方向相反，组成平角。',
+        '活动边转一整圈回到起始边，转过 360°，组成周角。',
+      ][kind],
+    };
+  },
+  'line-pair': ([degrees]) => ({
+    prompt:'把虚线部分延长，观察两条同一平面内的直线，再选择它们的关系。',
+    controls:[control('延长线段',0,1),choiceControl('两条直线的关系',['平行','相交但不垂直','互相垂直'])],
+    draw:([extended])=>`<div class="lab-line-pair${extended?' extended':''}" style="--turn:${degrees}deg;--offset:${degrees===0?18:degrees===30?26:0}%" role="img" aria-label="两条直线${extended?'已延长':''}，方向角相差 ${degrees} 度"><i></i><i></i></div>`,
+    check:([extended,selected])=>extended===1&&selected===(degrees===0?1:degrees===90?3:2),
+    hint:'同一平面内，如果两条直线延长也不相交，它们平行。相交时，交角为 90° 才垂直。',
+    explain:degrees===0?'两条方向相同的直线延长也不会相交，所以互相平行。':`两条线延长后相交，较小的交角为 ${degrees}°，所以${degrees===90?'互相垂直':'相交但不垂直'}。`,
+  }),
+  distribute: ([a,b,rows]) => ({
+    prompt:`把（${a} + ${b}）× ${rows} 拆成左、右两块的乘法。分别给两块配上算式。`,
+    controls:[choiceControl('左侧蓝色这一块',[`${a} + ${rows}`,`${a} × ${rows}`,`${b} × ${rows}`]),choiceControl('右侧绿色这一块',[`${b} × ${rows}`,`${b} + ${rows}`,`${a} × ${b}`])],
+    draw:()=>squareGrid(rows,a+b,(_,column)=>column<a?'part-a':'cover',`共 ${rows} 行，左边每行 ${a} 格，右边每行 ${b} 格`),
+    check:([first,second])=>first===2&&second===1,
+    hint:`两块都有 ${rows} 排。分别把左块和右块每排的格数乘排数。`,
+    explain:`（${a} + ${b}）× ${rows} = ${a} × ${rows} + ${b} × ${rows} = ${(a+b)*rows}。括号内的两项都要乘 ${rows}。`,
+  }),
+  'composite-area': ([width,height,cutWidth,cutHeight,method]) => {
+    const total=width*height;
+    const missing=cutWidth*cutHeight;
+    const result=total-missing;
+    return {
+      prompt:`用${method===1?'分割法':'补形法'}求缺角图形的面积。每格是 1 平方厘米。`,
+      controls:[choiceControl('画出解法',['把图形分成两块','补成完整长方形']),choiceControl('面积（平方厘米）',[missing,result,total])],
+      draw:([view])=>{
+        const picture=squareGrid(height,width,(row,column)=>{
+          if(row<cutHeight&&column>=width-cutWidth) return view===2?'missing-cell':'gap';
+          return view===1&&column>=width-cutWidth?'part-a':'cover';
+        },`原图 ${width} 列 ${height} 行，右上角缺 ${cutWidth} 列 ${cutHeight} 行`);
+        const dimensions=view===1?`${width-cutWidth} × ${height}，以及 ${cutWidth} × ${height-cutHeight}`:view===2?`外框 ${width} × ${height}，缺口 ${cutWidth} × ${cutHeight}`:'';
+        return `${picture}${dimensions?`<p class="lab-calculation">${dimensions}</p>`:''}`;
+      },
+      check:([view,resultIndex])=>view===method&&resultIndex===2,
+      hint:method===1?'把蓝色和绿色两块的面积相加，留意缺口。':'先算整个外框，再减去虚线标出的缺口面积。',
+      explain:`分割后面积是 ${width-cutWidth} × ${height} + ${cutWidth} × ${height-cutHeight} = ${result}。补形后用 ${width} × ${height} − ${cutWidth} × ${cutHeight}，也得 ${result} 平方厘米。`,
+    };
+  },
+  'fraction-product': ([a,b,c,d]) => ({
+    prompt:`用方格表示 ${a}/${b} 的 ${c}/${d}。先从左往右涂列，再从上往下叠涂行。`,
+    controls:[control('涂前几列',0,b),control('叠涂前几行',0,d)],
+    draw:([columns,rows])=>squareGrid(d,b,(row,column)=>row<rows&&column<columns?'overlap':row<rows?'outline':column<columns?'part-a':'blank',`共 ${b*d} 格，重合 ${columns*rows} 格`),
+    check:([columns,rows])=>columns===a&&rows===c,
+    hint:`先在 ${b} 列中涂 ${a} 列，再用 ${d} 行中的 ${c} 行表示取其中的 ${c}/${d}。`,
+    explain:`一共 ${b*d} 格，重合 ${a*c} 格。${a}/${b} × ${c}/${d} = ${a*c}/${b*d}。`,
+  }),
+  sector: ([radius,angle,target,change]) => ({
+    prompt:`保持${change==='radius'?'圆心角':'半径'}不变，使右侧扇形的面积变成左侧的 ${target} 倍。`,
+    controls:[control('右侧半径',1,4,radius),control('右侧圆心角（度）',45,360,angle,45)],
+    draw:([r,theta])=>{
+      const rate=(r*r*theta)/(radius*radius*angle);
+      return `<div class="lab-figure lab-sector"><p>左侧 · 半径 ${radius} · ${angle}°</p>${angleWheel(angle,radius,false)}</div><div class="lab-figure lab-sector"><p>右侧 · 半径 ${r} · ${theta}°</p>${angleWheel(theta,r,false)}</div><p class="lab-calculation">右侧面积 ÷ 左侧面积 = ${Number(rate.toFixed(2))}</p>`;
+    },
+    check:([r,theta])=>(change==='radius'?theta===angle:r===radius)&&r*r*theta===target*radius*radius*angle,
+    hint:change==='radius'?'圆心角相同时，扇形面积随半径的平方变化。':'半径相同时，圆心角变为几倍，扇形面积就变为几倍。',
+    explain:change==='radius'?'圆心角相同，半径变为 2 倍，扇形面积变为 2 × 2 = 4 倍。':`半径相同，圆心角变为 ${target} 倍，扇形面积也变为 ${target} 倍。`,
+  }),
+};
+
 export const mathModels = {
+  ...priorityMathModels,
   'make-ten': ([left,right]) => ({
     prompt:`算 ${left} + ${right}。从第二个十格移动圆片，让第一个十格刚好装满。`,
     controls:[control('移到第一个十格的圆片',0,Math.min(10-left,right))],
@@ -150,23 +308,31 @@ export const mathModels = {
   },
 };
 
+function modelControl({label,min,max,initial,step,choices},index) {
+  const attributes=`id="book-control-${index}" data-control="${index}"`;
+  const field = choices
+    ? `<select ${attributes}>${choices.map((choice,value)=>`<option value="${value}">${escapeLab(choice)}</option>`).join('')}</select>`
+    : `<output aria-hidden="true" data-reading="${index}">${initial}</output><input type="range" ${attributes} min="${min}" max="${max}" value="${initial}" step="${step}">`;
+  return `<label class="field" for="book-control-${index}">${escapeLab(label)} ${field}</label>`;
+}
+
 function modelActivity(root, model, feedback, checkButton) {
-  root.innerHTML=`<div class="lab-controls">${model.controls.map(({label,min,max,initial,step},index)=>`
-    <label class="field" for="book-control-${index}">${label} <output aria-hidden="true" data-reading="${index}">${initial}</output>
-      <input type="range" id="book-control-${index}" min="${min}" max="${max}" value="${initial}" step="${step}" data-control="${index}">
-    </label>`).join('')}</div><div class="lab-model" aria-live="polite"></div>
+  root.innerHTML=`<div class="lab-controls">${model.controls.map(modelControl).join('')}</div><div class="lab-model" aria-live="polite"></div>
     ${model.sample?'<button class="button" type="button" data-sample>放回摸球 20 次</button><p class="meta" role="status" data-sample-result></p>':''}`;
   const inputs = [...root.querySelectorAll('[data-control]')];
-  const values = () => inputs.map(input=>input.valueAsNumber);
+  const values = () => inputs.map(input=>Number(input.value));
   const sampleResult = root.querySelector('[data-sample-result]');
   function refresh() {
     const current=values();
-    current.forEach((value,index)=>{root.querySelector(`[data-reading="${index}"]`).value=value;});
+    current.forEach((value,index)=>{
+      const readout=root.querySelector(`[data-reading="${index}"]`);
+      if(readout) readout.value=value;
+    });
     root.querySelector('.lab-model').innerHTML=model.draw(current);
     if(sampleResult) sampleResult.textContent='';
     feedback('');
   }
-  inputs.forEach(input=>input.addEventListener('input',refresh));
+  inputs.forEach(input=>input.addEventListener(input.tagName==='SELECT'?'change':'input',refresh));
   root.querySelector('[data-sample]')?.addEventListener('click',()=>{sampleResult.textContent=model.sample(values());});
   checkButton.disabled=false;
   refresh();

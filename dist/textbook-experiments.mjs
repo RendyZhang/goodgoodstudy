@@ -104,7 +104,65 @@ const english = [
   ]],
 ];
 
-export const textbookExperiments = Object.fromEntries(Object.entries({math,chinese,english}).flatMap(([subject,entries]) => entries.map(
+const mathP0 = [
+  ['1b-join','认识平面图形','利用图形的边拼合','转一转，拼正方形','转动一块三角形，让两块的斜边对齐，拼成完整的正方形。','join-shapes',[[0,0],[90,180],[180,90]]],
+  ['3a-lines','线和角','区分线段、射线和直线','数一数线的端点','观察端点和延伸方向，区分线段、射线和直线。','line-kind',[[0],[1],[2]]],
+  ['3b-compare','图形的面积','用统一平面单位比较图形大小','用同样的方格比较面积','用同样大的方格分别铺满两个图形，再比较用了多少格。','compare-area',[
+    [['1110','1110','1000'],['111','111']],
+    [['110','110','110'],['111','100','110']],
+  ]],
+  ['3b-units','图形的面积','平方厘米、平方分米和平方米','看方格换算面积单位','把一个较大的正方形按边长进行等分，用每排格数和排数解释面积进率。','unit-scale',[
+    {from:'平方分米',to:'平方厘米',edge:10,dimension:2,amount:1,small:'厘米'},
+    {from:'平方米',to:'平方分米',edge:10,dimension:2,amount:2,small:'分米'},
+  ]],
+  ['4a-angle-types','角的度量','区分锐角、直角、钝角、平角和周角','角的五种样子','比较一条边转过了多少，区分锐角、直角、钝角、平角和周角。','angle-kind',[[45],[90],[135],[180],[360]]],
+  ['4a-lines','平行四边形和梯形','判定同一平面上两条直线的关系','延长两条直线看看','观察两条直线延长后会不会相交，再判断交角是不是直角。','line-pair',[[0],[30],[90]]],
+  ['4b-distribute','运算定律','分配到括号内的每一项','把两块点阵合起来','把一个长方形拆成两块，给每一块配一个乘法算式。','distribute',[[2,4,3],[3,5,4],[2,5,6]]],
+  ['5a-composite','多边形的面积','选择分割或补形策略','一块缺角图形，两种算法','比较分割和补形两种办法，算出同一块缺角图形的面积。','composite-area',[[6,5,2,3,1],[7,4,3,2,2]]],
+  ['5a-large-area','多边形的面积','平方米、公顷与平方千米','给大面积换单位','看正方形每边换成多少小单位，再换算平方米、公顷和平方千米。','unit-scale',[
+    {from:'公顷',to:'平方米',edge:100,dimension:2,amount:2,small:'米'},
+    {from:'平方千米',to:'公顷',edge:10,dimension:2,amount:3,small:'百米'},
+    {from:'平方千米',to:'平方米',edge:1000,dimension:2,amount:1,small:'米'},
+  ]],
+  ['5b-volume','长方体和正方体','立方厘米、立方分米和立方米进率','给大正方体分小层','沿长、宽、高按同样的边长分割，观察体积单位的进率。','unit-scale',[
+    {from:'立方分米',to:'立方厘米',edge:10,dimension:3,amount:2,small:'厘米'},
+    {from:'立方米',to:'立方分米',edge:10,dimension:3,amount:1,small:'分米'},
+  ]],
+  ['6a-fraction-product','分数乘法','求一个量的几分之几','给分数再涂一层','先沿列涂一层，再沿行取其中的一部分，用重合格表示分数乘分数。','fraction-product',[[2,3,1,4],[3,5,2,3],[1,2,3,5]]],
+  ['6a-sector','圆','圆心角、半径与面积比较','比较两块扇形','分别改变圆心角和半径，比较扇形面积怎样变化。','sector',[[1,90,4,'radius'],[2,90,2,'angle'],[2,180,0.5,'angle']]],
+];
+
+const englishP0 = [
+  ['4a-can','Unit 1 Helping at home','用 can 交流能做的家务','我能帮忙做什么','根据家务场景拼句，练习在 can 后面放动词原形。',[
+    sort('拼出一句话告诉家人：“我会给植物浇水。”',['the plants.','can','I','water'],[2,1,3,0],'can 后直接用动词原形 water，所以说 I can water the plants.'),
+    sort('问问家人：“你会摆餐具吗？”',['the table?','Can','set','you'],[1,3,2,0],'问别人能否做某事时，把 Can 放在主语前，后面仍用 set 的原形。'),
+    sort('告诉同伴：“她会扫地。”',['the floor.','sweep','She','can'],[2,3,1,0],'主语为 she 时，can 和后面的动词原形 sweep 都保持原样。'),
+  ]],
+  ['4b-imperative','Unit 1 Class rules','肯定和否定祈使句','给教室写规则','按场景匹配教室规则，再拼出一条肯定或否定祈使句。',[
+    classify('把规则分成请做的事和请别做的事。',['请做','请别做'],[['Line up at the door.',0],['Don’t shout in class.',1],['Raise your hand.',0],['Don’t run in the classroom.',1]],'肯定祈使句通常以动词原形开头。否定祈使句用 Don’t 加动词原形。'),
+    sort('拼出规则：“不要在课桌上画画。”',['on the desk.','Don’t','draw'],[1,2,0],'Don’t 后接动词原形 draw。'),
+  ]],
+  ['4b-family','Unit 2 Family rules','用 can 或祈使句表达家庭约定','把家里的约定说清楚','区分许可、提醒和禁止，用 can 或祈使句表达家里的约定。',[
+    classify('把家人说的句子放到对应的位置。',['许可','提醒','禁止'],[['You can read here.',0],['Please turn off the light.',1],['Don’t leave toys on the stairs.',2],['You can play after dinner.',0]],'You can 表示许可。用 Please 加动词原形可以礼貌提醒。Don’t 加动词原形表示禁止。'),
+    sort('拼出约定：“晚饭后你可以玩游戏。”',['after dinner.','play games','You','can'],[2,3,1,0],'陈述句先说 You，再用 can 加 play games 表达允许做的事。'),
+  ]],
+  ['5a-food-quantity','Unit 5 Food we eat','按可数性表达食物的数量','给食物配上数量词','区分按个数的食物和按量计的食物，选用 many、much 或计量词。',[
+    classify('把食物按在这些短语中的数法分开。',['可以直接数个数','用量来计'],[['three carrots',0],['a little rice',1],['two eggs',0],['some water',1],['a little milk',1]],'carrot 和 egg 可直接数，所以这里可用复数。rice、water 和 milk 通常按量计。'),
+    sort('拼出采购问题：“我们需要多少鸡蛋？”',['do we need?','eggs','How many'],[2,1,0],'询问可数名词的数量，用 How many 加复数 eggs。'),
+    sort('拼出采购问题：“我们需要多少米饭？”',['rice','How much','do we need?'],[1,0,2],'询问不可数名词的量，用 How much。这里的 rice 保持原样。'),
+  ]],
+  ['5b-rules','Unit 1 Following the rules','肯定、否定规则和情态动词','给公共场所摆规则牌','按许可、要求和禁止分类，再拼出带情态动词的规则。',[
+    classify('看图书馆和公园的规则，把句子分类。',['允许做','必须做','禁止做'],[['You can read here.',0],['You must keep the library quiet.',1],['You mustn’t pick the flowers.',2],['You can sit on this bench.',0]],'can 表示可做，must 表示必须做，mustn’t 表示禁止。它们后面都接动词原形。'),
+    sort('拼出规定：“禁止在图书馆吃东西。”',['in the library.','mustn’t','You','eat'],[2,1,3,0],'否定词在情态动词后面，must not 可缩写为 mustn’t。后面接 eat 的原形。'),
+  ]],
+  ['6b-languages','Unit 1 Happy together','用 can 介绍自己或伙伴会说的语言','介绍我们的语言本领','从人物信息里找出语言名称，用 can speak 介绍自己或伙伴。',[
+    classify('故事卡说 Mei 会中文和英语，Leo 会西班牙语和英语。把能准确介绍每个人的句子分别归类。',['介绍 Mei','介绍 Leo'],[['Mei can speak Chinese.',0],['Leo can speak Spanish.',1],['Mei can speak English.',0],['Leo can speak English.',1]],'用 can speak 加语言名称。Chinese、English 和 Spanish 在这里都是语言。'),
+    sort('拼出一句话：“我的朋友会说英语。”',['speak','English.','My friend','can'],[2,3,0,1],'can 后用原形 speak。English 是语言名称，首字母大写。'),
+    sort('拼出一句话：“我会说中文和法语。”',['Chinese and French.','can','I','speak'],[2,1,3,0],'用 and 连接两种语言。注意语言名称 Chinese 和 French 的首字母。'),
+  ]],
+];
+
+export const textbookExperiments = Object.fromEntries(Object.entries({math:[...math,...mathP0],chinese,english:[...english,...englishP0]}).flatMap(([subject,entries]) => entries.map(
   ([volume,unit,point,title,description,format,cases]) => {
     const id = `book-${subject}-${volume}`;
     return [id, {

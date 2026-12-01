@@ -355,9 +355,10 @@
               {
                 "title": "利用图形的边拼合",
                 "difficulty": "转动图形后形状和大小保持不变",
-                "tool": "平面拼图板",
-                "practice": "拖拽、旋转和拼合",
-                "priority": "P0"
+                "tool": "转一转，拼正方形",
+                "practice": "转动一块三角形，让两块的斜边对齐，拼成完整的正方形。",
+                "priority": "P0",
+                "lab": "book-math-1b-join"
               }
             ]
           }
@@ -1358,9 +1359,10 @@
               {
                 "title": "区分线段、射线和直线",
                 "difficulty": "依据端点数量与延伸情况区分",
-                "tool": "几何画板",
-                "practice": "按特征拖拽分类",
-                "priority": "P0"
+                "tool": "数一数线的端点",
+                "practice": "观察端点和延伸方向，区分线段、射线和直线。",
+                "priority": "P0",
+                "lab": "book-math-3a-lines"
               }
             ]
           },
@@ -1596,9 +1598,10 @@
               {
                 "title": "用统一平面单位比较图形大小",
                 "difficulty": "区分围边长度和覆盖大小",
-                "tool": "面积铺格板",
-                "practice": "铺方格比较覆盖大小",
-                "priority": "P0"
+                "tool": "用同样的方格比较面积",
+                "practice": "用同样大的方格分别铺满两个图形，再比较用了多少格。",
+                "priority": "P0",
+                "lab": "book-math-3b-compare"
               }
             ]
           },
@@ -1608,9 +1611,10 @@
               {
                 "title": "平方厘米、平方分米和平方米",
                 "difficulty": "区分长度进率与面积进率",
-                "tool": "面积铺格板",
-                "practice": "方格铺排和单位换算",
-                "priority": "P0"
+                "tool": "看方格换算面积单位",
+                "practice": "把一个较大的正方形按边长进行等分，用每排格数和排数解释面积进率。",
+                "priority": "P0",
+                "lab": "book-math-3b-units"
               }
             ]
           },
@@ -1825,9 +1829,10 @@
               {
                 "title": "区分锐角、直角、钝角、平角和周角",
                 "difficulty": "从一条固定的边按正确方向量取角度",
-                "tool": "量角器实验",
-                "practice": "分类、画角并核验",
-                "priority": "P0"
+                "tool": "角的五种样子",
+                "practice": "比较一条边转过了多少，区分锐角、直角、钝角、平角和周角。",
+                "priority": "P0",
+                "lab": "book-math-4a-angle-types"
               }
             ]
           }
@@ -1924,9 +1929,10 @@
               {
                 "title": "判定同一平面上两条直线的关系",
                 "difficulty": "延长线相交时不能判为平行",
-                "tool": "几何画板",
-                "practice": "画平行线并验证",
-                "priority": "P0"
+                "tool": "延长两条直线看看",
+                "practice": "观察两条直线延长后会不会相交，再判断交角是不是直角。",
+                "priority": "P0",
+                "lab": "book-math-4a-lines"
               }
             ]
           },
@@ -2124,9 +2130,10 @@
               {
                 "title": "分配到括号内的每一项",
                 "difficulty": "多项中的每一项都要乘括号外的因数",
-                "tool": "面积阵列",
-                "practice": "拆合图形并写等式",
-                "priority": "P0"
+                "tool": "把两块点阵合起来",
+                "practice": "把一个长方形拆成两块，给每一块配一个乘法算式。",
+                "priority": "P0",
+                "lab": "book-math-4b-distribute"
               }
             ]
           }
@@ -2621,9 +2628,10 @@
               {
                 "title": "选择分割或补形策略",
                 "difficulty": "分割后的各部分不能漏计或重复",
-                "tool": "组合面积板",
-                "practice": "比较两种分割方案",
-                "priority": "P0"
+                "tool": "一块缺角图形，两种算法",
+                "practice": "比较分割和补形两种办法，算出同一块缺角图形的面积。",
+                "priority": "P0",
+                "lab": "book-math-5a-composite"
               }
             ]
           },
@@ -2633,9 +2641,10 @@
               {
                 "title": "平方米、公顷与平方千米",
                 "difficulty": "理解大面积单位之间的进率",
-                "tool": "面积量级板",
-                "practice": "对应生活场景并换算",
-                "priority": "P0"
+                "tool": "给大面积换单位",
+                "practice": "看正方形每边换成多少小单位，再换算平方米、公顷和平方千米。",
+                "priority": "P0",
+                "lab": "book-math-5a-large-area"
               }
             ]
           }
@@ -2866,9 +2875,10 @@
               {
                 "title": "立方厘米、立方分米和立方米进率",
                 "difficulty": "三维单位的进率需按三个方向相乘",
-                "tool": "体积换算板",
-                "practice": "比例积木与换算",
-                "priority": "P0"
+                "tool": "给大正方体分小层",
+                "practice": "沿长、宽、高按同样的边长分割，观察体积单位的进率。",
+                "priority": "P0",
+                "lab": "book-math-5b-volume"
               }
             ]
           },
@@ -3196,9 +3206,10 @@
               {
                 "title": "求一个量的几分之几",
                 "difficulty": "追踪两次取量中所采用的整体",
-                "tool": "分数面积板",
-                "practice": "叠涂两个方向的比例",
-                "priority": "P0"
+                "tool": "给分数再涂一层",
+                "practice": "先沿列涂一层，再沿行取其中的一部分，用重合格表示分数乘分数。",
+                "priority": "P0",
+                "lab": "book-math-6a-fraction-product"
               }
             ]
           },
@@ -3334,9 +3345,10 @@
               {
                 "title": "圆心角、半径与面积比较",
                 "difficulty": "同半径扇形随圆心角成比例变化",
-                "tool": "圆面积剪拼板",
-                "practice": "调节半径和角度后计算",
-                "priority": "P0"
+                "tool": "比较两块扇形",
+                "practice": "分别改变圆心角和半径，比较扇形面积怎样变化。",
+                "priority": "P0",
+                "lab": "book-math-6a-sector"
               }
             ]
           }
