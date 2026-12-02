@@ -1,4 +1,6 @@
-import { mountExercise, renderRecords } from './exercise.mjs';
+import { mountExercise, sentenceResults } from './exercise.mjs';
+import { questions } from './questions.mjs';
+import { labResultEntries, readLabResults } from './practice.mjs';
 import { textbookExperiments } from './textbook-experiments.mjs';
 import { mountTextbookLab } from './textbook-lab.mjs';
 import { lessonExperiments } from './data/lesson-experiments.mjs';
@@ -308,7 +310,39 @@ async function textbook({key,params}, generation) {
 }
 
 function safeBack(value, fallback) {
-  return validLearningRoute(value) ? value : fallback;
+  return value==='#records' || validLearningRoute(value) ? value : fallback;
+}
+
+function renderRecords(root) {
+  const saved=readLabResults();
+  const entries=[];
+  for(const [id,results] of Object.entries(saved)) {
+    if(!Object.hasOwn(dedicatedExperiments,id)) continue;
+    const experiment=dedicatedExperiments[id];
+    const tasks=experiment.tasks??experiment.cases;
+    for(const [index,status] of labResultEntries(results)) {
+      if(index>=tasks.length) continue;
+      entries.push({subject:experiment.subject,status,href:hash(`lab/${id}`,{question:index,back:'#records'}),
+        title:`${experiment.title} · 第 ${index+1} 题`,detail:`${volumeName(experiment)} · ${experiment.unit}`});
+    }
+  }
+  for(const [id,set] of Object.entries(questions)) {
+    for(const [index,status] of sentenceResults(id)) {
+      entries.push({subject:labs[id].subject,status,href:hash(`lab/${id}`,{question:index,back:'#records'}),
+        title:set[index].prompt,detail:set[index].topic});
+    }
+  }
+  const mistakes=entries.filter(entry=>entry.status==='incorrect');
+  root.innerHTML=`<section class="panel"><h2>学习进度</h2><p class="meta">每道题按最近一次作答统计。</p>
+    <dl class="practice-counts">${Object.entries(subjects).map(([id,subject])=>{
+      const items=entries.filter(entry=>entry.subject===id);
+      const count=status=>items.filter(entry=>entry.status===status).length;
+      const reviewed=count('reviewed');
+      return `<div><dt>${subject.title}</dt><dd>已作答 ${items.length} 道 · 答对 ${count('correct')} 道 · 待订正 ${count('incorrect')} 道${reviewed?` · 完成自评 ${reviewed} 道`:''}</dd></div>`;
+    }).join('')}</dl>
+    <h2>待订正的题目</h2>${mistakes.length?`<ul class="records-list">${mistakes.map(entry=>
+      `<li><a class="text-link" href="${esc(entry.href)}">${esc(entry.title)}</a><span>${subjects[entry.subject].title} · ${esc(entry.detail)}</span></li>`).join('')}</ul>`:
+      '<p class="meta">暂无待订正题目。</p>'}</section>`;
 }
 
 let renderCount = 0;
@@ -334,11 +368,13 @@ function render() {
     const source = !dedicated ? '' : dedicated.title===dedicated.point
       ? `<p class="meta lab-source"><a class="text-link" href="${esc(pointLink)}">查看教材知识点</a></p>`
       : `<p class="meta lab-source">教材知识点 · <a class="text-link" href="${esc(pointLink)}">${esc(dedicated.point)}</a></p>`;
-    main.innerHTML=title(lab.title,subtitle)+source+`<div id="activity"></div>${button(back.startsWith('#labs')?'返回专项实验':'返回教材目录',back)}`;
+    const returnLabel=back==='#records'?'返回学习记录':back.startsWith('#labs')?'返回专项实验':'返回教材目录';
+    main.innerHTML=title(lab.title,subtitle)+source+`<div id="activity"></div>${button(returnLabel,back)}`;
     const activity = main.querySelector('#activity');
-    if (Object.hasOwn(lessonExperiments,state.key)) stopLessonAudio=mountLessonLab(activity,dedicated);
-    else if (dedicated) mountTextbookLab(activity,dedicated);
-    else mountExercise(activity,state.key);
+    const practiceOptions={id:state.key,question:state.params.get('question')};
+    if (Object.hasOwn(lessonExperiments,state.key)) stopLessonAudio=mountLessonLab(activity,dedicated,practiceOptions);
+    else if (dedicated) mountTextbookLab(activity,dedicated,practiceOptions);
+    else mountExercise(activity,state.key,state.params);
     return;
   }
   if (state.view==='records') {

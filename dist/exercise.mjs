@@ -1,7 +1,7 @@
 import { questions } from './questions.mjs';
+import {createPractice,requestedPracticeQuestion} from './practice.mjs';
 
 const key = 'goodgoodstudy:sentence-records:v1';
-const language = {'zh-sentence':'语文','en-sentence':'英语'};
 const e = (value) => String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const getRecords = () => {
   try {
@@ -16,18 +16,27 @@ function save(lab,index,correct) {
   catch {return false;}
 }
 
-export function mountExercise(root,lab) {
+export function sentenceResults(lab) {
+  const results=new Map();
+  for(const item of getRecords()) {
+    if(item.lab===lab) results.set(Number(item.index),item.correct?'correct':'incorrect');
+  }
+  return results;
+}
+
+export function mountExercise(root,lab,params) {
   const all=questions[lab];
   const topics=[...new Set(all.map(q=>q.topic))];
-  const params=new URLSearchParams(location.hash.split('?')[1]);
-  const specified=params.get('question');
   const requestedTopic=params.get('topic');
-  const reviewIndex=/^\d+$/.test(specified??'')&&all[Number(specified)] ? Number(specified) : null;
+  const reviewIndex=requestedPracticeQuestion(params.get('question'),all.length);
   let topic=reviewIndex!==null ? all[reviewIndex].topic : topics.includes(requestedTopic) ? requestedTopic : '';
   let index=reviewIndex??(topic ? all.findIndex(q=>q.topic===topic) : 0);
+  let reviewing=false;
+  const practice=createPractice(sentenceResults(lab));
   let selected=[],checked=false;
-  root.innerHTML=`<section class="panel exercise"><label class="field">训练主题<select>${['',...topics].map(v=>`<option value="${v}">${v||'全部题目'}</option>`).join('')}</select></label><div class="question"></div><div class="feedback" role="status" aria-live="polite"></div></section>`;
+  root.innerHTML=`<section class="panel exercise"><label class="field">训练主题<select>${['',...topics].map(v=>`<option value="${v}">${v||'全部题目'}</option>`).join('')}</select></label><div class="question"></div><div class="feedback" role="status" aria-live="polite"></div><details class="result practice-reference" hidden><summary>查看参考解析</summary><div></div></details></section>`;
   const selector=root.querySelector('select'), body=root.querySelector('.question'), feedback=root.querySelector('.feedback');
+  const reference=root.querySelector('.practice-reference');
   selector.value=topic;
   const question=()=>all[index];
   const available=()=>all.flatMap((q,i)=>!topic||q.topic===topic?[i]:[]);
@@ -48,12 +57,21 @@ export function mountExercise(root,lab) {
   function drawQuestion() {
     const set=available();
     const q=question();
-    body.innerHTML=`<p class="meta">${q.topic} · 第 ${set.indexOf(index)+1} / ${set.length} 题</p><h2 class="prompt" tabindex="-1">${e(q.prompt)}</h2><div class="board"></div><div class="actions"><button class="button primary" type="button" data-action="check">检查答案</button><button class="button" type="button" data-action="clear">重做本题</button><button class="button" type="button" data-action="hint">提示</button><button class="button" type="button" data-action="next" ${set.length<=1?'disabled':''}>下一题</button></div>`;
+    const showSummary=reviewing||index===set.at(-1);
+    body.innerHTML=`<p class="meta">${q.topic} · 第 ${set.indexOf(index)+1} / ${set.length} 题</p><h2 class="prompt" tabindex="-1">${e(q.prompt)}</h2><div class="board"></div><div class="actions"><button class="button primary" type="button" data-action="check">检查答案</button><button class="button" type="button" data-action="clear">重做本题</button><button class="button" type="button" data-action="hint">提示</button><button class="button" type="button" data-action="next">${showSummary?'查看结果':'下一题'}</button></div>`;
     drawOptions();
   }
 
+  function clearFeedback() {
+    feedback.className='feedback';feedback.textContent='';reference.hidden=true;reference.open=false;
+  }
+
   function reset() {
-    selected=[];checked=false;feedback.className='feedback';feedback.textContent='';drawQuestion();
+    selected=[];checked=false;clearFeedback();drawQuestion();
+  }
+
+  function openQuestion(nextIndex, fromSummary=false) {
+    index=nextIndex;reviewing=fromSummary;reset();body.querySelector('.prompt').focus();
   }
 
   function move(i,to,before=null) {
@@ -68,7 +86,7 @@ export function mountExercise(root,lab) {
     (body.querySelector(`[data-where="${from}"]`)??body.querySelector('[data-action="check"]')).focus({preventScroll:true});
   }
 
-  selector.addEventListener('change', () => {topic=selector.value;index=available()[0];reset();});
+  selector.addEventListener('change', () => {topic=selector.value;index=available()[0];reviewing=false;reset();});
   body.addEventListener('click', (event) => {
     const control=event.target.closest('button');
     if (!control) return;
@@ -78,15 +96,25 @@ export function mountExercise(root,lab) {
     }
     const action=control.dataset.action;
     if(action==='clear') {reset();body.querySelector('.prompt').focus();}
-    if(action==='next') {const list=available();index=list[(list.indexOf(index)+1)%list.length];reset();body.querySelector('.prompt').focus();}
+    if(action==='next') {
+      const list=available();
+      if(reviewing||index===list.at(-1)) {
+        clearFeedback();
+        practice.showSummary(body,list,openQuestion);
+      } else openQuestion(list[list.indexOf(index)+1]);
+    }
     if(action==='hint'&&!checked) {feedback.className='feedback';feedback.textContent=question().note;}
     if(action==='check'&&!checked) {
       const q=question();
       const correct=q.tokens ? q.order.length===selected.length&&q.order.every((v,i)=>selected[i]===v) : selected[0]===q.answer;
       checked=true;
+      practice.record(index,correct?'correct':'incorrect');
       const saved=save(lab,index,correct);
       feedback.className=`feedback ${correct?'good':'bad'}`;
-      feedback.innerHTML=`<p><strong>${correct?'答对了！':'再想一想。'}</strong> ${correct?'':`参考答案 ${e(answerText(q))}`}</p><p>${e(q.note)}</p>${saved?'':'<p>浏览器无法保存本题记录。</p>'}`;
+      const retry=q.tokens?'先找能作开头的词块，再把拼好的句子从头读一遍。':'按题目要求逐项比较，找出哪一项符合。';
+      feedback.textContent=`${correct?`答对了！${q.note}`:`再试一试。${retry}`}${saved?'':' 浏览器无法保存本题记录。'}`;
+      reference.querySelector('div').innerHTML=`<p><strong>参考答案</strong> ${e(answerText(q))}</p><p>${e(q.note)}</p>`;
+      reference.hidden=correct;
       drawOptions();body.querySelector('[data-action="clear"]').focus({preventScroll:true});
     }
   });
@@ -114,15 +142,4 @@ export function mountExercise(root,lab) {
   });
   body.addEventListener('dragend',()=>body.querySelectorAll('.over').forEach(tray=>tray.classList.remove('over')));
   reset();
-}
-
-export function renderRecords(root) {
-  const history=getRecords();
-  const recent=new Map();
-  for (const item of [...history].reverse()) {
-    const key=`${item.lab}/${item.index}`;
-    if (!recent.has(key)) recent.set(key,item);
-  }
-  const mistakes=[...recent.values()].filter(item=>!item.correct);
-  root.innerHTML=`<section class="panel"><h2>语文与英语练习</h2><p>已作答 ${history.length} 次 · 答对 ${history.filter(r=>r.correct).length} 次</p><h2>待复习的题目</h2>${mistakes.length?`<ul class="records-list">${mistakes.map(r=>`<li><a class="text-link" href="#lab/${r.lab}?question=${r.index}">${e(questions[r.lab][r.index].prompt)}</a><span>${language[r.lab]} · ${questions[r.lab][r.index].topic}</span></li>`).join('')}</ul>`:'<p class="meta">暂无待复习题目。</p>'}</section>`;
 }

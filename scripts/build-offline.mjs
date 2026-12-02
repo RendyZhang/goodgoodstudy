@@ -4,9 +4,9 @@ import { Script } from 'node:vm';
 import { englishAudio } from '../dist/data/english-audio.mjs';
 
 const read = (path, encoding) => readFile(new URL(`../dist/${path}`, import.meta.url), encoding);
-const [index, style, appSource, exercise, questions, experimentData, textbookLab, lessonData, lessonLab, geometrySource, workbook, ...curricula] = await Promise.all([
+const [index, style, appSource, practice, exercise, questions, experimentData, textbookLab, lessonData, lessonLab, geometrySource, workbook, ...curricula] = await Promise.all([
   read('index.html', 'utf8'), read('style.css', 'utf8'), read('app.mjs', 'utf8'),
-  read('exercise.mjs', 'utf8'), read('questions.mjs', 'utf8'), read('textbook-experiments.mjs', 'utf8'),
+  read('practice.mjs', 'utf8'), read('exercise.mjs', 'utf8'), read('questions.mjs', 'utf8'), read('textbook-experiments.mjs', 'utf8'),
   read('textbook-lab.mjs', 'utf8'), read('data/lesson-experiments.mjs', 'utf8'), read('lesson-lab.mjs', 'utf8'), read('geometry/index.html', 'utf8'),
   read('curriculum.xlsx'), ...['math', 'chinese', 'english'].map(id => read(`data/${id}.json`, 'utf8')),
 ]);
@@ -36,7 +36,9 @@ openPageFromHash();`);
 new Script(geometry.match(/<script>([\s\S]+)<\/script>/)[1]);
 
 const app = [
-  ["import { mountExercise, renderRecords } from './exercise.mjs';", ''],
+  ["import { mountExercise, sentenceResults } from './exercise.mjs';", ''],
+  ["import { questions } from './questions.mjs';", ''],
+  ["import { labResultEntries, readLabResults } from './practice.mjs';", ''],
   ["import { textbookExperiments } from './textbook-experiments.mjs';", ''],
   ["import { mountTextbookLab } from './textbook-lab.mjs';", ''],
   ["import { lessonExperiments } from './data/lesson-experiments.mjs';", ''],
@@ -87,12 +89,13 @@ const offlineCatalog = ${inlineJson(catalog)};
 const offlineGeometryHtml = ${inlineJson(geometry)};
 const englishAudio = ${inlineJson(embeddedEnglishAudio)};
 const {open:openOfflineGeometry, close:closeOfflineGeometry} = (${offlineGeometry.toString()})();
+${practice.replaceAll('export function ', 'function ')}
 ${replace(questions, 'export const questions', 'const questions')}
-${replace(exercise, "import { questions } from './questions.mjs';", '').replaceAll('export function ', 'function ')}
+${replace(exercise, "import { questions } from './questions.mjs';", '').replace(/^import .*? from '\.\/practice\.mjs';$/m, '').replaceAll('export function ', 'function ')}
 ${replace(experimentData, 'export const textbookExperiments', 'const textbookExperiments')}
-${replace(textbookLab, 'export {cardsActivity,modelActivity};', '').replaceAll('export function ', 'function ').replace('export const mathModels', 'const mathModels')}
+${replace(textbookLab, 'export {cardsActivity,modelActivity};', '').replace(/^import .*? from '\.\/practice\.mjs';$/m, '').replaceAll('export function ', 'function ').replace('export const mathModels', 'const mathModels')}
 ${replace(lessonData, 'export const lessonExperiments', 'const lessonExperiments').replace(/<\/script/gi,'<\\/script')}
-${replace(replace(lessonLab, "import {cardsActivity,mathModels,modelActivity} from './textbook-lab.mjs';", ''), "import {englishAudio} from './data/english-audio.mjs';", '').replaceAll('export function ', 'function ').replace('export const lessonVisual', 'const lessonVisual')}
+${replace(replace(lessonLab, "import {cardsActivity,mathModels,modelActivity} from './textbook-lab.mjs';", ''), "import {englishAudio} from './data/english-audio.mjs';", '').replace(/^import .*? from '\.\/practice\.mjs';$/m, '').replaceAll('export function ', 'function ').replace('export const lessonVisual', 'const lessonVisual')}
 ${app}
 })();`;
 new Script(bundled);

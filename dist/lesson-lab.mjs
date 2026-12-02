@@ -1,5 +1,6 @@
 import {cardsActivity,mathModels,modelActivity} from './textbook-lab.mjs';
 import {englishAudio} from './data/english-audio.mjs';
+import {createPractice,labResultEntries,readLabResults,requestedPracticeQuestion,saveLabResult} from './practice.mjs';
 
 const escapeLesson = value => String(value??'').replace(/[&<>"']/g,char=>
   ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -230,21 +231,64 @@ function lessonTrace(root,task,feedback,check) {
   return cardsActivity(root.querySelector('.lesson-stroke-cards'),lessonStrokeCards(task),feedback,check).check;
 }
 
-export function mountLessonLab(root, experiment) {
-  let taskIndex=0;
+const visualHints = {
+  'base-ten':'先圈出一组一组的十，剩下的再按一个一个数。',
+  numberline:'手指先放在起点。按题目给的方向，每走一格数一次。',
+  clock:'先看要拨到几点，再从钟面上方数分针要走的小格。',
+  array:'先摆出题目要求的行数，再检查每一行有几个。',
+  bar:'先顺着标签读出每条长条表示的数量，再比较它们。',
+  table:'用手指对齐题目问的那一行和那一列，读交叉位置的数据。',
+};
+
+function lessonGuidance(task, model, subject) {
+  if(task.hint||model?.hint) return task.hint??model.hint;
+  if(task.listen) return '重听一遍。这次只听题目问到的那个词、声音或句子。';
+  if(task.visual && visualHints[task.visual.type]) return visualHints[task.visual.type];
+  switch(task.kind) {
+    case 'adjust': return `一次只调一项。先想「${task.controls[0].label}」应该怎样变，再观察图上的变化。`;
+    case 'input': return subject==='math'?'先说出题目要找哪个量，再用给出的数算一遍。':'慢慢读一遍题目，找出应该填的那个词或句子。';
+    case 'choice': return task.context?'回到材料里找能支持你选项的那句话或数据。':'先排除和题目条件不符的一项，再比较剩下的选项。';
+    case 'classify': return '先读一遍每组的名称，再挑一张卡，找出它和组名对应的地方。';
+    case 'sort': return '先找最早发生或必须先做的一步，再看哪张卡能接在它后面。';
+    case 'trace': return '先指着范字说出第一笔，再想下一笔从哪里起。';
+    case 'write': return `先对照第一项自查：${task.checklist[0]}。`;
+    default: return '先把题目给出的条件读一遍，再核对你的操作。';
+  }
+}
+
+function lessonReference(task) {
+  if(task.kind==='choice') return task.options[task.answer];
+  if(task.kind==='input') return task.answers.join(' / ');
+  if(task.kind==='sort') return task.order.map(index=>task.tiles[index]).join(' → ');
+  if(task.kind==='trace') return task.strokes.join(' → ');
+  return '';
+}
+
+export function mountLessonLab(root, experiment, {id, question}) {
+  const indices=experiment.tasks.map((_,index)=>index);
+  const practice=createPractice(labResultEntries(readLabResults()[id]));
+  let taskIndex=requestedPracticeQuestion(question,indices.length)??practice.firstUnanswered(indices)??0;
+  let reviewing=false;
   let stopPlayback=null;
   function stopAudio() {
     const stop=stopPlayback;
     stopPlayback=null;
     stop?.();
   }
+  function openQuestion(index, fromSummary=false) {
+    taskIndex=index;
+    reviewing=fromSummary;
+    render(true);
+  }
   function render(focus=false) {
     stopAudio();
     const task=experiment.tasks[taskIndex];
+    const showSummary=reviewing||taskIndex===indices.length-1;
     const model=task.kind==='model' ? mathModels[task.model](task.args) : null;
     const prompt=task.prompt??model?.prompt;
-    const guidance=task.hint??model?.hint??'注意题目给出的条件，再核对你的操作。';
+    const guidance=lessonGuidance(task,model,experiment.subject);
     const explanation=task.explanation??model?.explain;
+    const answer=lessonReference(task);
     const american=experiment.subject==='english';
     const listening=task.listen ? `<div class="lesson-listen"><button type="button" class="button" data-lesson-audio>${american?'播放美式英语':'播放音频'}</button><span data-audio-status role="status"></span><details><summary>查看听力文本</summary><p${american?' lang="en-US"':''}>${escapeLesson(task.listen)}</p></details></div>` : '';
     root.innerHTML=`<section class="panel exercise textbook-lab lesson-experiment">
@@ -255,12 +299,17 @@ export function mountLessonLab(root, experiment) {
       <div class="actions"><button class="button primary" type="button" data-lesson-check>检查</button>
       <button class="button" type="button" data-lesson-hint>提示</button>
       <button class="button" type="button" data-lesson-reset>重来</button>
-      ${experiment.tasks.length>1?'<button class="button" type="button" data-lesson-next>下一题</button>':''}</div>
-      <div class="feedback" role="status"></div></section>`;
+      <button class="button" type="button" data-lesson-next>${showSummary?'查看结果':'下一题'}</button></div>
+      <div class="feedback" role="status"></div>
+      <details class="result practice-reference" hidden><summary>查看参考解析</summary>${answer?`<p><strong>参考答案</strong> ${escapeLesson(answer)}</p>`:''}<p>${escapeLesson(explanation)}</p></details></section>`;
     const workspace=root.querySelector('.lab-workspace');
     const check=root.querySelector('[data-lesson-check]');
     const status=root.querySelector('.feedback');
-    const feedback=(message,tone='')=>{status.textContent=message;status.className=`feedback ${tone}`;};
+    const reference=root.querySelector('.practice-reference');
+    const feedback=(message,tone='')=>{
+      status.textContent=message;status.className=`feedback ${tone}`;
+      if(!message) {reference.hidden=true;reference.open=false;}
+    };
     let judge;
     if(model) judge=modelActivity(workspace,model,feedback,check).check;
     else if(task.kind==='adjust') {
@@ -278,15 +327,29 @@ export function mountLessonLab(root, experiment) {
     drawLessonChart(root);
     check.addEventListener('click',()=>{
       const correct=judge();
+      let saveNotice='';
+      if(task.kind!=='write'||correct) {
+        const result=task.kind==='write'?'reviewed':correct?'correct':'incorrect';
+        practice.record(taskIndex,result);
+        if(!saveLabResult(id,taskIndex,result)) saveNotice=' 浏览器无法保存本题记录。';
+      }
       if(task.kind==='write') {
-        feedback(correct ? `已完成自评。${explanation}` : '请根据自查项读一遍自己的表达，需要时修改后再勾选。',correct?'good':'');
+        feedback(correct ? `已完成自评。${explanation}${saveNotice}` : '请根据自查项读一遍自己的表达，需要时修改后再勾选。',correct?'good':'');
       } else {
-        feedback(correct ? `做对了！${explanation}` : `再试一试。${guidance}`,correct?'good':'bad');
+        feedback(`${correct ? `做对了！${explanation}` : `再试一试。${guidance}`}${saveNotice}`,correct?'good':'bad');
+        reference.hidden=correct;
+        reference.open=false;
       }
     });
     root.querySelector('[data-lesson-hint]').addEventListener('click',()=>feedback(guidance));
     root.querySelector('[data-lesson-reset]').addEventListener('click',()=>render(true));
-    root.querySelector('[data-lesson-next]')?.addEventListener('click',()=>{taskIndex=(taskIndex+1)%experiment.tasks.length;render(true);});
+    root.querySelector('[data-lesson-next]').addEventListener('click',()=>{
+      if(showSummary) {
+        stopAudio();
+        root.innerHTML='<section class="panel exercise"></section>';
+        practice.showSummary(root.firstElementChild,indices,openQuestion);
+      } else openQuestion(taskIndex+1);
+    });
     root.querySelector('[data-lesson-audio]')?.addEventListener('click',()=>{
       const audioStatus=root.querySelector('[data-audio-status]');
       const failure='音频播放失败，可以重试或查看听力文本。';

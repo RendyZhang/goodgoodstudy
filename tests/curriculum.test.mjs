@@ -8,6 +8,8 @@ import { mathModels } from '../dist/textbook-lab.mjs';
 import { lessonExperiments } from '../dist/data/lesson-experiments.mjs';
 import { englishAudio } from '../dist/data/english-audio.mjs';
 import { lessonVisual, matchesLessonAnswer } from '../dist/lesson-lab.mjs';
+import { createPractice, labResultEntries, readLabResults, requestedPracticeQuestion, saveLabResult } from '../dist/practice.mjs';
+import { sentenceResults } from '../dist/exercise.mjs';
 
 const read = path => readFile(new URL(`../dist/${path}`,import.meta.url),'utf8');
 const geoVariants = {
@@ -184,4 +186,42 @@ test('既有几何页面的脚本和平台回链保留', async () => {
   for(const page of ['build','views','solve','transform','nets','measure','practice','records']) {
     assert.ok(document.includes(`['${page}',`),page);
   }
+});
+
+test('教材练习可以恢复进度，订正覆盖原结果并保留原有句型记录', t => {
+  const saved=new Map([['goodgoodstudy:sentence-records:v1',JSON.stringify([
+    {lab:'en-sentence',index:0,correct:false},{lab:'en-sentence',index:0,correct:true},
+    {lab:'zh-sentence',index:1,correct:false},
+  ])]]);
+  const original=Object.getOwnPropertyDescriptor(globalThis,'localStorage');
+  t.after(()=>{
+    if(original) Object.defineProperty(globalThis,'localStorage',original);
+    else delete globalThis.localStorage;
+  });
+  Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{
+    getItem:key=>saved.get(key),setItem:(key,value)=>saved.set(key,value),
+  }});
+  assert.equal(saveLabResult('lesson-english',0,'incorrect'),true);
+  assert.equal(saveLabResult('lesson-chinese',0,'reviewed'),true);
+  const practice=createPractice(labResultEntries(readLabResults()['lesson-english']));
+  assert.equal(practice.firstUnanswered([0,1]),1);
+  assert.equal(saveLabResult('lesson-english',0,'correct'),true);
+  assert.deepEqual(labResultEntries(readLabResults()['lesson-english']),[[0,'correct']]);
+  assert.deepEqual(labResultEntries(readLabResults()['lesson-chinese']),[[0,'reviewed']]);
+  assert.deepEqual([...sentenceResults('en-sentence')],[[0,'correct']]);
+  assert.deepEqual([...sentenceResults('zh-sentence')],[[1,'incorrect']]);
+  assert.equal(requestedPracticeQuestion('1',2),1);
+  assert.equal(requestedPracticeQuestion('2',2),null);
+  assert.equal(requestedPracticeQuestion('-1',2),null);
+});
+
+test('象形字图卡与汉字配对正确，拼读题先提供重听线索', () => {
+  const experiments=Object.values(lessonExperiments);
+  const [pictureTask]=experiments.find(item=>item.point==='图形与象形字对应').tasks;
+  assert.deepEqual(pictureTask.tilePictures.map((picture,index)=>[picture,pictureTask.bins[pictureTask.targets[index]]]),
+    [['mountain','山'],['moon','月'],['river','川'],['sun','日']]);
+  const [phonicsTask]=experiments.find(item=>item.point==='A–D 的字母名与常见起始音').tasks;
+  assert.match(phonicsTask.hint,/重听.*第一个音/);
+  assert.equal(phonicsTask.options[phonicsTask.answer],'A');
+  assert.match(phonicsTask.explanation,/apple/);
 });

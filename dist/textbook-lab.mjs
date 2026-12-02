@@ -1,3 +1,5 @@
+import {createPractice,labResultEntries,readLabResults,requestedPracticeQuestion,saveLabResult} from './practice.mjs';
+
 const escapeLab = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const control = (label,min,max,initial=min,step=1) => ({label,min,max,initial,step});
 const choiceControl = (label,choices) => ({...control(label,0,choices.length),choices:['请选择',...choices]});
@@ -339,19 +341,33 @@ function modelActivity(root, model, feedback, checkButton) {
   return {check:()=>model.check(values()),hint:model.hint,explain:model.explain};
 }
 
+const cardPictures={
+  mountain:'<span class="card-picture picture-mountain" aria-hidden="true"></span>',
+  moon:'<span class="card-picture picture-moon" aria-hidden="true"></span>',
+  river:'<span class="card-picture picture-river" aria-hidden="true"><i></i><i></i><i></i></span>',
+  sun:'<span class="card-picture picture-sun" aria-hidden="true"></span>',
+};
+
 function cardsActivity(root, task, feedback, checkButton) {
   const selected = [];
   const targets = new Array(task.tiles.length).fill(-1);
   const map = task.map ? `<ol class="lab-map" aria-label="街道地点，从左到右">${task.map.map(place=>`<li>${escapeLab(place)}</li>`).join('')}</ol>` : '';
   let active = -1;
-  const tile = (index, isPlaced) => `<button type="button" class="token" data-tile="${index}" data-placed="${isPlaced}" aria-pressed="${task.bins?active===index:isPlaced}">${escapeLab(task.tiles[index])}</button>`;
+  const tile = (index, isPlaced) => {
+    const label=escapeLab(task.tiles[index]);
+    const name=task.tilePictures?.[index];
+    const picture=Object.hasOwn(cardPictures,name)?cardPictures[name]:'';
+    return `<button type="button" class="token${picture?' token-picture':''}" data-tile="${index}" data-placed="${isPlaced}" aria-pressed="${task.bins?active===index:isPlaced}" ${picture?`aria-label="${label}"`:''}>${picture||label}</button>`;
+  };
   function render() {
     const assigned = task.bins ? targets : selected;
     const unplaced = task.tiles.map((_,index)=>index).filter(index=>task.bins?assigned[index]===-1:!assigned.includes(index));
     const board = task.bins
       ? `<div class="lab-bins">${task.bins.map((bin,index)=>`<section><button type="button" class="button" data-bin="${index}" ${active===-1?'disabled':''}>放到「${escapeLab(bin)}」</button><div class="tray">${targets.flatMap((value,i)=>value===index?[tile(i,true)]:[]).join('') || '<p>还没有卡片</p>'}</div></section>`).join('')}</div>`
       : `<p class="meta">你排出的顺序</p><ol class="lab-order">${selected.map(index=>`<li>${tile(index,true)}</li>`).join('') || '<li>从下方选一张卡片开始。</li>'}</ol>`;
-    root.innerHTML=`${map}<p class="meta">${task.bins?'先选卡片，再点要放入的分类。点已放好的卡片可以调换分类。':'依次点选卡片。点已排好的卡片可以把它拿回。'}</p>${board}
+    const instructions=task.tilePictures?'先选图卡，再点对应的汉字。点已放好的图卡可以换位置。':task.bins
+      ?'先选卡片，再点要放入的分类。点已放好的卡片可以调换分类。':'依次点选卡片。点已排好的卡片可以把它拿回。';
+    root.innerHTML=`${map}<p class="meta">${instructions}</p>${board}
       <div class="tray" aria-label="待选卡片">${unplaced.map(index=>tile(index,false)).join('') || '<p>卡片都已放置。</p>'}</div>`;
     checkButton.disabled=unplaced.length>0;
     feedback('');
@@ -407,10 +423,19 @@ function budgetActivity(root, task, feedback, checkButton) {
   };
 }
 
-export function mountTextbookLab(root, experiment) {
-  let index = 0;
-  function render() {
+export function mountTextbookLab(root, experiment, {id, question}) {
+  const indices=experiment.cases.map((_,index)=>index);
+  const practice=createPractice(labResultEntries(readLabResults()[id]));
+  let index=requestedPracticeQuestion(question,indices.length)??practice.firstUnanswered(indices)??0;
+  let reviewing=false;
+  function openQuestion(nextIndex, fromSummary=false) {
+    index=nextIndex;
+    reviewing=fromSummary;
+    render(true);
+  }
+  function render(focus=false) {
     const task=experiment.cases[index];
+    const showSummary=reviewing||index===indices.length-1;
     const model=mathModels[experiment.kind]?.(task);
     const prompt=model?.prompt??(experiment.kind==='budget'
       ? `You have ¥${task.budget}. Buy the ${task.items[task.required][0]} and save at least ¥${task.saving}. 也可以加选其他商品，记得留够储蓄。`
@@ -418,23 +443,41 @@ export function mountTextbookLab(root, experiment) {
     root.innerHTML=`<section class="panel exercise textbook-lab">
       <p class="meta">任务 ${index+1} / ${experiment.cases.length}</p>
       <h2 class="prompt" tabindex="-1">${escapeLab(prompt)}</h2><div class="lab-workspace"></div>
-      <div class="actions"><button type="button" class="button primary" data-action="check">检查</button><button type="button" class="button" data-action="hint">提示</button><button type="button" class="button" data-action="reset">重来</button><button type="button" class="button" data-action="next">下一题</button></div>
-      <div class="feedback" role="status"></div></section>`;
+      <div class="actions"><button type="button" class="button primary" data-action="check">检查</button><button type="button" class="button" data-action="hint">提示</button><button type="button" class="button" data-action="reset">重来</button><button type="button" class="button" data-action="next">${showSummary?'查看结果':'下一题'}</button></div>
+      <div class="feedback" role="status"></div><details class="result practice-reference" hidden><summary>查看参考解析</summary></details></section>`;
     const workspace=root.querySelector('.lab-workspace');
     const status=root.querySelector('.feedback');
     const checkButton=root.querySelector('[data-action="check"]');
-    const feedback=(message,tone='')=>{status.textContent=message;status.className=`feedback ${tone}`;};
+    const reference=root.querySelector('.practice-reference');
+    const feedback=(message,tone='')=>{
+      status.textContent=message;status.className=`feedback ${tone}`;
+      if(!message) {reference.hidden=true;reference.open=false;}
+    };
     const activity = model ? modelActivity(workspace,model,feedback,checkButton)
       : experiment.kind==='budget' ? budgetActivity(workspace,task,feedback,checkButton)
       : cardsActivity(workspace,task,feedback,checkButton);
-    const rerender = () => {render();root.querySelector('.prompt').focus();};
+    const explanation=document.createElement('p');
+    explanation.textContent=activity.explain;
+    reference.append(explanation);
     checkButton.addEventListener('click',()=>{
-      if(activity.check()) feedback(`做对了！${activity.explain}`,'good');
-      else feedback(`再试一试。${activity.hint}`,'bad');
+      const correct=activity.check();
+      const result=correct?'correct':'incorrect';
+      practice.record(index,result);
+      const saved=saveLabResult(id,index,result);
+      const message=correct?`做对了！${activity.explain}`:`再试一试。${activity.hint}`;
+      feedback(`${message}${saved?'':' 浏览器无法保存本题记录。'}`,correct?'good':'bad');
+      reference.hidden=correct;
+      reference.open=false;
     });
     root.querySelector('[data-action="hint"]').addEventListener('click',()=>feedback(activity.hint));
-    root.querySelector('[data-action="reset"]').addEventListener('click',rerender);
-    root.querySelector('[data-action="next"]').addEventListener('click',()=>{index=(index+1)%experiment.cases.length;rerender();});
+    root.querySelector('[data-action="reset"]').addEventListener('click',()=>render(true));
+    root.querySelector('[data-action="next"]').addEventListener('click',()=>{
+      if(showSummary) {
+        root.innerHTML='<section class="panel exercise"></section>';
+        practice.showSummary(root.firstElementChild,indices,openQuestion);
+      } else openQuestion(index+1);
+    });
+    if(focus) root.querySelector('.prompt').focus();
   }
   render();
 }

@@ -25,7 +25,8 @@ export const lessonExperiments = {
           2,
           3
         ],
-        "explanation": "上下看高度，前后左右要先说清是谁在看、面向哪里。"
+        "explanation": "上下看高度，前后左右要先说清是谁在看、面向哪里。",
+        "hint": "每看一张卡，先说出是和谁比，再想要比较高低，还是要看自己朝哪边。"
       },
       {
         "kind": "choice",
@@ -36,7 +37,8 @@ export const lessonExperiments = {
           "上面"
         ],
         "answer": 1,
-        "explanation": "人转身后，左右随人的朝向交换，书柜本身没有移动。"
+        "explanation": "人转身后，左右随人的朝向交换，书柜本身没有移动。",
+        "hint": "可以在房间里试一试。先找一件在左手边的物品，原地转身，再看看它靠近哪只手。"
       }
     ],
     "subject": "math",
@@ -189,7 +191,8 @@ export const lessonExperiments = {
         ],
         "answer": 2,
         "explanation": "一一配对后多 1 根萝卜，所以兔的只数比萝卜根数少，4＜5。",
-        "context": "兔：● ● ● ●\n萝卜：◆ ◆ ◆ ◆ ◆"
+        "context": "兔：● ● ● ●\n萝卜：◆ ◆ ◆ ◆ ◆",
+        "hint": "把上下一对一对连起来。看看哪一排还有没连上的，比较号的开口朝数量较多的一边。"
       },
       {
         "kind": "choice",
@@ -200,7 +203,8 @@ export const lessonExperiments = {
           "5＞3"
         ],
         "answer": 2,
-        "explanation": "配成 3 对后还有 2 个杯子，所以 5＞3。"
+        "explanation": "配成 3 对后还有 2 个杯子，所以 5＞3。",
+        "hint": "画出杯子和杯垫，每个杯子连一个垫。看哪一种先用完。"
       }
     ],
     "subject": "math",
@@ -8475,8 +8479,8 @@ export const lessonExperiments = {
     "tasks": [
       {
         "kind": "classify",
-        "prompt": "观察字形、用途或上下文，把卡片放入对应组。",
-        "context": "先认读每张卡，再比较共同的线索。",
+        "prompt": "选一张图卡，把它放到对应的汉字下面。",
+        "context": "先看图的形状，再看看它和哪个字相像。",
         "bins": [
           "日",
           "月",
@@ -8484,18 +8488,25 @@ export const lessonExperiments = {
           "川"
         ],
         "tiles": [
-          "一轮太阳",
-          "弯弯的月牙",
           "三个相连的山峰",
-          "三股向前流的水"
+          "弯弯的月牙",
+          "三道弯弯的水流",
+          "一轮太阳"
         ],
         "targets": [
-          0,
-          1,
           2,
-          3
+          1,
+          3,
+          0
         ],
-        "explanation": "古人把太阳、月牙、山峰和流水画成简化的形状，后来形成对应的字。"
+        "explanation": "太阳配「日」，月牙配「月」，山峰配「山」，水流配「川」。古人用简化的形状记录看见的事物。",
+        "tilePictures": [
+          "mountain",
+          "moon",
+          "river",
+          "sun"
+        ],
+        "hint": "先挑一张图，用手指描出它的轮廓或线条，再去找形状相像的字。"
       }
     ],
     "subject": "chinese",
@@ -26714,6 +26725,7 @@ export const lessonExperiments = {
           "hello"
         ],
         "listen": "hello",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：hello（你好）。",
         "lang": "en-US"
       },
@@ -26725,6 +26737,7 @@ export const lessonExperiments = {
           "smile"
         ],
         "listen": "smile",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：smile（微笑）。",
         "lang": "en-US"
       },
@@ -26736,6 +26749,7 @@ export const lessonExperiments = {
           "friend"
         ],
         "listen": "friend",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：friend（朋友）。",
         "lang": "en-US"
       }
@@ -26765,6 +26779,7 @@ export const lessonExperiments = {
         "answer": 1,
         "explanation": "单词 apple 的开头是 A。字母名和它在单词中的发音可以不同。",
         "listen": "apple",
+        "hint": "重听单词，只听开头的第一个音。再想想哪个选项在单词开头能发这个音。",
         "lang": "en-US"
       },
       {
@@ -26779,6 +26794,7 @@ export const lessonExperiments = {
         "answer": 0,
         "explanation": "单词 book 的开头是 B。字母名和它在单词中的发音可以不同。",
         "listen": "book",
+        "hint": "重听单词，只听开头的第一个音。再想想哪个选项在单词开头能发这个音。",
         "lang": "en-US"
       },
       {
@@ -26793,6 +26809,7 @@ export const lessonExperiments = {
         "answer": 3,
         "explanation": "单词 cat 的开头是 C。字母名和它在单词中的发音可以不同。",
         "listen": "cat",
+        "hint": "重听单词，只听开头的第一个音。再想想哪个选项在单词开头能发这个音。",
         "lang": "en-US"
       },
       {
@@ -26807,6 +26824,7 @@ export const lessonExperiments = {
         "answer": 2,
         "explanation": "单词 dog 的开头是 D。字母名和它在单词中的发音可以不同。",
         "listen": "dog",
+        "hint": "重听单词，只听开头的第一个音。再想想哪个选项在单词开头能发这个音。",
         "lang": "en-US"
       }
     ],
@@ -26894,6 +26912,7 @@ export const lessonExperiments = {
           "mother"
         ],
         "listen": "mother",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：mother（母亲）。",
         "lang": "en-US"
       },
@@ -26905,6 +26924,7 @@ export const lessonExperiments = {
           "brother"
         ],
         "listen": "brother",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：brother（兄弟）。",
         "lang": "en-US"
       },
@@ -26916,6 +26936,7 @@ export const lessonExperiments = {
           "grandma"
         ],
         "listen": "grandma",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：grandma（奶奶或外婆）。",
         "lang": "en-US"
       }
@@ -26945,6 +26966,7 @@ export const lessonExperiments = {
         "answer": 3,
         "explanation": "单词 egg 的开头是 E。字母名和它在单词中的发音可以不同。",
         "listen": "egg",
+        "hint": "重听单词，只听开头的第一个音。再想想哪个选项在单词开头能发这个音。",
         "lang": "en-US"
       },
       {
@@ -26959,6 +26981,7 @@ export const lessonExperiments = {
         "answer": 2,
         "explanation": "单词 fish 的开头是 F。字母名和它在单词中的发音可以不同。",
         "listen": "fish",
+        "hint": "重听单词，只听开头的第一个音。再想想哪个选项在单词开头能发这个音。",
         "lang": "en-US"
       },
       {
@@ -26973,6 +26996,7 @@ export const lessonExperiments = {
         "answer": 1,
         "explanation": "单词 goat 的开头是 G。字母名和它在单词中的发音可以不同。",
         "listen": "goat",
+        "hint": "重听单词，只听开头的第一个音。再想想哪个选项在单词开头能发这个音。",
         "lang": "en-US"
       },
       {
@@ -26987,6 +27011,7 @@ export const lessonExperiments = {
         "answer": 0,
         "explanation": "单词 hat 的开头是 H。字母名和它在单词中的发音可以不同。",
         "listen": "hat",
+        "hint": "重听单词，只听开头的第一个音。再想想哪个选项在单词开头能发这个音。",
         "lang": "en-US"
       }
     ],
@@ -27112,6 +27137,7 @@ export const lessonExperiments = {
           "rabbit"
         ],
         "listen": "rabbit",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：rabbit（兔子）。",
         "lang": "en-US"
       },
@@ -27123,6 +27149,7 @@ export const lessonExperiments = {
           "tiger"
         ],
         "listen": "tiger",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：tiger（老虎）。",
         "lang": "en-US"
       },
@@ -27134,6 +27161,7 @@ export const lessonExperiments = {
           "tail"
         ],
         "listen": "tail",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：tail（尾巴）。",
         "lang": "en-US"
       }
@@ -27163,6 +27191,7 @@ export const lessonExperiments = {
         "answer": 1,
         "explanation": "单词 ink 的开头是 I。字母名和它在单词中的发音可以不同。",
         "listen": "ink",
+        "hint": "重听单词，只听开头的第一个音。再想想哪个选项在单词开头能发这个音。",
         "lang": "en-US"
       },
       {
@@ -27177,6 +27206,7 @@ export const lessonExperiments = {
         "answer": 0,
         "explanation": "单词 jam 的开头是 J。字母名和它在单词中的发音可以不同。",
         "listen": "jam",
+        "hint": "重听单词，只听开头的第一个音。再想想哪个选项在单词开头能发这个音。",
         "lang": "en-US"
       },
       {
@@ -27191,6 +27221,7 @@ export const lessonExperiments = {
         "answer": 3,
         "explanation": "单词 kite 的开头是 K。字母名和它在单词中的发音可以不同。",
         "listen": "kite",
+        "hint": "重听单词，只听开头的第一个音。再想想哪个选项在单词开头能发这个音。",
         "lang": "en-US"
       },
       {
@@ -27205,6 +27236,7 @@ export const lessonExperiments = {
         "answer": 2,
         "explanation": "单词 leg 的开头是 L。字母名和它在单词中的发音可以不同。",
         "listen": "leg",
+        "hint": "重听单词，只听开头的第一个音。再想想哪个选项在单词开头能发这个音。",
         "lang": "en-US"
       }
     ],
@@ -27330,6 +27362,7 @@ export const lessonExperiments = {
           "apple"
         ],
         "listen": "apple",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：apple（苹果）。",
         "lang": "en-US"
       },
@@ -27341,6 +27374,7 @@ export const lessonExperiments = {
           "water"
         ],
         "listen": "water",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：water（水）。",
         "lang": "en-US"
       },
@@ -27352,6 +27386,7 @@ export const lessonExperiments = {
           "sunlight"
         ],
         "listen": "sunlight",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：sunlight（阳光）。",
         "lang": "en-US"
       }
@@ -27381,6 +27416,7 @@ export const lessonExperiments = {
         "answer": 3,
         "explanation": "单词 milk 的开头是 M。字母名和它在单词中的发音可以不同。",
         "listen": "milk",
+        "hint": "重听单词，只听开头的第一个音。再想想哪个选项在单词开头能发这个音。",
         "lang": "en-US"
       },
       {
@@ -27395,6 +27431,7 @@ export const lessonExperiments = {
         "answer": 2,
         "explanation": "单词 nest 的开头是 N。字母名和它在单词中的发音可以不同。",
         "listen": "nest",
+        "hint": "重听单词，只听开头的第一个音。再想想哪个选项在单词开头能发这个音。",
         "lang": "en-US"
       },
       {
@@ -27409,6 +27446,7 @@ export const lessonExperiments = {
         "answer": 1,
         "explanation": "单词 orange 的开头是 O。字母名和它在单词中的发音可以不同。",
         "listen": "orange",
+        "hint": "重听单词，只听开头的第一个音。再想想哪个选项在单词开头能发这个音。",
         "lang": "en-US"
       },
       {
@@ -27423,6 +27461,7 @@ export const lessonExperiments = {
         "answer": 0,
         "explanation": "单词 pear 的开头是 P。字母名和它在单词中的发音可以不同。",
         "listen": "pear",
+        "hint": "重听单词，只听开头的第一个音。再想想哪个选项在单词开头能发这个音。",
         "lang": "en-US"
       }
     ],
@@ -27548,6 +27587,7 @@ export const lessonExperiments = {
           "red"
         ],
         "listen": "red",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：red（红色）。",
         "lang": "en-US"
       },
@@ -27559,6 +27599,7 @@ export const lessonExperiments = {
           "yellow"
         ],
         "listen": "yellow",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：yellow（黄色）。",
         "lang": "en-US"
       },
@@ -27570,6 +27611,7 @@ export const lessonExperiments = {
           "green"
         ],
         "listen": "green",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：green（绿色）。",
         "lang": "en-US"
       }
@@ -27599,6 +27641,7 @@ export const lessonExperiments = {
         "answer": 1,
         "explanation": "单词 queen 的开头是 Q。字母名和它在单词中的发音可以不同。",
         "listen": "queen",
+        "hint": "重听单词，只听开头的第一个音。再想想哪个选项在单词开头能发这个音。",
         "lang": "en-US"
       },
       {
@@ -27613,6 +27656,7 @@ export const lessonExperiments = {
         "answer": 0,
         "explanation": "单词 red 的开头是 R。字母名和它在单词中的发音可以不同。",
         "listen": "red",
+        "hint": "重听单词，只听开头的第一个音。再想想哪个选项在单词开头能发这个音。",
         "lang": "en-US"
       },
       {
@@ -27627,6 +27671,7 @@ export const lessonExperiments = {
         "answer": 3,
         "explanation": "单词 sun 的开头是 S。字母名和它在单词中的发音可以不同。",
         "listen": "sun",
+        "hint": "重听单词，只听开头的第一个音。再想想哪个选项在单词开头能发这个音。",
         "lang": "en-US"
       },
       {
@@ -27641,6 +27686,7 @@ export const lessonExperiments = {
         "answer": 2,
         "explanation": "单词 ten 的开头是 T。字母名和它在单词中的发音可以不同。",
         "listen": "ten",
+        "hint": "重听单词，只听开头的第一个音。再想想哪个选项在单词开头能发这个音。",
         "lang": "en-US"
       }
     ],
@@ -27766,6 +27812,7 @@ export const lessonExperiments = {
           "three"
         ],
         "listen": "three",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：three（三）。",
         "lang": "en-US"
       },
@@ -27777,6 +27824,7 @@ export const lessonExperiments = {
           "seven"
         ],
         "listen": "seven",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：seven（七）。",
         "lang": "en-US"
       },
@@ -27788,6 +27836,7 @@ export const lessonExperiments = {
           "ten"
         ],
         "listen": "ten",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：ten（十）。",
         "lang": "en-US"
       }
@@ -27817,6 +27866,7 @@ export const lessonExperiments = {
         "answer": 3,
         "explanation": "单词 up 的开头是 U。字母名和它在单词中的发音可以不同。",
         "listen": "up",
+        "hint": "重听单词，只听开头的第一个音。再想想哪个选项在单词开头能发这个音。",
         "lang": "en-US"
       },
       {
@@ -27831,6 +27881,7 @@ export const lessonExperiments = {
         "answer": 2,
         "explanation": "单词 vest 的开头是 V。字母名和它在单词中的发音可以不同。",
         "listen": "vest",
+        "hint": "重听单词，只听开头的第一个音。再想想哪个选项在单词开头能发这个音。",
         "lang": "en-US"
       },
       {
@@ -27845,6 +27896,7 @@ export const lessonExperiments = {
         "answer": 1,
         "explanation": "单词 water 的开头是 W。字母名和它在单词中的发音可以不同。",
         "listen": "water",
+        "hint": "重听单词，只听开头的第一个音。再想想哪个选项在单词开头能发这个音。",
         "lang": "en-US"
       },
       {
@@ -27859,6 +27911,7 @@ export const lessonExperiments = {
         "answer": 0,
         "explanation": "单词 yellow 的开头是 Y。字母名和它在单词中的发音可以不同。",
         "listen": "yellow",
+        "hint": "重听单词，只听开头的第一个音。再想想哪个选项在单词开头能发这个音。",
         "lang": "en-US"
       },
       {
@@ -27873,6 +27926,7 @@ export const lessonExperiments = {
         "answer": 3,
         "explanation": "单词 zebra 的开头是 Z。字母名和它在单词中的发音可以不同。",
         "listen": "zebra",
+        "hint": "重听单词，只听开头的第一个音。再想想哪个选项在单词开头能发这个音。",
         "lang": "en-US"
       },
       {
@@ -28114,6 +28168,7 @@ export const lessonExperiments = {
           "China"
         ],
         "listen": "China",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：China（中国）。",
         "lang": "en-US"
       },
@@ -28125,6 +28180,7 @@ export const lessonExperiments = {
           "Canada"
         ],
         "listen": "Canada",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：Canada（加拿大）。",
         "lang": "en-US"
       },
@@ -28136,6 +28192,7 @@ export const lessonExperiments = {
           "teacher"
         ],
         "listen": "teacher",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：teacher（老师）。",
         "lang": "en-US"
       }
@@ -28166,6 +28223,7 @@ export const lessonExperiments = {
         "explanation": "拼成 cake。a-e 在 cake 中表示 /eɪ/。",
         "context": "c_k_",
         "listen": "cake",
+        "hint": "重听元音的声音。试着把几个选项放进空格，读一读哪一个和音频一样。",
         "lang": "en-US"
       },
       {
@@ -28181,6 +28239,7 @@ export const lessonExperiments = {
         "explanation": "拼成 name。name 和 cake 有同样的 /eɪ/ 音。",
         "context": "n_m_",
         "listen": "name",
+        "hint": "重听元音的声音。试着把几个选项放进空格，读一读哪一个和音频一样。",
         "lang": "en-US"
       }
     ],
@@ -28306,6 +28365,7 @@ export const lessonExperiments = {
           "happy"
         ],
         "listen": "happy",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：happy（高兴）。",
         "lang": "en-US"
       },
@@ -28317,6 +28377,7 @@ export const lessonExperiments = {
           "eyes"
         ],
         "listen": "eyes",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：eyes（眼睛）。",
         "lang": "en-US"
       },
@@ -28328,6 +28389,7 @@ export const lessonExperiments = {
           "tall"
         ],
         "listen": "tall",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：tall（高的）。",
         "lang": "en-US"
       }
@@ -28495,6 +28557,7 @@ export const lessonExperiments = {
           "pencil"
         ],
         "listen": "pencil",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：pencil（铅笔）。",
         "lang": "en-US"
       },
@@ -28506,6 +28569,7 @@ export const lessonExperiments = {
           "listen"
         ],
         "listen": "listen",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：listen（听）。",
         "lang": "en-US"
       },
@@ -28517,6 +28581,7 @@ export const lessonExperiments = {
           "ruler"
         ],
         "listen": "ruler",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：ruler（直尺）。",
         "lang": "en-US"
       }
@@ -28547,6 +28612,7 @@ export const lessonExperiments = {
         "explanation": "拼成 kite。i-e 在 kite 中表示 /aɪ/。",
         "context": "k_t_",
         "listen": "kite",
+        "hint": "重听元音的声音。试着把几个选项放进空格，读一读哪一个和音频一样。",
         "lang": "en-US"
       },
       {
@@ -28562,6 +28628,7 @@ export const lessonExperiments = {
         "explanation": "拼成 time。time 的元音与 kite 相同。",
         "context": "t_m_",
         "listen": "time",
+        "hint": "重听元音的声音。试着把几个选项放进空格，读一读哪一个和音频一样。",
         "lang": "en-US"
       }
     ],
@@ -28687,6 +28754,7 @@ export const lessonExperiments = {
           "bread"
         ],
         "listen": "bread",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：bread（面包）。",
         "lang": "en-US"
       },
@@ -28698,6 +28766,7 @@ export const lessonExperiments = {
           "milk"
         ],
         "listen": "milk",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：milk（牛奶）。",
         "lang": "en-US"
       },
@@ -28709,6 +28778,7 @@ export const lessonExperiments = {
           "breakfast"
         ],
         "listen": "breakfast",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：breakfast（早饭）。",
         "lang": "en-US"
       }
@@ -28739,6 +28809,7 @@ export const lessonExperiments = {
         "explanation": "拼成 home。o-e 在 home 中表示 /oʊ/。",
         "context": "h_m_",
         "listen": "home",
+        "hint": "重听元音的声音。试着把几个选项放进空格，读一读哪一个和音频一样。",
         "lang": "en-US"
       },
       {
@@ -28754,6 +28825,7 @@ export const lessonExperiments = {
         "explanation": "拼成 nose。读 nose 时 o-e 合起来表示 /oʊ/。",
         "context": "n_s_",
         "listen": "nose",
+        "hint": "重听元音的声音。试着把几个选项放进空格，读一读哪一个和音频一样。",
         "lang": "en-US"
       }
     ],
@@ -28879,6 +28951,7 @@ export const lessonExperiments = {
           "doll"
         ],
         "listen": "doll",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：doll（玩偶）。",
         "lang": "en-US"
       },
@@ -28890,6 +28963,7 @@ export const lessonExperiments = {
           "under"
         ],
         "listen": "under",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：under（在下面）。",
         "lang": "en-US"
       },
@@ -28901,6 +28975,7 @@ export const lessonExperiments = {
           "box"
         ],
         "listen": "box",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：box（盒子）。",
         "lang": "en-US"
       }
@@ -28931,6 +29006,7 @@ export const lessonExperiments = {
         "explanation": "拼成 cube。u-e 在 cube 中表示 /juː/。",
         "context": "c_b_",
         "listen": "cube",
+        "hint": "重听元音的声音。试着把几个选项放进空格，读一读哪一个和音频一样。",
         "lang": "en-US"
       },
       {
@@ -28946,6 +29022,7 @@ export const lessonExperiments = {
         "explanation": "拼成 tube。tube 的 u-e 在美式发音中常读 /uː/。",
         "context": "t_b_",
         "listen": "tube",
+        "hint": "重听元音的声音。试着把几个选项放进空格，读一读哪一个和音频一样。",
         "lang": "en-US"
       }
     ],
@@ -29033,6 +29110,7 @@ export const lessonExperiments = {
           "twelve"
         ],
         "listen": "twelve",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：twelve（十二）。",
         "lang": "en-US"
       },
@@ -29044,6 +29122,7 @@ export const lessonExperiments = {
           "fifteen"
         ],
         "listen": "fifteen",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：fifteen（十五）。",
         "lang": "en-US"
       },
@@ -29055,6 +29134,7 @@ export const lessonExperiments = {
           "twenty"
         ],
         "listen": "twenty",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：twenty（二十）。",
         "lang": "en-US"
       }
@@ -29324,6 +29404,7 @@ export const lessonExperiments = {
           "sweep"
         ],
         "listen": "sweep",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：sweep（扫地）。",
         "lang": "en-US"
       },
@@ -29335,6 +29416,7 @@ export const lessonExperiments = {
           "wash the dishes"
         ],
         "listen": "wash the dishes",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：wash the dishes（洗碗）。",
         "lang": "en-US"
       },
@@ -29346,6 +29428,7 @@ export const lessonExperiments = {
           "tidy"
         ],
         "listen": "tidy",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：tidy（整理）。",
         "lang": "en-US"
       }
@@ -29513,6 +29596,7 @@ export const lessonExperiments = {
           "kind"
         ],
         "listen": "kind",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：kind（友善的）。",
         "lang": "en-US"
       },
@@ -29524,6 +29608,7 @@ export const lessonExperiments = {
           "quiet"
         ],
         "listen": "quiet",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：quiet（安静的）。",
         "lang": "en-US"
       },
@@ -29535,6 +29620,7 @@ export const lessonExperiments = {
           "draw"
         ],
         "listen": "draw",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：draw（画画）。",
         "lang": "en-US"
       }
@@ -29701,6 +29787,7 @@ export const lessonExperiments = {
           "library"
         ],
         "listen": "library",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：library（图书馆）。",
         "lang": "en-US"
       },
@@ -29712,6 +29799,7 @@ export const lessonExperiments = {
           "park"
         ],
         "listen": "park",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：park（公园）。",
         "lang": "en-US"
       },
@@ -29723,6 +29811,7 @@ export const lessonExperiments = {
           "next to"
         ],
         "listen": "next to",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：next to（在旁边）。",
         "lang": "en-US"
       }
@@ -29853,6 +29942,7 @@ export const lessonExperiments = {
           "worker"
         ],
         "listen": "worker",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：worker（工作人员）。",
         "lang": "en-US"
       },
@@ -29864,6 +29954,7 @@ export const lessonExperiments = {
           "carry"
         ],
         "listen": "carry",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：carry（搬运）。",
         "lang": "en-US"
       },
@@ -29875,6 +29966,7 @@ export const lessonExperiments = {
           "clean"
         ],
         "listen": "clean",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：clean（清洁）。",
         "lang": "en-US"
       }
@@ -30043,6 +30135,7 @@ export const lessonExperiments = {
           "sunny"
         ],
         "listen": "sunny",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：sunny（晴朗的）。",
         "lang": "en-US"
       },
@@ -30054,6 +30147,7 @@ export const lessonExperiments = {
           "cloudy"
         ],
         "listen": "cloudy",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：cloudy（多云的）。",
         "lang": "en-US"
       },
@@ -30065,6 +30159,7 @@ export const lessonExperiments = {
           "rainy"
         ],
         "listen": "rainy",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：rainy（下雨的）。",
         "lang": "en-US"
       }
@@ -30231,6 +30326,7 @@ export const lessonExperiments = {
           "spring"
         ],
         "listen": "spring",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：spring（春天）。",
         "lang": "en-US"
       },
@@ -30242,6 +30338,7 @@ export const lessonExperiments = {
           "jacket"
         ],
         "listen": "jacket",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：jacket（夹克）。",
         "lang": "en-US"
       },
@@ -30253,6 +30350,7 @@ export const lessonExperiments = {
           "winter"
         ],
         "listen": "winter",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：winter（冬天）。",
         "lang": "en-US"
       }
@@ -30522,6 +30620,7 @@ export const lessonExperiments = {
           "raise your hand"
         ],
         "listen": "raise your hand",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：raise your hand（举手）。",
         "lang": "en-US"
       },
@@ -30533,6 +30632,7 @@ export const lessonExperiments = {
           "quiet"
         ],
         "listen": "quiet",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：quiet（安静）。",
         "lang": "en-US"
       },
@@ -30544,6 +30644,7 @@ export const lessonExperiments = {
           "line up"
         ],
         "listen": "line up",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：line up（排队）。",
         "lang": "en-US"
       }
@@ -30711,6 +30812,7 @@ export const lessonExperiments = {
           "homework"
         ],
         "listen": "homework",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：homework（家庭作业）。",
         "lang": "en-US"
       },
@@ -30722,6 +30824,7 @@ export const lessonExperiments = {
           "share"
         ],
         "listen": "share",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：share（分享）。",
         "lang": "en-US"
       },
@@ -30733,6 +30836,7 @@ export const lessonExperiments = {
           "bedtime"
         ],
         "listen": "bedtime",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：bedtime（上床时间）。",
         "lang": "en-US"
       }
@@ -30898,6 +31002,7 @@ export const lessonExperiments = {
           "get up"
         ],
         "listen": "get up",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：get up（起床）。",
         "lang": "en-US"
       },
@@ -30909,6 +31014,7 @@ export const lessonExperiments = {
           "breakfast"
         ],
         "listen": "breakfast",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：breakfast（早餐）。",
         "lang": "en-US"
       },
@@ -30920,6 +31026,7 @@ export const lessonExperiments = {
           "half past"
         ],
         "listen": "half past",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：half past（几点半）。",
         "lang": "en-US"
       }
@@ -31066,6 +31173,7 @@ export const lessonExperiments = {
           "size"
         ],
         "listen": "size",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：size（尺码）。",
         "lang": "en-US"
       },
@@ -31077,6 +31185,7 @@ export const lessonExperiments = {
           "shirt"
         ],
         "listen": "shirt",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：shirt（衬衫）。",
         "lang": "en-US"
       },
@@ -31088,6 +31197,7 @@ export const lessonExperiments = {
           "price"
         ],
         "listen": "price",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：price（价格）。",
         "lang": "en-US"
       }
@@ -31256,6 +31366,7 @@ export const lessonExperiments = {
           "cow"
         ],
         "listen": "cow",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：cow（奶牛）。",
         "lang": "en-US"
       },
@@ -31267,6 +31378,7 @@ export const lessonExperiments = {
           "corn"
         ],
         "listen": "corn",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：corn（玉米）。",
         "lang": "en-US"
       },
@@ -31278,6 +31390,7 @@ export const lessonExperiments = {
           "collect eggs"
         ],
         "listen": "collect eggs",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：collect eggs（捡鸡蛋）。",
         "lang": "en-US"
       }
@@ -31446,6 +31559,7 @@ export const lessonExperiments = {
           "harvest"
         ],
         "listen": "harvest",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：harvest（收获）。",
         "lang": "en-US"
       },
@@ -31457,6 +31571,7 @@ export const lessonExperiments = {
           "truck"
         ],
         "listen": "truck",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：truck（卡车）。",
         "lang": "en-US"
       },
@@ -31468,6 +31583,7 @@ export const lessonExperiments = {
           "wash"
         ],
         "listen": "wash",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：wash（清洗）。",
         "lang": "en-US"
       }
@@ -31744,6 +31860,7 @@ export const lessonExperiments = {
           "outgoing"
         ],
         "listen": "outgoing",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：outgoing（外向的）。",
         "lang": "en-US"
       },
@@ -31755,6 +31872,7 @@ export const lessonExperiments = {
           "quiet"
         ],
         "listen": "quiet",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：quiet（安静的）。",
         "lang": "en-US"
       },
@@ -31766,6 +31884,7 @@ export const lessonExperiments = {
           "hobby"
         ],
         "listen": "hobby",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：hobby（爱好）。",
         "lang": "en-US"
       }
@@ -31934,6 +32053,7 @@ export const lessonExperiments = {
           "worried"
         ],
         "listen": "worried",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：worried（担心的）。",
         "lang": "en-US"
       },
@@ -31945,6 +32065,7 @@ export const lessonExperiments = {
           "excited"
         ],
         "listen": "excited",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：excited（兴奋的）。",
         "lang": "en-US"
       },
@@ -31956,6 +32077,7 @@ export const lessonExperiments = {
           "feel"
         ],
         "listen": "feel",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：feel（感到）。",
         "lang": "en-US"
       }
@@ -32124,6 +32246,7 @@ export const lessonExperiments = {
           "Monday"
         ],
         "listen": "Monday",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：Monday（星期一）。",
         "lang": "en-US"
       },
@@ -32135,6 +32258,7 @@ export const lessonExperiments = {
           "practise"
         ],
         "listen": "practise",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：practise（练习）。",
         "lang": "en-US"
       },
@@ -32146,6 +32270,7 @@ export const lessonExperiments = {
           "after school"
         ],
         "listen": "after school",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：after school（放学后）。",
         "lang": "en-US"
       }
@@ -32314,6 +32439,7 @@ export const lessonExperiments = {
           "exercise"
         ],
         "listen": "exercise",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：exercise（锻炼）。",
         "lang": "en-US"
       },
@@ -32325,6 +32451,7 @@ export const lessonExperiments = {
           "brush your teeth"
         ],
         "listen": "brush your teeth",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：brush your teeth（刷牙）。",
         "lang": "en-US"
       },
@@ -32336,6 +32463,7 @@ export const lessonExperiments = {
           "sleep"
         ],
         "listen": "sleep",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：sleep（睡觉）。",
         "lang": "en-US"
       }
@@ -32477,6 +32605,7 @@ export const lessonExperiments = {
           "sweet"
         ],
         "listen": "sweet",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：sweet（甜的）。",
         "lang": "en-US"
       },
@@ -32488,6 +32617,7 @@ export const lessonExperiments = {
           "meal"
         ],
         "listen": "meal",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：meal（一餐）。",
         "lang": "en-US"
       },
@@ -32499,6 +32629,7 @@ export const lessonExperiments = {
           "vegetables"
         ],
         "listen": "vegetables",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：vegetables（蔬菜）。",
         "lang": "en-US"
       }
@@ -32667,6 +32798,7 @@ export const lessonExperiments = {
           "river"
         ],
         "listen": "river",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：river（河流）。",
         "lang": "en-US"
       },
@@ -32678,6 +32810,7 @@ export const lessonExperiments = {
           "forest"
         ],
         "listen": "forest",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：forest（森林）。",
         "lang": "en-US"
       },
@@ -32689,6 +32822,7 @@ export const lessonExperiments = {
           "path"
         ],
         "listen": "path",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：path（小路）。",
         "lang": "en-US"
       }
@@ -32960,6 +33094,7 @@ export const lessonExperiments = {
           "safety"
         ],
         "listen": "safety",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：safety（安全）。",
         "lang": "en-US"
       },
@@ -32971,6 +33106,7 @@ export const lessonExperiments = {
           "sign"
         ],
         "listen": "sign",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：sign（标志）。",
         "lang": "en-US"
       },
@@ -32982,6 +33118,7 @@ export const lessonExperiments = {
           "keep left"
         ],
         "listen": "keep left",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：keep left（靠左走）。",
         "lang": "en-US"
       }
@@ -33148,6 +33285,7 @@ export const lessonExperiments = {
           "station"
         ],
         "listen": "station",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：station（车站）。",
         "lang": "en-US"
       },
@@ -33159,6 +33297,7 @@ export const lessonExperiments = {
           "crossing"
         ],
         "listen": "crossing",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：crossing（路口）。",
         "lang": "en-US"
       },
@@ -33170,6 +33309,7 @@ export const lessonExperiments = {
           "turn left"
         ],
         "listen": "turn left",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：turn left（左转）。",
         "lang": "en-US"
       }
@@ -33337,6 +33477,7 @@ export const lessonExperiments = {
           "March"
         ],
         "listen": "March",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：March（三月）。",
         "lang": "en-US"
       },
@@ -33348,6 +33489,7 @@ export const lessonExperiments = {
           "July"
         ],
         "listen": "July",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：July（七月）。",
         "lang": "en-US"
       },
@@ -33359,6 +33501,7 @@ export const lessonExperiments = {
           "snowy"
         ],
         "listen": "snowy",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：snowy（下雪的）。",
         "lang": "en-US"
       }
@@ -33525,6 +33668,7 @@ export const lessonExperiments = {
           "hometown"
         ],
         "listen": "hometown",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：hometown（家乡）。",
         "lang": "en-US"
       },
@@ -33536,6 +33680,7 @@ export const lessonExperiments = {
           "bridge"
         ],
         "listen": "bridge",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：bridge（桥）。",
         "lang": "en-US"
       },
@@ -33547,6 +33692,7 @@ export const lessonExperiments = {
           "local"
         ],
         "listen": "local",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：local（当地的）。",
         "lang": "en-US"
       }
@@ -33714,6 +33860,7 @@ export const lessonExperiments = {
           "railway"
         ],
         "listen": "railway",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：railway（铁路）。",
         "lang": "en-US"
       },
@@ -33725,6 +33872,7 @@ export const lessonExperiments = {
           "by bus"
         ],
         "listen": "by bus",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：by bus（乘公车）。",
         "lang": "en-US"
       },
@@ -33736,6 +33884,7 @@ export const lessonExperiments = {
           "on foot"
         ],
         "listen": "on foot",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：on foot（步行）。",
         "lang": "en-US"
       }
@@ -33902,6 +34051,7 @@ export const lessonExperiments = {
           "pack"
         ],
         "listen": "pack",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：pack（打包）。",
         "lang": "en-US"
       },
@@ -33913,6 +34063,7 @@ export const lessonExperiments = {
           "suitcase"
         ],
         "listen": "suitcase",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：suitcase（旅行箱）。",
         "lang": "en-US"
       },
@@ -33924,6 +34075,7 @@ export const lessonExperiments = {
           "museum"
         ],
         "listen": "museum",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：museum（博物馆）。",
         "lang": "en-US"
       }
@@ -34155,6 +34307,7 @@ export const lessonExperiments = {
           "landmark"
         ],
         "listen": "landmark",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：landmark（地标）。",
         "lang": "en-US"
       },
@@ -34166,6 +34319,7 @@ export const lessonExperiments = {
           "mountain"
         ],
         "listen": "mountain",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：mountain（山）。",
         "lang": "en-US"
       },
@@ -34177,6 +34331,7 @@ export const lessonExperiments = {
           "waterfall"
         ],
         "listen": "waterfall",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：waterfall（瀑布）。",
         "lang": "en-US"
       }
@@ -34343,6 +34498,7 @@ export const lessonExperiments = {
           "invitation"
         ],
         "listen": "invitation",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：invitation（邀请）。",
         "lang": "en-US"
       },
@@ -34354,6 +34510,7 @@ export const lessonExperiments = {
           "host"
         ],
         "listen": "host",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：host（主人）。",
         "lang": "en-US"
       },
@@ -34365,6 +34522,7 @@ export const lessonExperiments = {
           "celebrate"
         ],
         "listen": "celebrate",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：celebrate（庆祝）。",
         "lang": "en-US"
       }
@@ -34531,6 +34689,7 @@ export const lessonExperiments = {
           "tired"
         ],
         "listen": "tired",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：tired（疲倦的）。",
         "lang": "en-US"
       },
@@ -34542,6 +34701,7 @@ export const lessonExperiments = {
           "rest"
         ],
         "listen": "rest",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：rest（休息）。",
         "lang": "en-US"
       },
@@ -34553,6 +34713,7 @@ export const lessonExperiments = {
           "headache"
         ],
         "listen": "headache",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：headache（头痛）。",
         "lang": "en-US"
       }
@@ -34719,6 +34880,7 @@ export const lessonExperiments = {
           "budget"
         ],
         "listen": "budget",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：budget（预算）。",
         "lang": "en-US"
       },
@@ -34730,6 +34892,7 @@ export const lessonExperiments = {
           "save"
         ],
         "listen": "save",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：save（储蓄）。",
         "lang": "en-US"
       },
@@ -34741,6 +34904,7 @@ export const lessonExperiments = {
           "spend"
         ],
         "listen": "spend",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：spend（花费）。",
         "lang": "en-US"
       }
@@ -34869,6 +35033,7 @@ export const lessonExperiments = {
           "planet"
         ],
         "listen": "planet",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：planet（行星）。",
         "lang": "en-US"
       },
@@ -34880,6 +35045,7 @@ export const lessonExperiments = {
           "moon"
         ],
         "listen": "moon",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：moon（月亮）。",
         "lang": "en-US"
       },
@@ -34891,6 +35057,7 @@ export const lessonExperiments = {
           "spacecraft"
         ],
         "listen": "spacecraft",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：spacecraft（航天器）。",
         "lang": "en-US"
       }
@@ -35057,6 +35224,7 @@ export const lessonExperiments = {
           "energy"
         ],
         "listen": "energy",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：energy（能源）。",
         "lang": "en-US"
       },
@@ -35068,6 +35236,7 @@ export const lessonExperiments = {
           "switch off"
         ],
         "listen": "switch off",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：switch off（关掉）。",
         "lang": "en-US"
       },
@@ -35079,6 +35248,7 @@ export const lessonExperiments = {
           "reuse"
         ],
         "listen": "reuse",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：reuse（再利用）。",
         "lang": "en-US"
       }
@@ -35348,6 +35518,7 @@ export const lessonExperiments = {
           "camp"
         ],
         "listen": "camp",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：camp（营地）。",
         "lang": "en-US"
       },
@@ -35359,6 +35530,7 @@ export const lessonExperiments = {
           "language"
         ],
         "listen": "language",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：language（语言）。",
         "lang": "en-US"
       },
@@ -35370,6 +35542,7 @@ export const lessonExperiments = {
           "teamwork"
         ],
         "listen": "teamwork",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：teamwork（团队合作）。",
         "lang": "en-US"
       }
@@ -35536,6 +35709,7 @@ export const lessonExperiments = {
           "tradition"
         ],
         "listen": "tradition",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：tradition（传统）。",
         "lang": "en-US"
       },
@@ -35547,6 +35721,7 @@ export const lessonExperiments = {
           "festival"
         ],
         "listen": "festival",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：festival（节日）。",
         "lang": "en-US"
       },
@@ -35558,6 +35733,7 @@ export const lessonExperiments = {
           "lantern"
         ],
         "listen": "lantern",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：lantern（灯笼）。",
         "lang": "en-US"
       }
@@ -35724,6 +35900,7 @@ export const lessonExperiments = {
           "in the past"
         ],
         "listen": "in the past",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：in the past（过去）。",
         "lang": "en-US"
       },
@@ -35735,6 +35912,7 @@ export const lessonExperiments = {
           "factory"
         ],
         "listen": "factory",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：factory（工厂）。",
         "lang": "en-US"
       },
@@ -35746,6 +35924,7 @@ export const lessonExperiments = {
           "change"
         ],
         "listen": "change",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：change（变化）。",
         "lang": "en-US"
       }
@@ -35887,6 +36066,7 @@ export const lessonExperiments = {
           "invention"
         ],
         "listen": "invention",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：invention（发明）。",
         "lang": "en-US"
       },
@@ -35898,6 +36078,7 @@ export const lessonExperiments = {
           "tool"
         ],
         "listen": "tool",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：tool（工具）。",
         "lang": "en-US"
       },
@@ -35909,6 +36090,7 @@ export const lessonExperiments = {
           "inventor"
         ],
         "listen": "inventor",
+        "hint": "重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。",
         "explanation": "参考拼写：inventor（发明者）。",
         "lang": "en-US"
       }

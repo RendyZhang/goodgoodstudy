@@ -5,17 +5,20 @@ function choose(prompt,correct,wrong,explanation,details={}) {
 }
 
 function spell(word,meaning) {
-  return {kind:'input',prompt:'听音后，按英文拼写。',context:`意思：${meaning}`,answers:[word],listen:word,explanation:`参考拼写：${word}（${meaning}）。`,...audio};
+  return {kind:'input',prompt:'听音后，按英文拼写。',context:`意思：${meaning}`,answers:[word],listen:word,
+    hint:'重听单词。先写下你能辨认的开头和结尾，再根据声音检查中间的字母。',explanation:`参考拼写：${word}（${meaning}）。`,...audio};
 }
 
 function initialSounds(words,letters) {
   return words.map((word,i)=>choose('听这个词，选出开头的字母。',letters[i],letters.filter((_,j)=>j!==i).slice(0,3),
-    `单词 ${word} 的开头是 ${letters[i]}。字母名和它在单词中的发音可以不同。`,{listen:word,...audio}));
+    `单词 ${word} 的开头是 ${letters[i]}。字母名和它在单词中的发音可以不同。`,
+    {listen:word,hint:'重听单词，只听开头的第一个音。再想想哪个选项在单词开头能发这个音。',...audio}));
 }
 
 function silentE(stem,word,correct,rule) {
   const wrong=['a-e','i-e','o-e','u-e'].filter(value=>value!==correct);
-  return choose('听音后，选择要依次填入两个空格的字母。',correct,wrong,`拼成 ${word}。${rule}`,{context:stem,listen:word,...audio});
+  return choose('听音后，选择要依次填入两个空格的字母。',correct,wrong,`拼成 ${word}。${rule}`,
+    {context:stem,listen:word,hint:'重听元音的声音。试着把几个选项放进空格，读一读哪一个和音频一样。',...audio});
 }
 
 function wordSound(word,prompt,correct,wrong,explanation) {
