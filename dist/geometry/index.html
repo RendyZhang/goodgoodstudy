@@ -143,6 +143,9 @@ dialog p,dialog li{line-height:1.6;color:var(--muted)}
 .answer-dock .error{color:#a52f3f}
 body:has(.answer-dock) #toast{bottom:84px}
 .platform-return{align-self:center;color:#11695f;font-size:13px;font-weight:750;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.step-strip{list-style:none;margin:-8px 0 16px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 18px;background:#eef7f5;border:1px solid #cde5df;border-radius:12px}
+.step-strip li{display:flex;align-items:center;gap:7px;font-size:13.5px;color:#274458;line-height:1.4}
+.step-strip b{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--teal);color:#fff;font-size:12px;font-weight:800}
 @media(max-width:370px){.top-actions{gap:4px}.brand{font-size:15px}}
 @media(max-width:620px){
   .answer-dock{flex-wrap:wrap;padding-inline:10px}
@@ -522,7 +525,19 @@ const num=(label,id,value,min,max,step=1)=>`<label class="field">${escape(label)
 const range=(label,id,value,min,max,step=1)=>`<label class="field"><span>${label}</span><input name="${id}" data-input="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${value}"></label>`;
 const check=(label,id,checked)=>`<label class="field check"><input name="${id}" data-input="${id}" type="checkbox" ${checked?'checked':''}>${escape(label)}</label>`;
 const select=(label,id,options,value)=>`<label class="field">${escape(label)}<select name="${id}" data-input="${id}">${options.map(v=>`<option value="${escape(v)}" ${String(v)===String(value)?'selected':''}>${escape(v)}</option>`).join('')}</select></label>`;
-const head=(title,description,actions='')=>`<div class="page-head"><div><h1>${title}</h1><p>${description}</p></div><div class="head-actions">${actions}</div></div>`;
+const pageSteps={
+  '立方体搭建':['在工具栏选「添加 / 删除 / 移动」','点网格或方块面搭建，拖动画布旋转','点上方「操作回放」可重看搭建顺序'],
+  '三视图观察':['拖动左图旋转模型，熟悉立体结构','点击右侧前面 / 左面 / 上面的格子','观察左图中同一视线上的高亮方块'],
+  '三视图反推':['点击右侧三视图格子画出目标形状','点击「开始求解」反推立体摆法','切换「最少 / 最多」对比不同搭法'],
+  '分层与隐藏':['拖动右侧层数滑块逐层拆开模型','拖动画布旋转，查看被遮挡的方块','对照下方统计核对每层方块数量'],
+  '表面涂色':['拖动旋转模型，观察表面与内部方块','在右侧按涂色面数筛选高亮查看','总结不同涂色面数方块的位置规律'],
+  '图形变换':['先点击画布中的图形（或右侧添加图形）','在右侧选变换方式并设格数、角度或对称轴','点击「应用变换」对照原图与新图'],
+  '平面画板':['在上方工具栏选「画多边形 / 画圆 / 切割」','按画布底部提示在方格纸上点击作图','可切回「选择 / 拖动」调整图形并测量'],
+  '七巧板':['点击画布中任意一块七巧板选中它','直接拖动拼块，或点右侧按钮旋转 / 翻面','把七块拼成边长 4 格的完整正方形'],
+  '展开与折叠':['先在上方选一种立体图形或「自画六格」','拖动右侧「折叠进度」滑块或点「播放」','拖动画布旋转，核对折痕与合拢的面'],
+  '面积与体积':['先在上方选一个图形或体积推导主题','拖动右侧滑块调尺寸或「演示进度」','对照下方公式与数值理解推导过程'],
+};
+const head=(title,description,actions='')=>`<div class="page-head"><div><h1>${title}</h1><p>${description}</p></div><div class="head-actions">${actions}</div></div>${pageSteps[title]?`<ol class="step-strip" aria-label="使用步骤">${pageSteps[title].map((step,i)=>`<li><b aria-hidden="true">${i+1}</b><span>${step}</span></li>`).join('')}</ol>`:''}`;
 const card=(title,body)=>`<section class="panel card"><h2>${title}</h2>${body}</section>`;
 const stat=(label,value,unit='')=>`<div class="stat"><strong>${value}</strong><span>${escape(unit||label)}</span>${unit?`<span>· ${escape(label)}</span>`:''}</div>`;
 const rounded=v=>Number(v.toFixed(2));

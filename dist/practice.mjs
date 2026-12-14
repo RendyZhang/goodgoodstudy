@@ -35,6 +35,7 @@ export function createPractice(results = []) {
   const statuses = new Map(results);
   return {
     record(index, status) { statuses.set(index,status); },
+    status(index) { return statuses.get(index) ?? ''; },
     firstUnanswered(indices) { return indices.find(index => !statuses.has(index)); },
     showSummary(root, indices, openQuestion) {
       const correct = indices.filter(index => statuses.get(index)==='correct');
@@ -61,4 +62,18 @@ export function createPractice(results = []) {
       root.querySelector('.prompt').focus();
     },
   };
+}
+
+export function taskProgressBar(indices, currentIndex, getStatus) {
+  const labels = {correct:'已答对',incorrect:'待订正',reviewed:'已完成'};
+  const badges = {correct:'✓',incorrect:'!',reviewed:'✓'};
+  return `<div class="task-progress" role="navigation" aria-label="题目进度">
+    <span class="task-progress-label">第 ${indices.indexOf(currentIndex)+1} / ${indices.length} 题</span>
+    <div class="task-pills">${indices.map((idx,pos)=>{
+      const state=getStatus(idx);
+      const isCurrent=idx===currentIndex;
+      const statusText=labels[state]??'未作答';
+      return `<button type="button" class="task-pill${state?` is-${state}`:''}${isCurrent?' is-current':''}" data-jump-task="${idx}" ${isCurrent?'aria-current="step"':''} aria-label="第 ${pos+1} 题，${statusText}">${pos+1}${state?`<span class="pill-mark" aria-hidden="true">${badges[state]}</span>`:''}</button>`;
+    }).join('')}</div>
+  </div>`;
 }

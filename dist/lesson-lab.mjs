@@ -1,6 +1,6 @@
 import {cardsActivity,mathModels,modelActivity} from './textbook-lab.mjs';
 import {englishAudio} from './data/english-audio.mjs';
-import {createPractice,labResultEntries,readLabResults,requestedPracticeQuestion,saveLabResult} from './practice.mjs';
+import {createPractice,labResultEntries,readLabResults,requestedPracticeQuestion,saveLabResult,taskProgressBar} from './practice.mjs';
 
 const escapeLesson = value => String(value??'').replace(/[&<>"']/g,char=>
   ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -265,6 +265,32 @@ function lessonReference(task) {
   return '';
 }
 
+function lessonStepGuide(task, model, subject) {
+  if (model || task.kind==='adjust') return '';
+  let steps;
+  if (task.kind==='choice') {
+    steps = [
+      task.listen ? '先听音频或阅读题干' : task.visual ? '先观察下方图示和数据' : '先读清题目条件',
+      '点击下方最符合题意的一项',
+      '点击「检查」核对答案',
+    ];
+  } else if (task.kind==='input') {
+    steps = [
+      task.visual ? '先对照图示和已知条件算一算' : subject==='math' ? '先根据题目条件列式计算' : '先读清题目要求',
+      `在输入框填好结果${task.unit?`（单位：${task.unit}）`:''}`,
+      '按回车键或点击「检查」核对',
+    ];
+  } else if (task.kind==='trace') {
+    steps = ['先观察左侧范字的结构', '在右侧田字格中临摹书写', '在下方按正确笔顺依次点选笔画卡，再点「检查笔顺」'];
+  } else if (task.kind==='write') {
+    steps = ['在文本框中写下你的表达', '逐条核对并勾选下方自查项', '点击「检查自评」完成'];
+  } else {
+    return '';
+  }
+  return `<ol class="lab-steps-guide" aria-label="操作步骤">${steps.map((text,i)=>
+    `<li><span class="guide-badge" aria-hidden="true">${i+1}</span><span>${escapeLesson(text)}</span></li>`).join('')}</ol>`;
+}
+
 export function mountLessonLab(root, experiment, {id, question}) {
   const indices=experiment.tasks.map((_,index)=>index);
   const practice=createPractice(labResultEntries(readLabResults()[id]));
@@ -293,23 +319,30 @@ export function mountLessonLab(root, experiment, {id, question}) {
     const american=experiment.subject==='english';
     const listening=task.listen ? `<div class="lesson-listen"><button type="button" class="button" data-lesson-audio>${american?'播放美式英语':'播放音频'}</button><span data-audio-status role="status"></span><details><summary>查看听力文本</summary><p${american?' lang="en-US"':''}>${escapeLesson(task.listen)}</p></details></div>` : '';
     root.innerHTML=`<section class="panel exercise textbook-lab lesson-experiment">
-      <p class="meta">任务 ${taskIndex+1} / ${experiment.tasks.length}</p>
+      ${taskProgressBar(indices,taskIndex,i=>practice.status(i))}
       <h2 class="prompt" tabindex="-1">${escapeLesson(prompt)}</h2>
+      ${lessonStepGuide(task,model,experiment.subject)}
       ${task.context?`<div class="lesson-passage">${escapeLesson(task.context)}</div>`:''}${listening}
       ${task.kind==='adjust'?'':lessonVisual(task.visual)}<div class="lab-workspace"></div>
       <div class="actions"><button class="button primary" type="button" data-lesson-check>检查</button>
       <button class="button" type="button" data-lesson-hint>提示</button>
       <button class="button" type="button" data-lesson-reset>重来</button>
+      ${taskIndex>0?'<button class="button" type="button" data-lesson-prev>上一题</button>':''}
       <button class="button" type="button" data-lesson-next>${showSummary?'查看结果':'下一题'}</button></div>
       <div class="feedback" role="status"></div>
       <details class="result practice-reference" hidden><summary>查看参考解析</summary>${answer?`<p><strong>参考答案</strong> ${escapeLesson(answer)}</p>`:''}<p>${escapeLesson(explanation)}</p></details></section>`;
     const workspace=root.querySelector('.lab-workspace');
     const check=root.querySelector('[data-lesson-check]');
+    const nextButton=root.querySelector('[data-lesson-next]');
     const status=root.querySelector('.feedback');
     const reference=root.querySelector('.practice-reference');
     const feedback=(message,tone='')=>{
       status.textContent=message;status.className=`feedback ${tone}`;
-      if(!message) {reference.hidden=true;reference.open=false;}
+      if(!message) {
+        reference.hidden=true;reference.open=false;
+        check.classList.add('primary');
+        nextButton.classList.remove('primary');
+      }
     };
     let judge;
     if(model) judge=modelActivity(workspace,model,feedback,check).check;
@@ -326,6 +359,13 @@ export function mountLessonLab(root, experiment, {id, question}) {
     else if(task.kind==='trace') judge=lessonTrace(workspace,task,feedback,check);
     else judge=cardsActivity(workspace,{...task,explain:explanation},feedback,check).check;
     drawLessonChart(root);
+    function bindJumpButtons() {
+      root.querySelectorAll('[data-jump-task]').forEach(btn=>btn.addEventListener('click',()=>{
+        const target=Number(btn.dataset.jumpTask);
+        if(target!==taskIndex) openQuestion(target,reviewing);
+      }));
+    }
+    bindJumpButtons();
     check.addEventListener('click',()=>{
       const correct=judge();
       let saveNotice='';
@@ -334,6 +374,9 @@ export function mountLessonLab(root, experiment, {id, question}) {
         practice.record(taskIndex,result);
         if(!saveLabResult(id,taskIndex,result)) saveNotice=' 浏览器无法保存本题记录。';
       }
+      const progress=root.querySelector('.task-progress');
+      if(progress) progress.outerHTML=taskProgressBar(indices,taskIndex,i=>practice.status(i));
+      bindJumpButtons();
       if(task.kind==='write') {
         feedback(correct ? `已完成自评。${explanation}${saveNotice}` : '请根据自查项读一遍自己的表达，需要时修改后再勾选。',correct?'good':'');
       } else {
@@ -341,10 +384,15 @@ export function mountLessonLab(root, experiment, {id, question}) {
         reference.hidden=correct;
         reference.open=false;
       }
+      if(correct) {
+        check.classList.remove('primary');
+        nextButton.classList.add('primary');
+      }
     });
     root.querySelector('[data-lesson-hint]').addEventListener('click',()=>feedback(guidance));
     root.querySelector('[data-lesson-reset]').addEventListener('click',()=>render(true));
-    root.querySelector('[data-lesson-next]').addEventListener('click',()=>{
+    root.querySelector('[data-lesson-prev]')?.addEventListener('click',()=>openQuestion(taskIndex-1,reviewing));
+    nextButton.addEventListener('click',()=>{
       if(showSummary) {
         stopAudio();
         root.innerHTML='<section class="panel exercise"></section>';

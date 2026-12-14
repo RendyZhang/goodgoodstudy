@@ -1,4 +1,4 @@
-import {createPractice,labResultEntries,readLabResults,requestedPracticeQuestion,saveLabResult} from './practice.mjs';
+import {createPractice,labResultEntries,readLabResults,requestedPracticeQuestion,saveLabResult,taskProgressBar} from './practice.mjs';
 
 const escapeLab = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const control = (label,min,max,initial=min,step=1) => ({label,min,max,initial,step});
@@ -310,31 +310,119 @@ export const mathModels = {
   },
 };
 
-function modelControl({label,min,max,initial,step,choices},index) {
+const roundStep = value => Math.round(value * 1e6) / 1e6;
+
+function isToggleControl({min,max,step,choices}) {
+  return !choices && min===0 && max===1 && (step??1)===1;
+}
+
+function toggleText(label, on) {
+  if (/延长/.test(label)) return on ? '已延长（点击还原）' : '点击延长线段';
+  return on ? '已开启（点击关闭）' : '点击开启';
+}
+
+function modelControl({label,min,max,initial,step=1,choices},index,total) {
   const attributes=`id="book-control-${index}" data-control="${index}"`;
-  const field = choices
-    ? `<select ${attributes}>${choices.map((choice,value)=>`<option value="${value}">${escapeLab(choice)}</option>`).join('')}</select>`
-    : `<output aria-hidden="true" data-reading="${index}">${initial}</output><input type="range" ${attributes} min="${min}" max="${max}" value="${initial}" step="${step}">`;
-  return `<label class="field" for="book-control-${index}">${escapeLab(label)} ${field}</label>`;
+  const badge=total>1?`<span class="step-num" aria-hidden="true">${index+1}</span>`:'';
+  if (choices) {
+    return `<label class="field" for="book-control-${index}"><span class="field-title">${badge}${escapeLab(label)}</span><select ${attributes}>${choices.map((choice,value)=>`<option value="${value}">${escapeLab(choice)}</option>`).join('')}</select></label>`;
+  }
+  if (isToggleControl({min,max,step,choices})) {
+    const on=Number(initial)===1;
+    return `<div class="field field-toggle"><span class="field-title">${badge}${escapeLab(label)}</span><input type="hidden" ${attributes} value="${on?1:0}"><button type="button" class="button compact toggle-btn" data-toggle-for="${index}" aria-pressed="${on}">${toggleText(label,on)}</button></div>`;
+  }
+  return `<div class="field field-range"><label class="field-title" for="book-control-${index}">${badge}${escapeLab(label)}</label><output aria-hidden="true" data-reading="${index}">${initial}</output>
+    <div class="stepper-row">
+      <button type="button" class="step-btn" data-step-for="${index}" data-delta="${-step}" aria-label="减少 ${escapeLab(label)}">−</button>
+      <input type="range" ${attributes} min="${min}" max="${max}" value="${initial}" step="${step}">
+      <button type="button" class="step-btn" data-step-for="${index}" data-delta="${step}" aria-label="增加 ${escapeLab(label)}">＋</button>
+    </div>
+    <div class="range-bounds" aria-hidden="true"><span>${min}</span><span>${max}</span></div>
+  </div>`;
+}
+
+function modelGuideSteps(controls) {
+  const describe = c => {
+    if (c.choices) return `在「${c.label}」中选择`;
+    if (isToggleControl(c)) return `点击「${c.label}」`;
+    return `调节「${c.label}」`;
+  };
+  if (controls.length >= 2) {
+    return [
+      `先${describe(controls[0])}`,
+      `再${describe(controls[1])}，观察图示变化`,
+      '确认无误后点击「检查」',
+    ];
+  }
+  return [
+    `${describe(controls[0])}（可拖动滑块或点 − / ＋ 微调）`,
+    '观察下方图形与数值变化',
+    '确认符合题意后点击「检查」',
+  ];
 }
 
 function modelActivity(root, model, feedback, checkButton) {
-  root.innerHTML=`<div class="lab-controls">${model.controls.map(modelControl).join('')}</div><div class="lab-model" aria-live="polite"></div>
+  const guideSteps = modelGuideSteps(model.controls);
+  const touched = new Set();
+  root.innerHTML=`<ol class="lab-steps-guide" aria-label="操作步骤">${guideSteps.map((text,i)=>
+    `<li data-guide-step="${i}" class="${i===0?'is-active':''}"><span class="guide-badge" aria-hidden="true">${i+1}</span><span>${escapeLab(text)}</span></li>`).join('')}</ol>
+    <div class="lab-controls">${model.controls.map((c,i)=>modelControl(c,i,model.controls.length)).join('')}</div><div class="lab-model" aria-live="polite"></div>
     ${model.sample?'<button class="button" type="button" data-sample>放回摸球 20 次</button><p class="meta" role="status" data-sample-result></p>':''}`;
   const inputs = [...root.querySelectorAll('[data-control]')];
+  const guideItems = [...root.querySelectorAll('[data-guide-step]')];
   const values = () => inputs.map(input=>Number(input.value));
   const sampleResult = root.querySelector('[data-sample-result]');
-  function refresh() {
+  function updateGuide() {
+    const multi = model.controls.length >= 2;
+    const step0Done = touched.has(0);
+    const step1Done = multi ? touched.has(1) : touched.size > 0;
+    const activeIndex = !step0Done ? 0 : !step1Done ? 1 : 2;
+    guideItems.forEach((item, i) => {
+      item.classList.toggle('is-done', i < activeIndex);
+      item.classList.toggle('is-active', i === activeIndex);
+    });
+  }
+  function syncStepButtons() {
+    inputs.forEach((input, index) => {
+      if (input.type !== 'range') return;
+      const val = Number(input.value), min = Number(input.min), max = Number(input.max);
+      const dec = root.querySelector(`[data-step-for="${index}"][data-delta^="-"]`);
+      const inc = root.querySelector(`[data-step-for="${index}"]:not([data-delta^="-"])`);
+      if (dec) dec.disabled = val <= min;
+      if (inc) inc.disabled = val >= max;
+    });
+  }
+  function refresh(changedIndex = null) {
+    if (changedIndex !== null) touched.add(changedIndex);
     const current=values();
     current.forEach((value,index)=>{
       const readout=root.querySelector(`[data-reading="${index}"]`);
       if(readout) readout.value=value;
     });
+    syncStepButtons();
+    updateGuide();
     root.querySelector('.lab-model').innerHTML=model.draw(current);
     if(sampleResult) sampleResult.textContent='';
     feedback('');
   }
-  inputs.forEach(input=>input.addEventListener(input.tagName==='SELECT'?'change':'input',refresh));
+  inputs.forEach((input,index)=>input.addEventListener(input.tagName==='SELECT'?'change':'input',()=>refresh(index)));
+  root.querySelectorAll('[data-step-for]').forEach(btn=>btn.addEventListener('click',()=>{
+    const index=Number(btn.dataset.stepFor);
+    const input=inputs[index];
+    const next=Math.max(Number(input.min),Math.min(Number(input.max),roundStep(Number(input.value)+Number(btn.dataset.delta))));
+    if (next===Number(input.value)) return;
+    input.value=String(next);
+    refresh(index);
+  }));
+  root.querySelectorAll('[data-toggle-for]').forEach(btn=>btn.addEventListener('click',()=>{
+    const index=Number(btn.dataset.toggleFor);
+    const input=inputs[index];
+    const next=Number(input.value)===1?0:1;
+    input.value=String(next);
+    btn.setAttribute('aria-pressed',String(next===1));
+    btn.textContent=toggleText(model.controls[index].label,next===1);
+    refresh(index);
+  }));
   root.querySelector('[data-sample]')?.addEventListener('click',()=>{sampleResult.textContent=model.sample(values());});
   checkButton.disabled=false;
   refresh();
@@ -441,17 +529,22 @@ export function mountTextbookLab(root, experiment, {id, question}) {
       ? `You have ¥${task.budget}. Buy the ${task.items[task.required][0]} and save at least ¥${task.saving}. 也可以加选其他商品，记得留够储蓄。`
       : task.prompt);
     root.innerHTML=`<section class="panel exercise textbook-lab">
-      <p class="meta">任务 ${index+1} / ${experiment.cases.length}</p>
+      ${taskProgressBar(indices,index,i=>practice.status(i))}
       <h2 class="prompt" tabindex="-1">${escapeLab(prompt)}</h2><div class="lab-workspace"></div>
-      <div class="actions"><button type="button" class="button primary" data-action="check">检查</button><button type="button" class="button" data-action="hint">提示</button><button type="button" class="button" data-action="reset">重来</button><button type="button" class="button" data-action="next">${showSummary?'查看结果':'下一题'}</button></div>
+      <div class="actions"><button type="button" class="button primary" data-action="check">检查</button><button type="button" class="button" data-action="hint">提示</button><button type="button" class="button" data-action="reset">重来</button>${index>0?'<button type="button" class="button" data-action="prev">上一题</button>':''}<button type="button" class="button" data-action="next">${showSummary?'查看结果':'下一题'}</button></div>
       <div class="feedback" role="status"></div><details class="result practice-reference" hidden><summary>查看参考解析</summary></details></section>`;
     const workspace=root.querySelector('.lab-workspace');
     const status=root.querySelector('.feedback');
     const checkButton=root.querySelector('[data-action="check"]');
+    const nextButton=root.querySelector('[data-action="next"]');
     const reference=root.querySelector('.practice-reference');
     const feedback=(message,tone='')=>{
       status.textContent=message;status.className=`feedback ${tone}`;
-      if(!message) {reference.hidden=true;reference.open=false;}
+      if(!message) {
+        reference.hidden=true;reference.open=false;
+        checkButton.classList.add('primary');
+        nextButton.classList.remove('primary');
+      }
     };
     const activity = model ? modelActivity(workspace,model,feedback,checkButton)
       : experiment.kind==='budget' ? budgetActivity(workspace,task,feedback,checkButton)
@@ -468,10 +561,25 @@ export function mountTextbookLab(root, experiment, {id, question}) {
       feedback(`${message}${saved?'':' 浏览器无法保存本题记录。'}`,correct?'good':'bad');
       reference.hidden=correct;
       reference.open=false;
+      const progress=root.querySelector('.task-progress');
+      if(progress) progress.outerHTML=taskProgressBar(indices,index,i=>practice.status(i));
+      bindJumpButtons();
+      if(correct) {
+        checkButton.classList.remove('primary');
+        nextButton.classList.add('primary');
+      }
     });
+    function bindJumpButtons() {
+      root.querySelectorAll('[data-jump-task]').forEach(btn=>btn.addEventListener('click',()=>{
+        const target=Number(btn.dataset.jumpTask);
+        if(target!==index) openQuestion(target,reviewing);
+      }));
+    }
+    bindJumpButtons();
     root.querySelector('[data-action="hint"]').addEventListener('click',()=>feedback(activity.hint));
     root.querySelector('[data-action="reset"]').addEventListener('click',()=>render(true));
-    root.querySelector('[data-action="next"]').addEventListener('click',()=>{
+    root.querySelector('[data-action="prev"]')?.addEventListener('click',()=>openQuestion(index-1,reviewing));
+    nextButton.addEventListener('click',()=>{
       if(showSummary) {
         root.innerHTML='<section class="panel exercise"></section>';
         practice.showSummary(root.firstElementChild,indices,openQuestion);
