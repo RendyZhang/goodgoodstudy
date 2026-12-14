@@ -35,16 +35,21 @@ offlineReturn.addEventListener('click', event => {
 openPageFromHash();`);
 new Script(geometry.match(/<script>([\s\S]+)<\/script>/)[1]);
 
+const offlineLoaders = `
+const assetUrl = path => path;
+const readCatalog = async id => offlineCatalog[id];
+const readLessonExperiments = async subject => Object.fromEntries(Object.entries(lessonExperiments).filter(([, experiment]) => experiment.subject === subject));
+const loadTextbookExperiments = async () => textbookExperiments;
+const loadTextbookLab = async () => ({ mountTextbookLab });
+const loadLessonLab = async () => ({ mountLessonLab });
+const loadExercise = async () => ({ mountExercise, sentenceResults });
+const loadQuestions = async () => questions;
+const loadPractice = async () => ({ labResultEntries, readLabResults });
+`;
+
 const app = [
-  ["import { mountExercise, sentenceResults } from './exercise.mjs';", ''],
-  ["import { questions } from './questions.mjs';", ''],
-  ["import { labResultEntries, readLabResults } from './practice.mjs';", ''],
-  ["import { textbookExperiments } from './textbook-experiments.mjs';", ''],
-  ["import { mountTextbookLab } from './textbook-lab.mjs';", ''],
-  ["import { lessonExperiments } from './data/lesson-experiments.mjs';", ''],
-  ["import { mountLessonLab } from './lesson-lab.mjs';", ''],
+  [/\/\* @offline-loaders-start \*\/[\s\S]*?\/\* @offline-loaders-end \*\//, offlineLoaders],
   [/const geometry = .*?;\n/, "const geometry = (page, back='#labs/math', variant, grade) => hash(`geometry/${page || 'build'}`, {back, ...(variant ? {variant} : {}), ...(grade ? {grade} : {})});\n"],
-  [/async function readCatalog\(id\) \{[\s\S]*?\n\}/, 'async function readCatalog(id) { return offlineCatalog[id]; }'],
   ["['catalog','labs','lab','records'].includes(view)", "['catalog','labs','lab','records','geometry'].includes(view)"],
   ['  nav(state);', "  if (state.view === 'geometry') { openOfflineGeometry(state); return; }\n  closeOfflineGeometry();\n  nav(state);"],
   ['(candidate ?? main).focus({preventScroll:true});', 'if (route().view !== \'geometry\') (candidate ?? main).focus({preventScroll:true});'],
@@ -95,7 +100,7 @@ ${replace(exercise, "import { questions } from './questions.mjs';", '').replace(
 ${replace(experimentData, 'export const textbookExperiments', 'const textbookExperiments')}
 ${replace(textbookLab, 'export {cardsActivity,modelActivity};', '').replace(/^import .*? from '\.\/practice\.mjs';$/m, '').replaceAll('export function ', 'function ').replace('export const mathModels', 'const mathModels')}
 ${replace(lessonData, 'export const lessonExperiments', 'const lessonExperiments').replace(/<\/script/gi,'<\\/script')}
-${replace(replace(lessonLab, "import {cardsActivity,mathModels,modelActivity} from './textbook-lab.mjs';", ''), "import {englishAudio} from './data/english-audio.mjs';", '').replace(/^import .*? from '\.\/practice\.mjs';$/m, '').replaceAll('export function ', 'function ').replace('export const lessonVisual', 'const lessonVisual')}
+${replace(replace(replace(lessonLab, "import {cardsActivity,mathModels,modelActivity} from './textbook-lab.mjs';", ''), "import {englishAudio} from './data/english-audio.mjs';", ''), /^const resolveLessonAudio = .*$/m, 'const resolveLessonAudio = path => path;').replace(/^import .*? from '\.\/practice\.mjs';$/m, '').replaceAll('export function ', 'function ').replace('export const lessonVisual', 'const lessonVisual')}
 ${app}
 })();`;
 new Script(bundled);

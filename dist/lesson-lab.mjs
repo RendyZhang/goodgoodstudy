@@ -4,6 +4,7 @@ import {createPractice,labResultEntries,readLabResults,requestedPracticeQuestion
 
 const escapeLesson = value => String(value??'').replace(/[&<>"']/g,char=>
   ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const resolveLessonAudio = path => /^(?:data:|https?:|\/)/.test(path) ? path : new URL(path, import.meta.url).href;
 const formatNumber = value => Number(value.toFixed(6)).toLocaleString('zh-CN',{maximumFractionDigits:6});
 const clampCount = (value,max=144) => Math.max(0,Math.min(max,Math.floor(value??0)));
 const lessonDots = (count,css='') => Array.from({length:clampCount(count)},()=>`<i class="${css}"></i>`).join('');
@@ -373,7 +374,7 @@ export function mountLessonLab(root, experiment, {id, question}) {
           audioStatus.textContent='这道题的美式音频暂不可用，可以查看听力文本。';
           return;
         }
-        const clip=new Audio(englishAudio[task.listen]);
+        const clip=new Audio(resolveLessonAudio(englishAudio[task.listen]));
         const playback=track(()=>clip.pause());
         playback.show('正在加载音频');
         clip.onplaying=()=>playback.show('正在播放');

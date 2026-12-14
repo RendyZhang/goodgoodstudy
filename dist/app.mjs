@@ -1,10 +1,43 @@
-import { mountExercise, sentenceResults } from './exercise.mjs';
-import { questions } from './questions.mjs';
-import { labResultEntries, readLabResults } from './practice.mjs';
-import { textbookExperiments } from './textbook-experiments.mjs';
-import { mountTextbookLab } from './textbook-lab.mjs';
-import { lessonExperiments } from './data/lesson-experiments.mjs';
-import { mountLessonLab } from './lesson-lab.mjs';
+/* @offline-loaders-start */
+const assetUrl = path => new URL(path, import.meta.url).href;
+const catalogCache = new Map();
+const lessonCache = new Map();
+let textbookExperimentsPromise;
+let textbookLabPromise;
+let lessonLabPromise;
+let exercisePromise;
+let questionsPromise;
+let practicePromise;
+
+async function readCatalog(id) {
+  if (!catalogCache.has(id)) {
+    const response = fetch(assetUrl(`data/${id}.json`)).then(result => {
+      if (!result.ok) throw new Error(`HTTP ${result.status}`);
+      return result.json();
+    }).catch(error => { catalogCache.delete(id); throw error; });
+    catalogCache.set(id, response);
+  }
+  return catalogCache.get(id);
+}
+
+async function readLessonExperiments(subject) {
+  if (!lessonCache.has(subject)) {
+    const response = fetch(assetUrl(`data/lessons-${subject}.json`)).then(result => {
+      if (!result.ok) throw new Error(`HTTP ${result.status}`);
+      return result.json();
+    }).catch(error => { lessonCache.delete(subject); throw error; });
+    lessonCache.set(subject, response);
+  }
+  return lessonCache.get(subject);
+}
+
+const loadTextbookExperiments = () => (textbookExperimentsPromise ??= import('./textbook-experiments.mjs').then(module => module.textbookExperiments));
+const loadTextbookLab = () => (textbookLabPromise ??= import('./textbook-lab.mjs'));
+const loadLessonLab = () => (lessonLabPromise ??= import('./lesson-lab.mjs'));
+const loadExercise = () => (exercisePromise ??= import('./exercise.mjs'));
+const loadQuestions = () => (questionsPromise ??= import('./questions.mjs').then(module => module.questions));
+const loadPractice = () => (practicePromise ??= import('./practice.mjs'));
+/* @offline-loaders-end */
 
 const iconPaths = {
   logo:'M3 7l9-4 9 4-9 4-9-4Zm2 4v5l7 4 7-4v-5m-7 0v9',
@@ -27,7 +60,9 @@ const subjects = {
   chinese:{title:'语文',year:'一至六年级',symbol:'文',icon:'text',edition:'人教社统编版',description:'认识文字，拆解句子，练习表达。'},
   english:{title:'英语',year:'三至六年级',symbol:'Aa',icon:'globe',edition:'人教版 PEP',description:'拼组英文句子，理解词序和语法。'},
 };
-const dedicatedExperiments = {...textbookExperiments,...lessonExperiments};
+const loadedTextbookExperiments = {};
+const loadedLessonExperiments = {};
+const loadedDedicated = {};
 const labs = {
   'geo-build':{title:'立方体搭建',subject:'math',icon:'cube',page:'build',description:'在网格上搭建模型并转动观察。'},
   'geo-views':{title:'三视图观察',subject:'math',icon:'eye',page:'views',description:'观察物体的前面、左面和上面。'},
@@ -38,9 +73,6 @@ const labs = {
   'geo-quiz':{title:'几何专项练习',subject:'math',icon:'quiz',page:'practice',description:'按年级、难度和题型随机练习。'},
   'zh-sentence':{title:'语文句子结构',subject:'chinese',icon:'text',description:'找句子主干，动手扩句、缩句和改写。'},
   'en-sentence':{title:'英语句型与语法',subject:'english',icon:'globe',description:'拼句子，练习否定、疑问和时态。'},
-  ...Object.fromEntries(Object.entries(dedicatedExperiments).map(([id,experiment])=>[id,{
-    title:experiment.title,description:experiment.description,subject:experiment.subject,icon:subjects[experiment.subject].icon,
-  }])),
 };
 const labGroups = {
   math:[['立体几何',['geo-build','geo-views','geo-solve','geo-net']],['平面几何与测量',['geo-transform','geo-measure']],['专项练习',['geo-quiz']]],
@@ -48,17 +80,33 @@ const labGroups = {
   english:[['句型与语法',['en-sentence']]],
 };
 
+function registerExperiments(entries, isLesson = false) {
+  for (const [id, experiment] of Object.entries(entries)) {
+    loadedDedicated[id] = experiment;
+    if (isLesson) loadedLessonExperiments[id] = experiment;
+    else loadedTextbookExperiments[id] = experiment;
+    if (!Object.hasOwn(labs, id)) {
+      labs[id] = {
+        title:experiment.title,description:experiment.description,
+        subject:experiment.subject,icon:subjects[experiment.subject].icon,
+      };
+    }
+  }
+}
+
 const main = document.querySelector('#main');
 const grades = '一二三四五六';
 const volumeName = ({grade,term}) => `${grades[grade-1]}年级${term}册`;
-const catalog = new Map();
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const subjectKey = (key) => Object.hasOwn(subjects,key) ? key : 'math';
+const lessonSubjectFromId = (id) => /^lesson-(math|chinese|english)-/.exec(id ?? '')?.[1] ?? '';
+const bookSubjectFromId = (id) => /^book-(math|chinese|english)-/.exec(id ?? '')?.[1] ?? '';
 const labKey = (key) => Object.hasOwn(labs,key);
+const isKnownLabId = (key) => Boolean(key && (labKey(key) || lessonSubjectFromId(key) || bookSubjectFromId(key)));
 const hash = (path, params={}) => `#${path}${Object.keys(params).length ? `?${new URLSearchParams(params)}` : ''}`;
-const geometry = (page, back='#labs/math', variant, grade) => `geometry/index.html?${new URLSearchParams({back,...(variant?{variant}:{}),...(grade?{grade}:{})})}${page ? `#${page}` : ''}`;
+const geometry = (page, back='#labs/math', variant, grade) => `${assetUrl('geometry/index.html')}?${new URLSearchParams({back,...(variant?{variant}:{}),...(grade?{grade}:{})})}${page ? `#${page}` : ''}`;
 const validLearningRoute = (route) => /^#(?:catalog\/(?:math|chinese|english)|labs(?:\/(?:math|chinese|english))?)(?:\?.*)?$/.test(route);
-const labLink = (id, back=location.hash, variant, grade) => labs[id].page
+const labLink = (id, back=location.hash, variant, grade) => labs[id]?.page
   ? geometry(labs[id].page,back || '#labs/math',variant,id==='geo-quiz'?grade:null)
   : hash(`lab/${id}`,{...(validLearningRoute(back)?{back}:{}),...(variant?{topic:variant}:{})});
 const button = (label,href,style='') => `<a class="button ${style}" href="${esc(href)}">${label}</a>`;
@@ -84,7 +132,7 @@ function nav({view,key}) {
     ? `<a class="nav-item" ${active?'aria-current="page"':''} href="#${path}">${icon(glyph)}${label}</a>`
     : `<span class="nav-title">${path}</span>`).join('');
   const label = ({catalog:'教材同步',labs:'专项实验',lab:labKey(key)?labs[key].title:'专项实验',records:'错题与进度'})[view];
-  document.querySelector('#crumb').innerHTML = view==='home' ? '<strong>首页</strong>' : `<a href="#home">首页</a><span class="crumb-separator" aria-hidden="true">/</span><strong>${label}</strong>`;
+  document.querySelector('#crumb').innerHTML = view==='home' ? '<strong>首页</strong>' : `<a href="#home">首页</a><span class="crumb-separator" aria-hidden="true">/</span><strong>${esc(label)}</strong>`;
 }
 
 function labCard(id, {back=location.hash, variant, grade, heading, detail}={}) {
@@ -144,8 +192,8 @@ function linkedLabCards(books, grade, term, back) {
     for (const unit of book.units) for (const lesson of unit.lessons) for (const point of lesson.points) {
       if (!labKey(point.lab)) continue;
       const cards = byLab.get(point.lab) ?? [];
-      const dedicated = dedicatedExperiments[point.lab];
-      const lessonExperiment = lessonExperiments[point.lab];
+      const dedicated = loadedDedicated[point.lab];
+      const lessonExperiment = loadedLessonExperiments[point.lab];
       cards.push(labCard(point.lab, {
         back,variant:point.variant,grade:book.grade,
         heading:lessonExperiment ? point.title : dedicated?.title??point.title,
@@ -160,7 +208,7 @@ function linkedLabCards(books, grade, term, back) {
 
 function lessonSections(subject,{back,filtered,cards,openVolume}) {
   const volumes = new Map();
-  for(const [id,experiment] of Object.entries(lessonExperiments)) {
+  for(const [id,experiment] of Object.entries(loadedLessonExperiments)) {
     if(experiment.subject!==subject || (filtered&&!cards.has(id))) continue;
     const volumeKey = `${experiment.grade}${experiment.term}/${experiment.edition}`;
     const volume = volumes.get(volumeKey)??{label:volumeName(experiment),units:new Map(),count:0};
@@ -180,15 +228,15 @@ function lessonSections(subject,{back,filtered,cards,openVolume}) {
 
 function labSection(id, {back, filtered, cards, showSubject, openVolume}) {
   const level = showSubject ? 'h3' : 'h2';
-  const experimentIds = Object.keys(textbookExperiments).filter(key=>textbookExperiments[key].subject===id);
+  const experimentIds = Object.keys(loadedTextbookExperiments).filter(key=>loadedTextbookExperiments[key].subject===id);
   const textbookCards = filtered ? experimentIds.flatMap(key=>cards.get(key)??[]) : experimentIds.map(key=>{
-    const experiment = textbookExperiments[key];
+    const experiment = loadedTextbookExperiments[key];
     return labCard(key,{back,detail:`${volumeName(experiment)} · ${experiment.unit}`});
   });
   const textbookGrid = `<div class="featured-grid">${textbookCards.join('')}</div>`;
   const textbookSection = filtered
     ? (textbookCards.length ? `<${level} class="group-heading">教材配套实验</${level}>${textbookGrid}` : '')
-    : `<details class="result book-lab-list"><summary>教材配套实验（${textbookCards.length}）</summary>${textbookGrid}</details>`;
+    : (textbookCards.length ? `<details class="result book-lab-list"><summary>教材配套实验（${textbookCards.length}）</summary>${textbookGrid}</details>` : '');
   const lessonMarkup = lessonSections(id,{back,filtered,cards,openVolume});
   const groups = labGroups[id].map(([name,ids]) => {
     const items = filtered ? ids.flatMap(lab => cards.get(lab) ?? []) : ids.map(lab => labCard(lab,{back}));
@@ -217,7 +265,7 @@ async function directory({key,params}, generation) {
       ${field('lab-grade','年级',options([['','全部年级'],...levels],grade))}
       ${field('lab-term','册次',options([['','全部册次'],['上','上册'],['下','下册']],term))}
       </div>${filtered?`<p class="meta"><a class="text-link" href="${labsRoute(subject)}">清除年级和册次筛选</a></p>`:''}
-    </section><div id="lab-results"></div>`;
+    </section><div id="lab-results"><p class="loading" role="status">${filtered?'正在读取教材关联…':'正在加载专项实验…'}</p></div>`;
   const subjectFilter = main.querySelector('#lab-subject');
   const gradeFilter = main.querySelector('#lab-grade');
   const termFilter = main.querySelector('#lab-term');
@@ -227,31 +275,26 @@ async function directory({key,params}, generation) {
   });
   const results = main.querySelector('#lab-results');
   const sectionOptions = {back,filtered,showSubject:!subject,openVolume:Boolean(grade&&term)};
+  const [textbookResult, lessonResults, catalogResults] = await Promise.all([
+    loadTextbookExperiments().then(value => ({status:'fulfilled',value}), reason => ({status:'rejected',reason})),
+    Promise.allSettled(ids.map(readLessonExperiments)),
+    filtered ? Promise.allSettled(ids.map(readCatalog)) : Promise.resolve([]),
+  ]);
+  if (generation!==renderCount) return;
+  if (textbookResult.status==='fulfilled') registerExperiments(textbookResult.value);
+  for (const entry of lessonResults) {
+    if (entry.status==='fulfilled') registerExperiments(entry.value, true);
+  }
   if (!filtered) {
     results.innerHTML = ids.map(id=>labSection(id,sectionOptions)).join('');
     return;
   }
-
-  results.innerHTML = '<p class="loading" role="status">正在读取教材关联…</p>';
-  const catalogs = await Promise.allSettled(ids.map(readCatalog));
-  if (generation!==renderCount) return;
   results.innerHTML = ids.map((id,index) => {
-    const entry = catalogs[index];
+    const entry = catalogResults[index];
     return entry.status==='fulfilled'
       ? labSection(id,{...sectionOptions,cards:linkedLabCards(entry.value,grade,term,back)})
       : `<section><h2 class="group-heading">${subjects[id].title}</h2><p class="meta">教材关联加载失败。 <a class="text-link" href="${labsRoute(id)}">查看全部${subjects[id].title}实验</a></p></section>`;
   }).join('');
-}
-
-async function readCatalog(id) {
-  if (!catalog.has(id)) {
-    const response = fetch(`data/${id}.json`).then(result => {
-      if (!result.ok) throw new Error(`HTTP ${result.status}`);
-      return result.json();
-    }).catch(error => { catalog.delete(id); throw error; });
-    catalog.set(id,response);
-  }
-  return catalog.get(id);
 }
 
 const options = (list,selected) => list.map(([value,label])=>`<option value="${esc(value)}" ${String(value)===String(selected)?'selected':''}>${esc(label)}</option>`).join('');
@@ -274,7 +317,7 @@ async function textbook({key,params}, generation) {
   if (!book) {main.querySelector('.loading').textContent='这册教材暂未录入。';return;}
   const unit = /^\d+$/.test(params.get('unit')??'') && Number(params.get('unit'))<book.units.length ? params.get('unit') : '';
   const q = params.get('q') ?? '';
-  let entry = Object.hasOwn(lessonExperiments,params.get('entry')) ? params.get('entry') : '';
+  let entry = lessonSubjectFromId(params.get('entry')??'') ? params.get('entry') : '';
   main.innerHTML = title(`${subject.title}教材目录`,`${subject.edition} · ${subject.year}`)+`<section class="panel" aria-label="筛选教材"><div class="filter-row">
     ${field('subject','学科',options(Object.entries(subjects).map(([n,s])=>[n,s.title]),id))}
     ${field('grade','年级',options([...new Set(books.map(b=>b.grade))].map(n=>[n,`${grades[n-1]}年级`]),grade))}
@@ -296,7 +339,7 @@ async function textbook({key,params}, generation) {
         (!entry || entry===p.lab) && [u.title,lesson.title,p.title,p.difficulty].join(' ').toLowerCase().includes(query))})).filter(l=>l.points.length);
       return lessons.length ? [{...u,lessons,n}] : [];
     });
-    main.querySelector('#results').innerHTML = visible.map((u,i) => `<details class="result" data-unit="${u.n}" ${i===0||query?'open':''}><summary>${esc(u.title)}</summary>${u.lessons.map(lesson=>`<div class="lesson"><h3>${esc(lesson.title)}</h3>${lesson.points.map(p=>`<div class="point"><div><h4>${esc(p.title)}</h4><p>${esc(p.difficulty)}</p></div>${labKey(p.lab) ? button('打开实验',labLink(p.lab,getBack(u.n),p.variant,grade),'compact') : '<span class="availability">实验待开发</span>'}</div>`).join('')}</div>`).join('')}</details>`).join('') || '<p class="missing">本册没有找到匹配的知识点。</p>';
+    main.querySelector('#results').innerHTML = visible.map((u,i) => `<details class="result" data-unit="${u.n}" ${i===0||query?'open':''}><summary>${esc(u.title)}</summary>${u.lessons.map(lesson=>`<div class="lesson"><h3>${esc(lesson.title)}</h3>${lesson.points.map(p=>`<div class="point"><div><h4>${esc(p.title)}</h4><p>${esc(p.difficulty)}</p></div>${isKnownLabId(p.lab) ? button('打开实验',labLink(p.lab,getBack(u.n),p.variant,grade),'compact') : '<span class="availability">实验待开发</span>'}</div>`).join('')}</div>`).join('')}</details>`).join('') || '<p class="missing">本册没有找到匹配的知识点。</p>';
   }
   for (const filter of ['subject','grade','term','unit','edition']) {
     const select=main.querySelector(`#${filter}`);
@@ -313,36 +356,109 @@ function safeBack(value, fallback) {
   return value==='#records' || validLearningRoute(value) ? value : fallback;
 }
 
-function renderRecords(root) {
-  const saved=readLabResults();
-  const entries=[];
-  for(const [id,results] of Object.entries(saved)) {
-    if(!Object.hasOwn(dedicatedExperiments,id)) continue;
-    const experiment=dedicatedExperiments[id];
-    const tasks=experiment.tasks??experiment.cases;
-    for(const [index,status] of labResultEntries(results)) {
-      if(index>=tasks.length) continue;
-      entries.push({subject:experiment.subject,status,href:hash(`lab/${id}`,{question:index,back:'#records'}),
-        title:`${experiment.title} · 第 ${index+1} 题`,detail:`${volumeName(experiment)} · ${experiment.unit}`});
+async function renderRecords(root, generation) {
+  root.innerHTML = '<p class="loading" role="status">正在加载学习记录…</p>';
+  try {
+    const [{ labResultEntries, readLabResults }, { sentenceResults }, questions] = await Promise.all([
+      loadPractice(), loadExercise(), loadQuestions(),
+    ]);
+    if (generation!==renderCount) return;
+    const saved = readLabResults();
+    const savedIds = Object.keys(saved);
+    const needBook = savedIds.some(id => Boolean(bookSubjectFromId(id)));
+    const lessonSubjects = [...new Set(savedIds.map(lessonSubjectFromId).filter(Boolean))];
+    const [tbExps, ...lessonSets] = await Promise.all([
+      needBook ? loadTextbookExperiments() : Promise.resolve(null),
+      ...lessonSubjects.map(readLessonExperiments),
+    ]);
+    if (generation!==renderCount) return;
+    if (tbExps) registerExperiments(tbExps);
+    lessonSets.forEach(set => registerExperiments(set, true));
+
+    const entries=[];
+    for(const [id,results] of Object.entries(saved)) {
+      if(!Object.hasOwn(loadedDedicated,id)) continue;
+      const experiment=loadedDedicated[id];
+      const tasks=experiment.tasks??experiment.cases;
+      for(const [index,status] of labResultEntries(results)) {
+        if(index>=tasks.length) continue;
+        entries.push({subject:experiment.subject,status,href:hash(`lab/${id}`,{question:index,back:'#records'}),
+          title:`${experiment.title} · 第 ${index+1} 题`,detail:`${volumeName(experiment)} · ${experiment.unit}`});
+      }
     }
-  }
-  for(const [id,set] of Object.entries(questions)) {
-    for(const [index,status] of sentenceResults(id)) {
-      entries.push({subject:labs[id].subject,status,href:hash(`lab/${id}`,{question:index,back:'#records'}),
-        title:set[index].prompt,detail:set[index].topic});
+    for(const [id,set] of Object.entries(questions)) {
+      for(const [index,status] of sentenceResults(id)) {
+        entries.push({subject:labs[id].subject,status,href:hash(`lab/${id}`,{question:index,back:'#records'}),
+          title:set[index].prompt,detail:set[index].topic});
+      }
     }
+    const mistakes=entries.filter(entry=>entry.status==='incorrect');
+    root.innerHTML=`<section class="panel"><h2>学习进度</h2><p class="meta">每道题按最近一次作答统计。</p>
+      <dl class="practice-counts">${Object.entries(subjects).map(([id,subject])=>{
+        const items=entries.filter(entry=>entry.subject===id);
+        const count=status=>items.filter(entry=>entry.status===status).length;
+        const reviewed=count('reviewed');
+        return `<div><dt>${subject.title}</dt><dd>已作答 ${items.length} 道 · 答对 ${count('correct')} 道 · 待订正 ${count('incorrect')} 道${reviewed?` · 完成自评 ${reviewed} 道`:''}</dd></div>`;
+      }).join('')}</dl>
+      <h2>待订正的题目</h2>${mistakes.length?`<ul class="records-list">${mistakes.map(entry=>
+        `<li><a class="text-link" href="${esc(entry.href)}">${esc(entry.title)}</a><span>${subjects[entry.subject].title} · ${esc(entry.detail)}</span></li>`).join('')}</ul>`:
+        '<p class="meta">暂无待订正题目。</p>'}</section>`;
+  } catch {
+    if (generation===renderCount) root.innerHTML='<p class="missing">学习记录加载失败，请刷新后重试。</p>';
   }
-  const mistakes=entries.filter(entry=>entry.status==='incorrect');
-  root.innerHTML=`<section class="panel"><h2>学习进度</h2><p class="meta">每道题按最近一次作答统计。</p>
-    <dl class="practice-counts">${Object.entries(subjects).map(([id,subject])=>{
-      const items=entries.filter(entry=>entry.subject===id);
-      const count=status=>items.filter(entry=>entry.status===status).length;
-      const reviewed=count('reviewed');
-      return `<div><dt>${subject.title}</dt><dd>已作答 ${items.length} 道 · 答对 ${count('correct')} 道 · 待订正 ${count('incorrect')} 道${reviewed?` · 完成自评 ${reviewed} 道`:''}</dd></div>`;
-    }).join('')}</dl>
-    <h2>待订正的题目</h2>${mistakes.length?`<ul class="records-list">${mistakes.map(entry=>
-      `<li><a class="text-link" href="${esc(entry.href)}">${esc(entry.title)}</a><span>${subjects[entry.subject].title} · ${esc(entry.detail)}</span></li>`).join('')}</ul>`:
-      '<p class="meta">暂无待订正题目。</p>'}</section>`;
+}
+
+async function openLab(state, generation) {
+  const {key, params} = state;
+  if (labs[key]?.page) { location.replace(labLink(key)); return; }
+  main.innerHTML = title(labs[key]?.title ?? '专项实验', labs[key]?.description ?? '') + '<p class="loading" role="status">正在加载实验内容…</p>';
+  try {
+    const lessonSubject = lessonSubjectFromId(key);
+    const bookSubject = bookSubjectFromId(key);
+    let mountFn;
+    let dedicated = null;
+    if (lessonSubject) {
+      const [lessons, { mountLessonLab }] = await Promise.all([readLessonExperiments(lessonSubject), loadLessonLab()]);
+      if (generation!==renderCount) return;
+      registerExperiments(lessons, true);
+      if (!Object.hasOwn(lessons, key)) { home(); return; }
+      dedicated = lessons[key];
+      mountFn = (activity, practiceOptions) => { stopLessonAudio = mountLessonLab(activity, dedicated, practiceOptions); };
+    } else if (bookSubject) {
+      const [tbExps, { mountTextbookLab }] = await Promise.all([loadTextbookExperiments(), loadTextbookLab()]);
+      if (generation!==renderCount) return;
+      registerExperiments(tbExps);
+      if (!Object.hasOwn(tbExps, key)) { home(); return; }
+      dedicated = tbExps[key];
+      mountFn = (activity, practiceOptions) => mountTextbookLab(activity, dedicated, practiceOptions);
+    } else if (labKey(key)) {
+      const { mountExercise } = await loadExercise();
+      if (generation!==renderCount) return;
+      mountFn = (activity) => mountExercise(activity, key, params);
+    } else {
+      home();
+      return;
+    }
+
+    const lab = labs[key];
+    nav(state);
+    const back = safeBack(params.get('back'), labsRoute(lab.subject, dedicated?.grade, dedicated?.term));
+    const subtitle = dedicated ? `${subjects[lab.subject].title} · ${volumeName(dedicated)} · ${dedicated.unit}` : lab.description;
+    const pointLink = dedicated ? hash(`catalog/${lab.subject}`, {
+      grade:dedicated.grade,term:dedicated.term,q:dedicated.point,
+      ...(dedicated.unitIndex===undefined?{}:{unit:dedicated.unitIndex,edition:dedicated.edition,entry:key}),
+    }) : '';
+    const source = !dedicated ? '' : dedicated.title===dedicated.point
+      ? `<p class="meta lab-source"><a class="text-link" href="${esc(pointLink)}">查看教材知识点</a></p>`
+      : `<p class="meta lab-source">教材知识点 · <a class="text-link" href="${esc(pointLink)}">${esc(dedicated.point)}</a></p>`;
+    const returnLabel = back==='#records' ? '返回学习记录' : back.startsWith('#labs') ? '返回专项实验' : '返回教材目录';
+    main.innerHTML = title(lab.title, subtitle) + source + `<div id="activity"></div>${button(returnLabel, back)}`;
+    const activity = main.querySelector('#activity');
+    const practiceOptions = {id:key, question:params.get('question')};
+    mountFn(activity, practiceOptions);
+  } catch {
+    if (generation===renderCount) main.innerHTML = title('专项实验', '') + '<p class="missing">实验加载失败，请刷新后重试。</p>';
+  }
 }
 
 let renderCount = 0;
@@ -355,31 +471,10 @@ function render() {
   nav(state);
   if (state.view==='catalog') { void textbook(state,generation); return; }
   if (state.view==='labs') { void directory(state,generation); return; }
-  if (state.view==='lab' && labKey(state.key)) {
-    const lab = labs[state.key];
-    if (lab.page) { location.replace(labLink(state.key)); return; }
-    const dedicated = dedicatedExperiments[state.key];
-    const back = safeBack(state.params.get('back'),labsRoute(lab.subject,dedicated?.grade,dedicated?.term));
-    const subtitle = dedicated ? `${subjects[lab.subject].title} · ${volumeName(dedicated)} · ${dedicated.unit}` : lab.description;
-    const pointLink = dedicated ? hash(`catalog/${lab.subject}`,{
-      grade:dedicated.grade,term:dedicated.term,q:dedicated.point,
-      ...(dedicated.unitIndex===undefined?{}:{unit:dedicated.unitIndex,edition:dedicated.edition,entry:state.key}),
-    }) : '';
-    const source = !dedicated ? '' : dedicated.title===dedicated.point
-      ? `<p class="meta lab-source"><a class="text-link" href="${esc(pointLink)}">查看教材知识点</a></p>`
-      : `<p class="meta lab-source">教材知识点 · <a class="text-link" href="${esc(pointLink)}">${esc(dedicated.point)}</a></p>`;
-    const returnLabel=back==='#records'?'返回学习记录':back.startsWith('#labs')?'返回专项实验':'返回教材目录';
-    main.innerHTML=title(lab.title,subtitle)+source+`<div id="activity"></div>${button(returnLabel,back)}`;
-    const activity = main.querySelector('#activity');
-    const practiceOptions={id:state.key,question:state.params.get('question')};
-    if (Object.hasOwn(lessonExperiments,state.key)) stopLessonAudio=mountLessonLab(activity,dedicated,practiceOptions);
-    else if (dedicated) mountTextbookLab(activity,dedicated,practiceOptions);
-    else mountExercise(activity,state.key,state.params);
-    return;
-  }
+  if (state.view==='lab' && isKnownLabId(state.key)) { void openLab(state,generation); return; }
   if (state.view==='records') {
     main.innerHTML=title('错题与进度','本浏览器上的练习和错题。')+`<div id="activity"></div><p><a class="text-link" href="${esc(geometry('records','#records'))}">查看几何实验室记录</a></p>`;
-    renderRecords(main.querySelector('#activity'));
+    void renderRecords(main.querySelector('#activity'),generation);
     return;
   }
   home();

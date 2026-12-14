@@ -225,3 +225,19 @@ test('象形字图卡与汉字配对正确，拼读题先提供重听线索', ()
   assert.equal(phonicsTask.options[phonicsTask.answer],'A');
   assert.match(phonicsTask.explanation,/apple/);
 });
+
+test('分学科按需实验文件与全量实验数据一致，且根入口保持轻量', async () => {
+  const merged = {};
+  for (const subject of ['math', 'chinese', 'english']) {
+    const slice = JSON.parse(await read(`data/lessons-${subject}.json`));
+    for (const [id, experiment] of Object.entries(slice)) {
+      assert.equal(experiment.subject, subject, id);
+      merged[id] = experiment;
+    }
+  }
+  assert.deepEqual(merged, lessonExperiments);
+  const rootIndex = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  assert.ok(Buffer.byteLength(rootIndex) < 10 * 1024, '根入口 index.html 应保持轻量');
+  assert.match(rootIndex, /href="dist\/style\.css"/);
+  assert.match(rootIndex, /src="dist\/app\.mjs"/);
+});
